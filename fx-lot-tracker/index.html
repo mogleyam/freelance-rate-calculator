@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Lot Tracker — Average Cost, Break-Even and FIFO Sell Calculator</title>
+<meta name="description" content="Free offline FX lot tracker: record split currency buys, see weighted-average cost, break-even rate, FIFO vs highest-profit sell results and rate scenarios.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mogleyam.github.io/freelance-rate-calculator/fx-lot-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="FX Lot Tracker — Average Cost and Sell Order Calculator">
+<meta property="og:description" content="Record every currency lot you buy, see your weighted-average cost and break-even rate including fees, and compare FIFO with highest-profit lot first selling.">
+<meta property="og:url" content="https://mogleyam.github.io/freelance-rate-calculator/fx-lot-tracker/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FX Lot Tracker — Average Cost and Sell Order Calculator">
+<meta name="twitter:description" content="Record every currency lot you buy, see your weighted-average cost and break-even rate including fees, and compare FIFO with highest-profit lot first selling.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body style="margin:0;background:#f4f8fc">
+<div class="gbl-fx" id="gbl-fx">
+<style>
+.gbl-fx{
+  --gbl-navy:#0f2f52; --gbl-navy2:#1a4d80; --gbl-teal:#0e7c6f; --gbl-teal-soft:#e3f4f1;
+  --gbl-amber:#9a5209; --gbl-amber-soft:#fdf2d9; --gbl-red:#b42318; --gbl-red-soft:#fde8e6;
+  --gbl-blue:#1d5fa8; --gbl-blue-soft:#e8f0fa; --gbl-gold:#a16207; --gbl-gold-soft:#fdf3d8;
+  --gbl-ink:#1c2a37; --gbl-muted:#586a7c; --gbl-line:#d9e3ee; --gbl-bg:#f4f8fc; --gbl-card:#ffffff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.66; color:var(--gbl-ink); letter-spacing:-.005em; text-align:left;
+  -webkit-text-size-adjust:100%; max-width:940px; margin:0 auto; padding:18px 14px 28px; word-break:normal;
+}
+.gbl-fx *,.gbl-fx *::before,.gbl-fx *::after{box-sizing:border-box}
+.gbl-fx h1,.gbl-fx h2,.gbl-fx h3,.gbl-fx h4{margin:0;padding:0;border:0;background:none;color:var(--gbl-navy);font-family:inherit;font-weight:800;line-height:1.3;letter-spacing:-.015em;text-transform:none;text-shadow:none}
+.gbl-fx h1{font-size:1.62rem}
+.gbl-fx h2{font-size:1.35rem}
+.gbl-fx h3{font-size:1.12rem;margin:0 0 10px}
+.gbl-fx h4{font-size:1.02rem;margin:20px 0 8px}
+.gbl-fx p{margin:0 0 10px}
+.gbl-fx ul,.gbl-fx ol{margin:0 0 12px;padding-left:1.25em}
+.gbl-fx li{margin:0 0 6px}
+.gbl-fx a{color:var(--gbl-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.gbl-fx a:hover{color:var(--gbl-navy)}
+.gbl-fx table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:.9em;background:#fff}
+.gbl-fx th,.gbl-fx td{border:1px solid var(--gbl-line);padding:8px 9px;text-align:left;vertical-align:top}
+.gbl-fx th{background:#edf4fb;font-weight:700;color:var(--gbl-navy);white-space:nowrap}
+.gbl-fx td.gbl-num,.gbl-fx th.gbl-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbl-fx button{font-family:inherit;cursor:pointer}
+.gbl-fx .gbl-hero{background:linear-gradient(135deg,#0f2f52 0%,#1a4d80 62%,#0e7c6f 135%);color:#fff;border-radius:20px;padding:26px 24px 24px;margin:0 0 16px;position:relative;overflow:hidden}
+.gbl-fx .gbl-hero::after{content:"";position:absolute;right:-46px;top:-56px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.gbl-fx .gbl-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.16);color:#fff;padding:4px 11px;border-radius:999px;margin:0 0 11px}
+.gbl-fx .gbl-hero h1{color:#fff;margin:0 0 8px}
+.gbl-fx .gbl-hero-lead{margin:0;color:#e3eefb;font-size:.98rem;max-width:740px}
+.gbl-fx .gbl-hero-lead strong{color:#fff}
+.gbl-fx .gbl-card{background:var(--gbl-card);border:1px solid var(--gbl-line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px;box-shadow:0 6px 18px rgba(15,47,82,.05)}
+.gbl-fx .gbl-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.gbl-fx .gbl-card-head h2,.gbl-fx .gbl-card-head h3{margin:0}
+.gbl-fx .gbl-btn{border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.86rem;font-weight:700;padding:9px 14px;border-radius:10px;line-height:1.25;min-height:40px}
+.gbl-fx .gbl-btn:hover{background:#eef4fa}
+.gbl-fx .gbl-btn.is-primary{background:var(--gbl-teal);border-color:var(--gbl-teal);color:#fff}
+.gbl-fx .gbl-btn.is-primary:hover{background:#0b6a5f}
+.gbl-fx .gbl-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.gbl-fx .gbl-btn-row.is-tight{margin:0}
+.gbl-fx .gbl-status{font-size:.8rem;color:var(--gbl-muted);font-weight:600;line-height:1.45}
+.gbl-fx .gbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 16px;margin:0 0 6px}
+.gbl-fx .gbl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.gbl-fx .gbl-field.is-wide{grid-column:1/-1}
+.gbl-fx .gbl-label{font-size:.85rem;font-weight:700;color:var(--gbl-navy);line-height:1.4}
+.gbl-fx .gbl-input{width:100%;padding:11px 12px;border:1px solid var(--gbl-line);border-radius:10px;background:#fff;color:var(--gbl-ink);font-size:16px;font-weight:600;line-height:1.4;box-shadow:none;margin:0;min-height:44px}
+.gbl-fx .gbl-input:focus{outline:none;border-color:var(--gbl-teal);box-shadow:0 0 0 3px rgba(14,124,111,.18)}
+.gbl-fx select.gbl-input{appearance:auto;-webkit-appearance:auto;padding-right:30px}
+.gbl-fx textarea.gbl-input{min-height:120px;resize:vertical;line-height:1.5;font-weight:500;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.gbl-fx .gbl-hint{font-size:.79rem;color:var(--gbl-muted);line-height:1.55}
+.gbl-fx .gbl-input-wrap{position:relative;display:flex;align-items:stretch}
+.gbl-fx .gbl-unit-addon{display:flex;align-items:center;justify-content:center;min-width:38px;padding:0 8px;flex:0 0 auto;background:#eef4fa;border:1px solid var(--gbl-line);border-right:0;border-radius:10px 0 0 10px;color:var(--gbl-muted);font-weight:700;font-size:.85rem;white-space:nowrap}
+.gbl-fx .gbl-input-wrap .gbl-input{border-radius:0 10px 10px 0;flex:1 1 auto;min-width:0}
+.gbl-fx .gbl-result-head{display:flex;flex-direction:column;gap:6px;background:var(--gbl-teal-soft);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.gbl-fx .gbl-result-tag{align-self:flex-start;font-size:.76rem;font-weight:800;color:#fff;background:var(--gbl-teal);padding:3px 9px;border-radius:999px}
+.gbl-fx .gbl-result-label{display:block;font-size:.86rem;font-weight:700;color:#0b5a51}
+.gbl-fx .gbl-result-value{display:block;font-size:2.05rem;font-weight:900;color:var(--gbl-navy);letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-fx .gbl-result-sub{display:block;font-size:.85rem;color:#28535a;line-height:1.55}
+.gbl-fx .gbl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gbl-fx .gbl-kpi{border:1px solid var(--gbl-line);border-radius:12px;padding:12px 13px;background:#fbfdff;min-width:0}
+.gbl-fx .gbl-kpi-label{display:block;font-size:.77rem;font-weight:700;color:var(--gbl-muted);line-height:1.4}
+.gbl-fx .gbl-kpi-value{display:block;font-size:1.16rem;font-weight:800;color:var(--gbl-navy);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-fx .gbl-kpi-sub{display:block;font-size:.76rem;color:var(--gbl-muted);line-height:1.45;margin-top:2px}
+.gbl-fx .gbl-kpi.is-gold{background:var(--gbl-gold-soft);border-color:#ecd698}
+.gbl-fx .gbl-kpi.is-good{background:#f2fbf7;border-color:#bfe6d8}
+.gbl-fx .gbl-kpi.is-warn{background:#fffaf0;border-color:#f1dcb0}
+.gbl-fx .gbl-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:10px}
+.gbl-fx .gbl-table-wrap table{margin:0;min-width:620px}
+.gbl-fx .gbl-table-wrap tr.is-current td{background:#eef6f4;font-weight:800;color:var(--gbl-navy)}
+.gbl-fx .fx-custom-wrap{display:none}
+.gbl-fx .fx-custom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 14px;margin:0 0 4px}
+.gbl-fx .fx-actions{white-space:nowrap}
+.gbl-fx .fx-mini-btn{border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.78rem;font-weight:700;padding:6px 9px;border-radius:8px;min-height:34px;line-height:1.2}
+.gbl-fx .fx-mini-btn:hover{background:#eef4fa}
+.gbl-fx .fx-mini-btn.is-danger{border-color:#efc4bf;background:var(--gbl-red-soft);color:var(--gbl-red)}
+.gbl-fx .fx-mini-btn.is-danger:hover{background:#fbd5d1}
+.gbl-fx .fx-pos{color:#0b6b3a;font-weight:800}
+.gbl-fx .fx-neg{color:var(--gbl-red);font-weight:800}
+.gbl-fx .fx-empty{color:var(--gbl-muted);text-align:center;padding:14px 10px;font-weight:600}
+.gbl-fx .fx-total-row td{background:#f1f7f5;font-weight:800;color:var(--gbl-navy)}
+.gbl-fx .gbl-table-wrap tr.is-editing td{background:#fdf8e8}
+.gbl-fx .fx-lots-wrap table{min-width:860px}
+.gbl-fx .fx-compare-wrap table{min-width:900px}
+.gbl-fx .fx-plan-wrap table{min-width:840px}
+.gbl-fx .fx-remain-wrap table{min-width:680px}
+.gbl-fx .fx-scenario-wrap table{min-width:780px}
+.gbl-fx .gbl-article .gbl-table-wrap table{min-width:560px}
+.gbl-fx .gbl-note{background:var(--gbl-amber-soft);border:1px solid #efd9a6;color:#5b3b08;border-radius:12px;padding:13px 15px;font-size:.84rem;line-height:1.65;margin:0 0 14px}
+.gbl-fx .gbl-note strong{color:#4a2f05}
+.gbl-fx .gbl-article h2{margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--gbl-teal)}
+.gbl-fx .gbl-article h2:first-child{margin-top:0}
+.gbl-fx .gbl-article h3{margin:20px 0 8px}
+.gbl-fx .gbl-article table{font-size:.89em}
+.gbl-fx .gbl-check{list-style:none;padding-left:0}
+.gbl-fx .gbl-check li{position:relative;padding-left:22px}
+.gbl-fx .gbl-check li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--gbl-teal)}
+.gbl-fx .gbl-faq{margin:4px 0 0}
+.gbl-fx .gbl-faq details{border:1px solid var(--gbl-line);border-radius:12px;padding:0;margin:0 0 9px;background:#fbfdff;overflow:hidden}
+.gbl-fx .gbl-faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:800;font-size:.94rem;color:var(--gbl-navy);position:relative;line-height:1.45}
+.gbl-fx .gbl-faq summary::-webkit-details-marker{display:none}
+.gbl-fx .gbl-faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:700;color:var(--gbl-teal);line-height:1}
+.gbl-fx .gbl-faq details[open] summary::after{content:"-"}
+.gbl-fx .gbl-faq .gbl-faq-a{padding:0 14px 13px;font-size:.9rem;color:#33465a;line-height:1.7}
+.gbl-fx .gbl-faq .gbl-faq-a p:last-child{margin-bottom:0}
+.gbl-fx .gbl-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--gbl-line);font-size:.78rem;color:var(--gbl-muted);line-height:1.6}
+.gbl-fx noscript{display:block;background:var(--gbl-red-soft);color:var(--gbl-red);padding:10px 12px;border-radius:8px;font-size:.86rem;margin:0 0 12px}
+.gbl-fx .gbl-subhead{margin:18px 0 10px;font-size:.98rem;color:var(--gbl-navy)}
+.gbl-fx .gbl-subhead:first-child{margin-top:0}
+.gbl-fx .gbl-plain{margin:14px 0 0;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff;padding:0;overflow:hidden}
+.gbl-fx .gbl-plain-label{display:block;padding:11px 14px 8px;font-weight:800;font-size:.88rem;color:var(--gbl-navy)}
+.gbl-fx .gbl-plain textarea{width:100%;min-height:150px;border:0;border-top:1px solid var(--gbl-line);border-radius:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:500;line-height:1.5;padding:11px 13px;resize:vertical;background:#fff;color:var(--gbl-ink);display:block}
+@media (max-width:640px){
+  .gbl-fx{font-size:15.5px;padding:12px 10px 22px}
+  .gbl-fx h1{font-size:1.34rem}
+  .gbl-fx .gbl-hero{padding:20px 18px 18px;border-radius:16px}
+  .gbl-fx .gbl-card{padding:16px 15px 14px;border-radius:15px}
+  .gbl-fx .gbl-result-value{font-size:1.7rem}
+  .gbl-fx .gbl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gbl-fx .gbl-kpi{padding:10px 10px}
+  .gbl-fx .gbl-kpi-value{font-size:1.02rem}
+  .gbl-fx th,.gbl-fx td{padding:7px 8px}
+  .gbl-fx .gbl-btn{padding:9px 12px}
+}
+</style>
+
+<header class="gbl-hero">
+  <span class="gbl-badge">Free offline FX lot tracker · Updated December 2026 · Educational estimator</span>
+  <h1>FX Lot Tracker — Split-Buy Average Cost and Sell Order Simulator</h1>
+  <p class="gbl-hero-lead">Record every <strong>currency lot</strong> you buy, see your <strong>weighted-average cost and break-even rate</strong> including fees and spread, then compare <strong>FIFO and highest-profit lot first</strong> sell orders. Seven preset pairs plus any custom pair. <strong>Free, no sign-up, no rate feed — everything runs in your browser.</strong></p>
+</header>
+
+<noscript>This FX lot tracker needs JavaScript. Please allow JavaScript in your browser to use it.</noscript>
+
+<div class="gbl-note">
+  <strong>Please read first — this tool provides an informational estimate only, not financial, investment, tax, or trading advice.</strong><br>
+  It is a simple lot and average-cost calculator based only on the numbers you type. It does not fetch live rates, connect to any account, or suggest what to buy or sell. Rates and fees change; confirm your own figures with your provider and a qualified tax professional. More free planning tools: <a href="../">Freelance Margin and Tax Calculator</a> and <a href="../invoice-calculator/">Freelance Hourly Rate and Invoice Calculator</a>.
+</div>
+
+<section class="gbl-card" aria-label="Currency pair and market rate inputs">
+  <div class="gbl-card-head">
+    <h2>1. Currency pair and market rate</h2>
+    <span class="gbl-hint">Example values are filled in — replace them with your own</span>
+  </div>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-pair">Currency pair (foreign / accounting currency)</label>
+      <select class="gbl-input" id="fx-pair">
+        <option value="USD/KRW" selected>USD/KRW — US dollar / Korean won</option>
+        <option value="JPY/KRW">JPY/KRW — Japanese yen / Korean won</option>
+        <option value="EUR/KRW">EUR/KRW — Euro / Korean won</option>
+        <option value="GBP/KRW">GBP/KRW — British pound / Korean won</option>
+        <option value="EUR/USD">EUR/USD — Euro / US dollar</option>
+        <option value="GBP/USD">GBP/USD — British pound / US dollar</option>
+        <option value="USD/JPY">USD/JPY — US dollar / Japanese yen</option>
+        <option value="CUSTOM">Custom pair — type your own currency codes</option>
+      </select>
+      <span class="gbl-hint" id="fx-pair-desc">USD/KRW — foreign currency USD, accounting currency KRW. The rate is KRW per 1 USD.</span>
+    </div>
+
+    <div class="gbl-field is-wide fx-custom-wrap" id="fx-custom-wrap">
+      <div class="fx-custom-grid">
+        <div class="gbl-field">
+          <label class="gbl-label" for="fx-custom-foreign">Custom foreign currency code (the currency you hold)</label>
+          <input class="gbl-input" id="fx-custom-foreign" type="text" autocomplete="off" spellcheck="false" maxlength="6" value="AUD">
+        </div>
+        <div class="gbl-field">
+          <label class="gbl-label" for="fx-custom-base">Custom accounting currency code (the currency you cost in)</label>
+          <input class="gbl-input" id="fx-custom-base" type="text" autocomplete="off" spellcheck="false" maxlength="6" value="USD">
+        </div>
+      </div>
+      <span class="gbl-hint">Custom pairs use your codes in labels and exports; lots are stored under the Custom pair.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-rate" id="fx-label-rate">Current or target sell rate (KRW per 1 USD)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-rate">KRW/USD</span>
+        <input class="gbl-input" id="fx-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,400">
+      </div>
+      <span class="gbl-hint">The rate you want to test: current, target, or what-if. For JPY/KRW use KRW per 1 JPY (about 9.10), not per 100 JPY.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-sell-fee">Sell fee or spread (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-sellfee">%</span>
+        <input class="gbl-input" id="fx-sell-fee" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5">
+      </div>
+      <span class="gbl-hint">Charged on gross proceeds when you sell; used for break-even and net profit.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-sell-fixed">Fixed sell fee per sale (accounting currency)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-sellfixed">KRW</span>
+        <input class="gbl-input" id="fx-sell-fixed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0">
+      </div>
+      <span class="gbl-hint">Optional flat charge per sell order, such as a wire fee.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Lot entry and lot list">
+  <div class="gbl-card-head">
+    <h2>2. Your lots (split purchases)</h2>
+    <span class="gbl-hint" id="fx-save-status" role="status">Auto-save is on — lots stay in this browser only.</span>
+  </div>
+
+  <h3 class="gbl-subhead">Add or edit a lot</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-new-date">Buy date</label>
+      <input class="gbl-input" id="fx-new-date" type="date" value="2026-12-30">
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-new-units">Units bought (foreign currency)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-units">USD</span>
+        <input class="gbl-input" id="fx-new-units" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="" placeholder="e.g. 1,000">
+      </div>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-new-rate" id="fx-label-buyrate">Buy rate (KRW per 1 USD)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-buyrate">KRW/USD</span>
+        <input class="gbl-input" id="fx-new-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="" placeholder="e.g. 1,360">
+      </div>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-fee-mode">Buy fee type</label>
+      <select class="gbl-input" id="fx-fee-mode">
+        <option value="pct" selected>Percentage spread or commission (%)</option>
+        <option value="fixed">Fixed amount (accounting currency)</option>
+      </select>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-new-fee">Buy fee value</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-fee">%</span>
+        <input class="gbl-input" id="fx-new-fee" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.8">
+      </div>
+      <span class="gbl-hint">Percentage of gross cost, or a flat amount in the accounting currency.</span>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-new-note">Note (optional)</label>
+      <input class="gbl-input" id="fx-new-note" type="text" autocomplete="off" spellcheck="false" value="" placeholder="e.g. Salary transfer, invoice payout">
+    </div>
+  </div>
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn is-primary" id="fx-add-lot">Add lot</button>
+    <button type="button" class="gbl-btn" id="fx-cancel-edit" style="display:none">Cancel edit</button>
+    <span class="gbl-status" id="fx-lot-status" role="status">Fill in the fields and press Add lot. Each purchase becomes one lot.</span>
+  </div>
+
+  <h3 class="gbl-subhead">Lots for the selected pair</h3>
+  <div class="gbl-table-wrap fx-lots-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Buy date</th>
+          <th class="gbl-num">Units</th>
+          <th class="gbl-num">Buy rate</th>
+          <th class="gbl-num">Buy fee</th>
+          <th class="gbl-num">Cost per unit</th>
+          <th class="gbl-num">Total cost</th>
+          <th class="gbl-num">P/L after sell fee</th>
+          <th>Note</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="fx-lots-body"></tbody>
+    </table>
+  </div>
+
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="fx-load-sample">Load sample lots</button>
+    <button type="button" class="gbl-btn" id="fx-reset-all">Reset all and clear saved data</button>
+    <span class="gbl-hint">Load sample lots fills the USD/KRW example (4 lots, 4,200 USD, rate 1,400, sell fee 1.5%).</span>
+  </div>
+
+  <h3 class="gbl-subhead">Export and backup (created in your browser)</h3>
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="fx-export-json">Export JSON</button>
+    <button type="button" class="gbl-btn" id="fx-export-csv">Export CSV</button>
+    <button type="button" class="gbl-btn" id="fx-copy-csv">Copy CSV</button>
+    <span class="gbl-status" id="fx-export-status" role="status">Exports appear in the box below when you press Export JSON or Export CSV.</span>
+  </div>
+  <div class="gbl-plain">
+    <label class="gbl-plain-label" for="fx-export-out">Export output (JSON or CSV) — copy from here or use the download</label>
+    <textarea class="gbl-input" id="fx-export-out" readonly spellcheck="false"></textarea>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Portfolio summary" aria-live="polite">
+  <div class="gbl-card-head">
+    <h3>3. Average cost and break-even at the current rate</h3>
+  </div>
+  <div class="gbl-result-head">
+    <span class="gbl-result-tag">Weighted-average cost per unit · educational estimate</span>
+    <span class="gbl-result-label" id="fx-out-label">Weighted-average cost per 1 USD (buy fees included) — break-even before sell fee</span>
+    <strong class="gbl-result-value" id="fx-out-avg">–</strong>
+    <span class="gbl-result-sub" id="fx-out-sub">–</span>
+  </div>
+
+  <div class="gbl-kpis">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Total foreign currency held</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-units">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-units-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Total invested principal (cost basis)</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-cost">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-cost-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-gold">
+      <span class="gbl-kpi-label">Weighted-average cost per unit (BEP)</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-avg">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-avg-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-gold">
+      <span class="gbl-kpi-label">Break-even rate after sell fee</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-bep">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-bep-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Market value at current rate</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-value">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-value-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Unrealized P/L before sell fee</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-pl">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-pl-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Sell fee if sold now</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-sellfee">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-sellfee-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-good">
+      <span class="gbl-kpi-label">Net P/L after sell fee</span>
+      <strong class="gbl-kpi-value" id="fx-kpi-netpl">–</strong>
+      <span class="gbl-kpi-sub" id="fx-kpi-netpl-sub">–</span>
+    </div>
+  </div>
+  <p class="gbl-hint" id="fx-summary" style="margin-bottom:0">–</p>
+</section>
+
+<section class="gbl-card" aria-label="Sell simulation">
+  <h3>4. Sell simulation — FIFO vs highest-profit lot first</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-sell-units">Units to sell (foreign currency)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="fx-addon-sellunits">USD</span>
+        <input class="gbl-input" id="fx-sell-units" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1,500">
+      </div>
+      <span class="gbl-hint">Units you plan to sell. Leave blank or 0 to sell everything.</span>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="fx-method">Sell order shown in the lot plan</label>
+      <select class="gbl-input" id="fx-method">
+        <option value="fifo" selected>FIFO — oldest lot first</option>
+        <option value="profit">Highest-profit lot first — best return % first</option>
+      </select>
+    </div>
+    <div class="gbl-field">
+      <span class="gbl-label">Quick fill</span>
+      <div class="gbl-btn-row is-tight">
+        <button type="button" class="gbl-btn" id="fx-sell-all">Use all units</button>
+      </div>
+      <span class="gbl-hint">Sets units to sell to your whole position.</span>
+    </div>
+  </div>
+  <p class="gbl-status" id="fx-sell-status" role="status" style="margin:6px 0 12px">–</p>
+
+  <h4>Both sell orders side by side</h4>
+  <div class="gbl-table-wrap fx-compare-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th class="gbl-num">Units sold</th>
+          <th class="gbl-num">Gross proceeds</th>
+          <th class="gbl-num">Sell fee</th>
+          <th class="gbl-num">Net proceeds</th>
+          <th class="gbl-num">Cost basis sold</th>
+          <th class="gbl-num">Realized net P/L</th>
+          <th class="gbl-num">Realized P/L %</th>
+          <th class="gbl-num">Units left</th>
+          <th class="gbl-num">Cost basis left</th>
+        </tr>
+      </thead>
+      <tbody id="fx-compare-body"></tbody>
+    </table>
+  </div>
+
+  <h4>Lot-by-lot sell plan (selected method)</h4>
+  <div class="gbl-table-wrap fx-plan-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Buy date</th>
+          <th class="gbl-num">Units sold</th>
+          <th class="gbl-num">Cost per unit</th>
+          <th class="gbl-num">Gross proceeds</th>
+          <th class="gbl-num">Sell fee</th>
+          <th class="gbl-num">Cost basis sold</th>
+          <th class="gbl-num">Realized P/L</th>
+          <th class="gbl-num">P/L %</th>
+          <th class="gbl-num">Units left</th>
+        </tr>
+      </thead>
+      <tbody id="fx-sell-plan-body"></tbody>
+    </table>
+  </div>
+
+  <h4>Lots remaining after the sale</h4>
+  <div class="gbl-table-wrap fx-remain-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Buy date</th>
+          <th class="gbl-num">Units left</th>
+          <th class="gbl-num">Cost per unit</th>
+          <th class="gbl-num">Cost basis left</th>
+          <th class="gbl-num">Value at current rate</th>
+          <th class="gbl-num">Unrealized P/L before sell fee</th>
+          <th class="gbl-num">P/L % after sell fee</th>
+        </tr>
+      </thead>
+      <tbody id="fx-sell-remain-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Scenario matrix">
+  <h3>5. Scenario matrix — exchange rate changes of -5% to +10%</h3>
+  <div class="gbl-table-wrap fx-scenario-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rate change</th>
+          <th class="gbl-num">Simulated rate</th>
+          <th class="gbl-num">Market value</th>
+          <th class="gbl-num">Sell fee</th>
+          <th class="gbl-num">Net proceeds</th>
+          <th class="gbl-num">Net P/L vs total cost</th>
+          <th class="gbl-num">Net P/L %</th>
+          <th class="gbl-num">Rate vs break-even</th>
+        </tr>
+      </thead>
+      <tbody id="fx-scenario-body"></tbody>
+    </table>
+  </div>
+  <p class="gbl-hint" style="margin-bottom:0">Each row sells the whole position at the simulated rate using the sell fee and fixed fee above. "Rate vs break-even" shows the distance from the break-even rate after the sell fee.</p>
+</section>
+
+<section class="gbl-card gbl-article">
+  <h2>What an FX lot tracker does</h2>
+  <p>Anyone who buys foreign currency in several transactions — a remote worker converting a monthly USD salary to KRW, a traveler buying EUR, or a saver building a USD position — ends up with a stack of purchase records instead of one exchange rate. An FX lot tracker keeps each purchase as a separate <b>lot</b>: date, foreign units, rate paid, and fee or spread. From those lots it calculates your weighted-average cost and the break-even rate after fees.</p>
+  <p>This page is a free, offline lot tracker for USD/KRW, JPY/KRW, EUR/KRW, GBP/KRW, EUR/USD, GBP/USD and USD/JPY plus any custom pair. It does not fetch live rates or connect to any account; every table updates in your browser and nothing you enter is uploaded.</p>
+
+  <h2>What counts as a lot</h2>
+  <p>A lot is a single purchase. Exchanging 1,000 USD at 1,360 KRW per dollar with a 0.8% spread is one lot with four facts: date, units, buy rate and buy fee. The pair is stored with it; mixing EUR/USD and USD/KRW lots would produce meaningless averages.</p>
+  <p>Buy fees are entered two ways. A <b>percentage fee or spread</b> applies to the lot's gross cost: 1,000 x 1,360 = 1,360,000 KRW, and 0.8% of that is 10,880 KRW, so the true cost is 1,370.88 KRW per USD. A <b>fixed fee</b> is a flat amount in the accounting currency, such as a 15,000 KRW wire charge. The tracker adds it to total cost and divides by units, showing the real per-unit cost, not the headline rate.</p>
+
+  <h2>How the weighted-average cost and break-even rate are calculated</h2>
+  <ul>
+    <li><b>Total units</b> = sum of the units in every lot.</li>
+    <li><b>Total cost (cost basis)</b> = sum of (units x buy rate + buy fee) across lots.</li>
+    <li><b>Weighted-average cost per unit</b> = total cost ÷ total units. This is the break-even exchange rate before any sell fee.</li>
+    <li><b>Quoted weighted-average rate</b> = sum of (units x buy rate) ÷ total units, excluding fees.</li>
+    <li><b>Break-even rate after the sell fee</b> = (total cost + fixed sell fee) ÷ (total units x (1 - sell fee %)).</li>
+  </ul>
+  <p>At the current rate the tracker also shows <b>market value</b> (total units x rate), <b>unrealized profit or loss before the sell fee</b> (market value - total cost), and the <b>net profit or loss after the sell fee</b> (market value - percentage sell fee - fixed sell fee - total cost). That figure is what you would actually receive by converting everything today.</p>
+
+  <h2>Average cost vs. FIFO vs. highest-profit lot first</h2>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Method</th><th>What it does</th><th>Where it is useful</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Weighted-average cost</td><td>Adds every lot's cost and divides by total units</td><td>One number for break-even and reporting</td></tr>
+        <tr><td>FIFO (first in, first out)</td><td>Sells the oldest lot first</td><td>The common lot accounting used for tax records in many countries</td></tr>
+        <tr><td>Highest-profit lot first</td><td>Sells the lot with the highest return on cost at the current rate first</td><td>Shows how a different sell order changes what is realized today</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Average cost</b> is a snapshot of the whole position. <b>FIFO</b> treats the first units bought as the first sold, matching realized gain against the oldest cost. <b>Highest-profit lot first</b> ranks each lot by return on cost after the percentage sell fee and sells the best performer first. Selling winners first usually realizes more gain now but leaves higher-cost lots behind, raising the average cost of what remains.</p>
+
+  <h2>Worked example with four USD/KRW lots</h2>
+  <p>The sample lots use a 1,400 KRW rate and a 1.5% sell fee:</p>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Date</th><th class="gbl-num">Units</th><th class="gbl-num">Buy rate</th><th>Buy fee</th><th class="gbl-num">Cost per unit</th><th class="gbl-num">Total cost</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>15 Jan 2026</td><td class="gbl-num">1,000</td><td class="gbl-num">1,360.00</td><td>0.8%</td><td class="gbl-num">1,370.88</td><td class="gbl-num">1,370,880</td></tr>
+        <tr><td>12 Mar 2026</td><td class="gbl-num">1,200</td><td class="gbl-num">1,430.00</td><td>0.8%</td><td class="gbl-num">1,441.44</td><td class="gbl-num">1,729,728</td></tr>
+        <tr><td>18 Jun 2026</td><td class="gbl-num">900</td><td class="gbl-num">1,340.00</td><td>0.8%</td><td class="gbl-num">1,350.72</td><td class="gbl-num">1,215,648</td></tr>
+        <tr><td>5 Oct 2026</td><td class="gbl-num">1,100</td><td class="gbl-num">1,380.00</td><td>15,000 fixed</td><td class="gbl-num">1,393.64</td><td class="gbl-num">1,533,000</td></tr>
+        <tr><td><b>Total</b></td><td class="gbl-num"><b>4,200</b></td><td class="gbl-num"></td><td></td><td class="gbl-num"><b>1,392.68</b></td><td class="gbl-num"><b>5,849,256</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Average cost is 5,849,256 ÷ 4,200 = 1,392.68 KRW per USD. At 1,400 the market value is 5,880,000 KRW, a gain of 30,744 KRW (0.53%) before the sell fee. After the 1.5% fee of 88,200 KRW the net result is a loss of 57,456 KRW (-0.98%), and the break-even rate after the fee is 1,392.68 ÷ 0.985 = 1,413.89 KRW per USD.</p>
+  <p>Selling 1,500 USD under FIFO uses the January lot (1,000) and 500 of the March lot: cost basis 2,091,600 KRW, realized loss 23,100 KRW (-1.10%). Highest-profit lot first uses the June lot (900) and 600 of the January lot: cost basis 2,038,176 KRW, realized gain 30,324 KRW (+1.49%). The gap is 53,424 KRW today; profit-first leaves a higher remaining cost basis (3,811,080 vs 3,757,656 KRW).</p>
+
+  <h2>How spread, buy fees and sell fees change your break-even</h2>
+  <p>The gap between the mid-market rate and the rate you are offered is the <b>spread</b> — the provider's margin, which works like a fee. It raises your cost per unit when you buy and lowers your proceeds when you sell. A 0.8% fee on 1,000 USD at 1,360 adds 10.88 KRW per dollar; a 15,000 KRW fixed fee adds 13.64 KRW per dollar on 1,100 USD but 150 KRW on 100 USD, so flat fees weigh heavily on small lots.</p>
+  <p>Sell fees are a percentage of gross proceeds plus an optional fixed amount. For a full sale, break-even is (total cost + fixed fee) ÷ (total units x (1 - sell fee %)). For a partial sale each sold lot carries its percentage fee, and the fixed fee is allocated by gross proceeds.</p>
+
+  <h2>Reading the scenario matrix</h2>
+  <p>The matrix re-prices the position at -5%, -2%, 0%, +2%, +5% and +10% around the current rate and shows net profit or loss and the distance from break-even. With the sample lots at 1,400, a 2% rise to 1,428 turns the 57,456 KRW loss into a 58,380 KRW gain; a 2% fall to 1,372 deepens it to 173,292 KRW.</p>
+
+  <h2>How to use the FX lot tracker</h2>
+  <ol>
+    <li><b>Choose the pair.</b> The rate is accounting currency per 1 unit of the foreign currency: for JPY/KRW about 9.10 KRW per 1 JPY, not 910 per 100 JPY. For a custom pair, type the two codes.</li>
+    <li><b>Enter a current or target sell rate</b>, the sell fee or spread, and any fixed sell fee.</li>
+    <li><b>Add each purchase as a lot</b>: date, units, buy rate, fee type and value, and a note. Use Edit or Delete in the table to correct a row.</li>
+    <li><b>Check the summary</b>: average cost, total units, total cost, break-even after sell fee, market value and net profit or loss.</li>
+    <li><b>Simulate a sale.</b> Enter units to sell (or press Use all units) and switch between FIFO and highest-profit lot first to see both orders and what remains.</li>
+    <li><b>Export or back up.</b> Export JSON, Export CSV and Copy CSV are generated in your browser; lots also auto-save under one local key, and Reset all clears it.</li>
+  </ol>
+
+  <h2>Common mistakes when tracking currency lots</h2>
+  <ul>
+    <li><b>Mixing pairs in one average.</b> The tracker keeps lots under their own pair and analyses only the active one.</li>
+    <li><b>Forgetting the buy fee or the sell fee.</b> Entering the quoted rate only understates your cost, and a position can be ahead on paper yet lose money after the round trip.</li>
+    <li><b>Entering the rate backwards.</b> On JPY/KRW, a cost per unit near 100 times too large means you used the per-100 quotation.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <div class="gbl-faq">
+    <details>
+      <summary>Q1. How do I calculate the weighted-average cost of my currency lots?</summary>
+      <div class="gbl-faq-a"><p>Multiply each lot's units by its buy rate, add the buy fee, sum the lot costs, and divide by total units — the cost per unit including fees, the break-even rate before sell fees. To include the sell fee, divide by (1 - sell fee %) after adding any fixed fee.</p></div>
+    </details>
+    <details>
+      <summary>Q2. Should I use FIFO or average cost for currency lots?</summary>
+      <div class="gbl-faq-a"><p>It depends on the tax rules where you live and how the account is held. Many systems use FIFO or specific identification; some allow average cost. This page simulates both sell orders but does not decide which method you must report.</p></div>
+    </details>
+    <details>
+      <summary>Q3. How do buy and sell fees change my break-even exchange rate?</summary>
+      <div class="gbl-faq-a"><p>Buy fees raise your cost per unit and sell fees reduce what you receive. With a buy fee of b% and a sell fee of s%, round-trip break-even is roughly the quoted rate x (1 + b%) ÷ (1 - s%).</p></div>
+    </details>
+    <details>
+      <summary>Q4. What does "highest-profit lot first" mean?</summary>
+      <div class="gbl-faq-a"><p>It ranks each lot by return on cost at the current rate after the percentage sell fee — (rate x (1 - sell fee %) - cost per unit) ÷ cost per unit — and sells from the top down. It shows what choosing lots would realize, not a trading instruction.</p></div>
+    </details>
+    <details>
+      <summary>Q5. Is this FX lot tracker financial or investment advice?</summary>
+      <div class="gbl-faq-a"><p>No. It applies the numbers you enter to standard lot and break-even formulas. It provides an informational estimate only, not financial, investment, tax, or trading advice. It does not fetch live rates or suggest what to buy or sell.</p></div>
+    </details>
+  </div>
+
+  <h2>What this calculator does not include</h2>
+  <ul>
+    <li>Live or historical exchange rates, market feeds or rate alerts.</li>
+    <li>Tax calculations or tax-lot rules for a specific country.</li>
+    <li>Bank statement imports, account synchronization, or investment and trading advice.</li>
+  </ul>
+  <p>This page provides an informational estimate only, not financial, investment, tax, or trading advice. Rates and fees change; confirm the actual figures on your statement and ask a qualified tax professional how your country treats currency gains.</p>
+
+  <p class="gbl-footer">Updated December 2026 · Free offline FX lot tracker and average-cost calculator — informational estimate only, not financial, investment, tax, or trading advice. Every calculation runs locally in your browser; no data is sent anywhere. Companion tools: <a href="../">Freelance Margin and Tax Calculator</a> · <a href="../invoice-calculator/">Freelance Hourly Rate and Invoice Calculator</a> · <a href="../privacy.html">Privacy Policy</a></p>
+</section>
+
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var PAIRS = {
+    'USD/KRW': { foreign: 'USD', base: 'KRW' },
+    'JPY/KRW': { foreign: 'JPY', base: 'KRW' },
+    'EUR/KRW': { foreign: 'EUR', base: 'KRW' },
+    'GBP/KRW': { foreign: 'GBP', base: 'KRW' },
+    'EUR/USD': { foreign: 'EUR', base: 'USD' },
+    'GBP/USD': { foreign: 'GBP', base: 'USD' },
+    'USD/JPY': { foreign: 'USD', base: 'JPY' }
+  };
+  var SYMBOLS = { KRW: '\u20a9', USD: '$', JPY: '\u00a5', EUR: '\u20ac', GBP: '\u00a3' };
+  var STORAGE_KEY = 'gbl_fx_lots_v1';
+  var SCENARIOS = [-5, -2, 0, 2, 5, 10];
+  var MAX_LOTS = 500;
+
+  function parseNum(v){
+    if (typeof v === 'number') {
+      if (isFinite(v)) return v;
+      return 0;
+    }
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var neg = s.charAt(0) === '-';
+    s = s.replace(/-/g, '');
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    if (neg) return -n;
+    return n;
+  }
+  function clampNum(n, lo, hi){
+    if (!isFinite(n)) return lo;
+    var out = Math.max(lo, Math.min(hi, n));
+    if (!isFinite(out)) return lo;
+    return out;
+  }
+  function capNum(n, cap){
+    if (!isFinite(n)) return 0;
+    if (n < 0) return 0;
+    if (n > cap) return cap;
+    return n;
+  }
+  function round2(n){
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 100 + 1e-7) / 100;
+  }
+  function round4(n){
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 10000 + 1e-7) / 10000;
+  }
+  function groupDigits(intStr){
+    return String(intStr).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtNumFixed(n, dec){
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var p = Math.pow(10, dec);
+    var r = Math.round(a * p + 1e-7) / p;
+    if (r === 0) neg = false;
+    var parts = r.toFixed(dec).split('.');
+    parts[0] = groupDigits(parts[0]);
+    if (neg) return '-' + parts.join('.');
+    return parts.join('.');
+  }
+  function fmtQty(n){
+    var s = fmtNumFixed(n, 2);
+    s = s.replace(/\.00$/, '');
+    s = s.replace(/(\.\d)0$/, '$1');
+    return s;
+  }
+  function symFor(code){
+    var c = String(code == null ? '' : code).toUpperCase();
+    if (SYMBOLS[c]) return SYMBOLS[c];
+    if (c === '') return '';
+    return c + ' ';
+  }
+  function fmtMoney(n, code, dec){
+    return symFor(code) + fmtNumFixed(n, dec);
+  }
+  function fmtSignedMoney(n, code, dec){
+    if (!isFinite(n)) n = 0;
+    if (n > 0) return '+' + fmtMoney(n, code, dec);
+    if (n < 0) return '-' + fmtMoney(-n, code, dec);
+    return fmtMoney(0, code, dec);
+  }
+  function fmtRate(n, code){
+    if (!isFinite(n)) n = 0;
+    var dec = 2;
+    if (Math.abs(n) < 100) dec = 4;
+    var s = fmtNumFixed(n, dec);
+    s = s.replace(/(\.\d\d)0+$/, '$1');
+    return symFor(code) + s;
+  }
+  function fmtPct(p, dec){
+    if (!isFinite(p)) p = 0;
+    return fmtNumFixed(p, dec) + '%';
+  }
+  function fmtSignedPct(p, dec){
+    if (dec === undefined) dec = 2;
+    if (!isFinite(p)) p = 0;
+    if (p > 0) return '+' + fmtNumFixed(p, dec) + '%';
+    return fmtNumFixed(p, dec) + '%';
+  }
+  function numPlain(n){
+    if (!isFinite(n)) return '0';
+    return String(Math.round(n * 10000 + 1e-7) / 10000);
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/\x26/g, '\x26amp;')
+      .replace(/</g, '\x26lt;')
+      .replace(/>/g, '\x26gt;')
+      .replace(/"/g, '\x26quot;')
+      .replace(/'/g, '\x26#39;');
+  }
+
+  function resolvePair(pair, customForeign, customBase){
+    var code = String(pair == null ? '' : pair);
+    if (PAIRS[code]) {
+      return { code: code, foreign: PAIRS[code].foreign, base: PAIRS[code].base, isCustom: false };
+    }
+    var f = String(customForeign == null ? '' : customForeign).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var b = String(customBase == null ? '' : customBase).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (f.length > 6) f = f.slice(0, 6);
+    if (b.length > 6) b = b.slice(0, 6);
+    if (f === '') f = 'FX1';
+    if (b === '') b = 'FX2';
+    return { code: 'CUSTOM', foreign: f, base: b, isCustom: true };
+  }
+
+  function normLot(lot){
+    lot = lot || {};
+    var units = capNum(parseNum(lot.units), 1000000000000);
+    var buyRate = capNum(parseNum(lot.buyRate), 1000000000);
+    var feeMode = lot.feeMode === 'fixed' ? 'fixed' : 'pct';
+    var feeValue = capNum(parseNum(lot.feeValue), 1000000000);
+    var grossCost = units * buyRate;
+    var buyFee = 0;
+    if (feeMode === 'fixed') {
+      buyFee = feeValue;
+    } else {
+      buyFee = grossCost * clampNum(feeValue, 0, 100) / 100;
+    }
+    var totalCost = grossCost + buyFee;
+    var costPerUnit = 0;
+    if (units > 0) costPerUnit = totalCost / units;
+    return {
+      id: lot.id == null ? '' : String(lot.id),
+      date: String(lot.date == null ? '' : lot.date),
+      units: units, buyRate: buyRate, feeMode: feeMode, feeValue: feeValue,
+      note: String(lot.note == null ? '' : lot.note),
+      grossCost: grossCost, buyFee: buyFee, totalCost: totalCost,
+      costPerUnit: costPerUnit
+    };
+  }
+
+  function simulate(order, lots, effectiveUnits, rate, s, sellFixed, totalCost, totalUnits){
+    var remaining = effectiveUnits;
+    var rows = [];
+    var soldByIndex = {};
+    var totalGross = 0;
+    var totalCostBasis = 0;
+    var soldTotal = 0;
+    var k;
+    for (k = 0; k < order.length; k++) {
+      if (remaining <= 1e-12) break;
+      var idx = order[k];
+      var lot = lots[idx];
+      var sold = Math.min(lot.units, remaining);
+      if (sold <= 0) continue;
+      remaining -= sold;
+      soldTotal += sold;
+      var gross = sold * rate;
+      var costBasis = sold * lot.costPerUnit;
+      totalGross += gross;
+      totalCostBasis += costBasis;
+      soldByIndex[idx] = sold;
+      rows.push({
+        index: idx, id: lot.id, date: lot.date, note: lot.note,
+        units: lot.units, unitsSold: sold, remainingUnits: lot.units - sold,
+        buyRate: lot.buyRate, costPerUnit: lot.costPerUnit,
+        grossProceeds: gross, costBasis: costBasis,
+        sellFee: 0, netProceeds: 0, realized: 0, realizedPct: 0
+      });
+    }
+    var totalFee = 0;
+    if (totalGross > 0) totalFee = totalGross * s + sellFixed;
+    var totalNet = totalGross - totalFee;
+    var realizedTotal = totalNet - totalCostBasis;
+    var realizedPct = 0;
+    if (totalCostBasis > 0) realizedPct = realizedTotal / totalCostBasis * 100;
+    for (k = 0; k < rows.length; k++) {
+      var row = rows[k];
+      var fixedAlloc = 0;
+      if (totalGross > 0) fixedAlloc = sellFixed * row.grossProceeds / totalGross;
+      row.sellFee = row.grossProceeds * s + fixedAlloc;
+      row.netProceeds = row.grossProceeds - row.sellFee;
+      row.realized = row.netProceeds - row.costBasis;
+      row.realizedPct = 0;
+      if (row.costBasis > 0) row.realizedPct = row.realized / row.costBasis * 100;
+    }
+    var remainingRows = [];
+    for (k = 0; k < lots.length; k++) {
+      var soldU = soldByIndex[k];
+      if (soldU === undefined) soldU = 0;
+      var left = lots[k].units - soldU;
+      if (left > 1e-12) {
+        remainingRows.push({
+          index: k, id: lots[k].id, date: lots[k].date, note: lots[k].note,
+          unitsRemaining: left, costPerUnit: lots[k].costPerUnit,
+          costBasisRemaining: left * lots[k].costPerUnit,
+          valueAtRate: left * rate,
+          unrealized: left * rate - left * lots[k].costPerUnit,
+          profitPct: lots[k].profitPct
+        });
+      }
+    }
+    return {
+      rows: rows, unitsSold: soldTotal, grossProceeds: totalGross, sellFee: totalFee,
+      netProceeds: totalNet, costBasis: totalCostBasis, realized: realizedTotal,
+      realizedPct: realizedPct, remainingUnits: totalUnits - soldTotal,
+      remainingCost: totalCost - totalCostBasis, remainingRows: remainingRows
+    };
+  }
+
+  function calcFx(cfg){
+    cfg = cfg || {};
+    var pinfo = resolvePair(cfg.pair, cfg.customForeign, cfg.customBase);
+    var rate = capNum(parseNum(cfg.rate), 1000000000);
+    var sellFeePct = clampNum(parseNum(cfg.sellFeePct), 0, 50);
+    var sellFixed = capNum(parseNum(cfg.sellFixed), 1000000000000);
+    var s = sellFeePct / 100;
+    var rawLots = cfg.lots || [];
+    var lots = [];
+    var i;
+    for (i = 0; i < rawLots.length; i++) {
+      var nl = normLot(rawLots[i]);
+      nl.inputIndex = i;
+      if (nl.units > 0) {
+        if (nl.buyRate > 0) lots.push(nl);
+      }
+    }
+    lots.sort(function(a, b){
+      var da = a.date === '' ? '9999-12-31' : a.date;
+      var db = b.date === '' ? '9999-12-31' : b.date;
+      if (da < db) return -1;
+      if (da > db) return 1;
+      return a.inputIndex - b.inputIndex;
+    });
+
+    var totalUnits = 0;
+    var totalGrossCost = 0;
+    var totalBuyFees = 0;
+    var totalCost = 0;
+    for (i = 0; i < lots.length; i++) {
+      totalUnits += lots[i].units;
+      totalGrossCost += lots[i].grossCost;
+      totalBuyFees += lots[i].buyFee;
+      totalCost += lots[i].totalCost;
+    }
+    var weightedAvgBuyRate = 0;
+    var avgCostPerUnit = 0;
+    if (totalUnits > 0) {
+      weightedAvgBuyRate = totalGrossCost / totalUnits;
+      avgCostPerUnit = totalCost / totalUnits;
+    }
+    var afterFeeUnit = rate * (1 - s);
+    for (i = 0; i < lots.length; i++) {
+      var lot = lots[i];
+      var pp = 0;
+      if (lot.costPerUnit > 0) pp = (afterFeeUnit - lot.costPerUnit) / lot.costPerUnit * 100;
+      lot.profitPct = pp;
+      lot.marketValue = lot.units * rate;
+      lot.unrealized = lot.marketValue - lot.totalCost;
+      lot.unrealizedPct = 0;
+      if (lot.totalCost > 0) lot.unrealizedPct = lot.unrealized / lot.totalCost * 100;
+      lot.netUnrealized = lot.units * afterFeeUnit - lot.totalCost;
+    }
+    var bepAfterSellFee = 0;
+    if (totalUnits > 0) bepAfterSellFee = (totalCost + sellFixed) / (totalUnits * (1 - s));
+    var marketValue = totalUnits * rate;
+    var markToMarketProfit = marketValue - totalCost;
+    var markToMarketPct = 0;
+    if (totalCost > 0) markToMarketPct = markToMarketProfit / totalCost * 100;
+    var sellFeeAmount = 0;
+    if (totalUnits > 0) sellFeeAmount = marketValue * s + sellFixed;
+    var netProceeds = marketValue - sellFeeAmount;
+    var netProfit = 0;
+    if (totalUnits > 0) netProfit = netProceeds - totalCost;
+    var netProfitPct = 0;
+    if (totalCost > 0) netProfitPct = netProfit / totalCost * 100;
+
+    var fifoOrder = [];
+    var profitOrder = [];
+    for (i = 0; i < lots.length; i++) {
+      fifoOrder.push(i);
+      profitOrder.push(i);
+    }
+    profitOrder.sort(function(a, b){
+      var pa = lots[a].profitPct;
+      var pb = lots[b].profitPct;
+      if (pb > pa + 1e-12) return 1;
+      if (pa > pb + 1e-12) return -1;
+      var ca = lots[a].costPerUnit;
+      var cb = lots[b].costPerUnit;
+      if (ca < cb - 1e-12) return -1;
+      if (ca > cb + 1e-12) return 1;
+      return a - b;
+    });
+
+    var requestedRaw = parseNum(cfg.sellUnits);
+    var sellAll = false;
+    var requested = requestedRaw;
+    if (requested <= 0) {
+      requested = totalUnits;
+      sellAll = true;
+    }
+    var effective = Math.min(requested, totalUnits);
+    var clamped = false;
+    if (requested > totalUnits + 1e-9) clamped = true;
+    if (totalUnits <= 0) {
+      effective = 0;
+      clamped = false;
+      sellAll = false;
+    }
+
+    var fifo = simulate(fifoOrder, lots, effective, rate, s, sellFixed, totalCost, totalUnits);
+    var profit = simulate(profitOrder, lots, effective, rate, s, sellFixed, totalCost, totalUnits);
+
+    var scenarios = [];
+    for (i = 0; i < SCENARIOS.length; i++) {
+      var delta = SCENARIOS[i];
+      var sr = rate * (1 + delta / 100);
+      var smv = totalUnits * sr;
+      var sfee = 0;
+      if (totalUnits > 0) sfee = smv * s + sellFixed;
+      var snet = smv - sfee;
+      var sprofit = 0;
+      if (totalUnits > 0) sprofit = snet - totalCost;
+      var spct = 0;
+      if (totalCost > 0) spct = sprofit / totalCost * 100;
+      var svb = 0;
+      if (bepAfterSellFee > 0) svb = (sr / bepAfterSellFee - 1) * 100;
+      scenarios.push({
+        deltaPct: delta, rate: sr, marketValue: smv, sellFee: sfee,
+        netProceeds: snet, netProfit: sprofit, netProfitPct: spct, vsBepPct: svb
+      });
+    }
+
+    return {
+      pairCode: pinfo.code, foreign: pinfo.foreign, base: pinfo.base, isCustom: pinfo.isCustom,
+      rate: rate, sellFeePct: sellFeePct, sellFixed: sellFixed,
+      lots: lots, lotCount: lots.length,
+      totalUnits: totalUnits, totalGrossCost: totalGrossCost, totalBuyFees: totalBuyFees, totalCost: totalCost,
+      weightedAvgBuyRate: weightedAvgBuyRate, avgCostPerUnit: avgCostPerUnit, bepAfterSellFee: bepAfterSellFee,
+      marketValue: marketValue, markToMarketProfit: markToMarketProfit, markToMarketPct: markToMarketPct,
+      sellFeeAmount: sellFeeAmount, netProceeds: netProceeds, netProfit: netProfit, netProfitPct: netProfitPct,
+      sellRequested: requested, sellAll: sellAll, sellEffective: effective, sellClamped: clamped,
+      fifo: fifo, profit: profit, scenarios: scenarios
+    };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.GBL_FX_CALC = calcFx;
+    window.GBL_FX_PAIRS = PAIRS;
+  }
+  if (typeof document === 'undefined') return;
+  var root = document.getElementById('gbl-fx');
+  if (!root) return;
+
+  function $(id){ return document.getElementById(id); }
+  function setText(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+  function setHTML(id, html){ var el = $(id); if (el) el.innerHTML = html; }
+  function setVal(id, v){ var el = $(id); if (el) el.value = v; }
+  function valOf(id){ var el = $(id); if (!el) return ''; return String(el.value == null ? '' : el.value); }
+  function showBtn(id, on){ var el = $(id); if (el) el.style.display = on ? 'inline-block' : 'none'; }
+
+  var DEFAULTS = {
+    pair: 'USD/KRW', customForeign: 'AUD', customBase: 'USD',
+    rate: '1,400', sellFeePct: '1.5', sellFixed: '0', sellUnits: '1,500', method: 'fifo',
+    newDate: '2026-12-30', newUnits: '', newRate: '', feeMode: 'pct', newFee: '0.8', newNote: ''
+  };
+  var SAMPLE_LOTS = [
+    { date: '2026-01-15', pair: 'USD/KRW', units: '1000', buyRate: '1360', feeMode: 'pct', feeValue: '0.8', note: 'January salary transfer' },
+    { date: '2026-03-12', pair: 'USD/KRW', units: '1200', buyRate: '1430', feeMode: 'pct', feeValue: '0.8', note: 'March invoice payout' },
+    { date: '2026-06-18', pair: 'USD/KRW', units: '900', buyRate: '1340', feeMode: 'pct', feeValue: '0.8', note: 'June dip — extra purchase' },
+    { date: '2026-10-05', pair: 'USD/KRW', units: '1100', buyRate: '1380', feeMode: 'fixed', feeValue: '15000', note: 'October transfer with fixed wire fee' }
+  ];
+
+  var lots = [];
+  var nextId = 1;
+  var editingId = null;
+
+  function copyLots(src){
+    var out = [];
+    if (!src) return out;
+    for (var i = 0; i < src.length; i++) {
+      var s = src[i] || {};
+      out.push({
+        id: s.id == null ? '' : String(s.id),
+        date: String(s.date == null ? '' : s.date),
+        pair: String(s.pair == null ? 'USD/KRW' : s.pair),
+        units: String(s.units == null ? '' : s.units),
+        buyRate: String(s.buyRate == null ? '' : s.buyRate),
+        feeMode: s.feeMode === 'fixed' ? 'fixed' : 'pct',
+        feeValue: String(s.feeValue == null ? '' : s.feeValue),
+        note: String(s.note == null ? '' : s.note)
+      });
+    }
+    return out;
+  }
+  function freshLots(src){
+    var out = [];
+    for (var i = 0; i < src.length; i++) {
+      var s = src[i];
+      out.push({
+        id: String(nextId), date: String(s.date), pair: String(s.pair),
+        units: String(s.units), buyRate: String(s.buyRate),
+        feeMode: s.feeMode === 'fixed' ? 'fixed' : 'pct',
+        feeValue: String(s.feeValue), note: String(s.note == null ? '' : s.note)
+      });
+      nextId += 1;
+    }
+    return out;
+  }
+
+  function currentPairCode(){
+    var p = valOf('fx-pair');
+    if (p === 'CUSTOM') return 'CUSTOM';
+    if (PAIRS[p]) return p;
+    return 'USD/KRW';
+  }
+  function activeLots(){
+    var pair = currentPairCode();
+    var out = [];
+    for (var i = 0; i < lots.length; i++) {
+      if (lots[i].pair === pair) out.push(lots[i]);
+    }
+    return out;
+  }
+  function getCfg(){
+    return {
+      pair: currentPairCode(),
+      customForeign: valOf('fx-custom-foreign'),
+      customBase: valOf('fx-custom-base'),
+      rate: valOf('fx-rate'),
+      sellFeePct: valOf('fx-sell-fee'),
+      sellFixed: valOf('fx-sell-fixed'),
+      sellUnits: valOf('fx-sell-units'),
+      lots: activeLots()
+    };
+  }
+
+  function formatTypedInput(el, maxDec){
+    if (!el) return;
+    var raw = el.value;
+    var s = String(raw == null ? '' : raw).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var intPart = (parts[0] || '').replace(/^0+(?=\d)/, '');
+    var hasDot = false;
+    if (maxDec > 0) {
+      if (parts.length > 1) hasDot = true;
+    }
+    var decPart = '';
+    if (hasDot) decPart = parts.slice(1).join('').slice(0, maxDec);
+    var out = '';
+    if (intPart !== '') out += groupDigits(intPart);
+    else if (hasDot) out += '0';
+    if (hasDot) out += '.' + decPart;
+    if (raw !== out) el.value = out;
+  }
+
+  function resetLotForm(){
+    setVal('fx-new-date', DEFAULTS.newDate);
+    setVal('fx-new-units', DEFAULTS.newUnits);
+    setVal('fx-new-rate', DEFAULTS.newRate);
+    setVal('fx-fee-mode', DEFAULTS.feeMode);
+    setVal('fx-new-fee', DEFAULTS.newFee);
+    setVal('fx-new-note', DEFAULTS.newNote);
+    setText('fx-add-lot', 'Add lot');
+    showBtn('fx-cancel-edit', false);
+  }
+
+  function renderPairUI(r){
+    var cw = $('fx-custom-wrap');
+    if (cw) cw.style.display = r.isCustom ? 'block' : 'none';
+    var desc = r.foreign + '/' + r.base + ' — foreign currency ' + r.foreign + ', accounting currency ' + r.base + '. The rate is ' + r.base + ' per 1 ' + r.foreign + '.';
+    if (r.isCustom) desc = 'Custom pair: ' + r.foreign + '/' + r.base + ' — the rate is ' + r.base + ' per 1 ' + r.foreign + '. Custom lots are stored under the Custom pair.';
+    setText('fx-pair-desc', desc);
+    setText('fx-addon-rate', r.base + '/' + r.foreign);
+    setText('fx-addon-buyrate', r.base + '/' + r.foreign);
+    setText('fx-addon-units', r.foreign);
+    setText('fx-addon-sellunits', r.foreign);
+    setText('fx-addon-sellfixed', r.base);
+    setText('fx-label-rate', 'Current or target sell rate (' + r.base + ' per 1 ' + r.foreign + ')');
+    setText('fx-label-buyrate', 'Buy rate (' + r.base + ' per 1 ' + r.foreign + ')');
+    setText('fx-out-label', 'Weighted-average cost per 1 ' + r.foreign + ' (buy fees included) — break-even before sell fee');
+    var mode = valOf('fx-fee-mode') === 'fixed' ? 'fixed' : 'pct';
+    if (mode === 'fixed') setText('fx-addon-fee', r.base);
+    else setText('fx-addon-fee', '%');
+  }
+
+  function renderLotsTable(r){
+    var h = '';
+    for (var i = 0; i < r.lots.length; i++) {
+      var lot = r.lots[i];
+      var feeTxt = fmtPct(lot.feeValue, 2);
+      if (lot.feeMode === 'fixed') feeTxt = fmtMoney(lot.feeValue, r.base, 2) + ' fixed';
+      var cls = '';
+      if (editingId !== null) {
+        if (String(editingId) === String(lot.id)) cls = ' class="is-editing"';
+      }
+      var plCls = 'fx-pos';
+      if (lot.profitPct < 0) plCls = 'fx-neg';
+      h += '<tr' + cls + '>'
+        + '<td>' + esc(lot.date === '' ? '(no date)' : lot.date) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(lot.units) + '</td>'
+        + '<td class="gbl-num">' + fmtRate(lot.buyRate, r.base) + '</td>'
+        + '<td class="gbl-num">' + esc(feeTxt) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(lot.costPerUnit, r.base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(lot.totalCost, r.base, 2) + '</td>'
+        + '<td class="gbl-num ' + plCls + '">' + fmtSignedPct(lot.profitPct) + '</td>'
+        + '<td>' + esc(lot.note === '' ? '—' : lot.note) + '</td>'
+        + '<td class="fx-actions"><button type="button" class="fx-mini-btn" data-edit="' + esc(lot.id) + '">Edit</button> <button type="button" class="fx-mini-btn is-danger" data-del="' + esc(lot.id) + '">Delete</button></td>'
+        + '</tr>';
+    }
+    if (h === '') {
+      h = '<tr><td colspan="9" class="fx-empty">No lots for this pair yet. Add a lot above, or press Load sample lots to try the USD/KRW example.</td></tr>';
+    }
+    setHTML('fx-lots-body', h);
+  }
+
+  function renderSummary(r){
+    var base = r.base;
+    var foreign = r.foreign;
+    if (r.lotCount > 0) {
+      setText('fx-out-avg', fmtRate(r.avgCostPerUnit, base));
+      setText('fx-out-sub', 'You hold ' + fmtQty(r.totalUnits) + ' ' + foreign + ' across ' + r.lotCount + ' lot(s) for a total cost of ' + fmtMoney(r.totalCost, base, 2) + '. Quoted weighted-average buy rate: ' + fmtRate(r.weightedAvgBuyRate, base) + ' per 1 ' + foreign + ' before fees. At ' + fmtRate(r.rate, base) + ' per 1 ' + foreign + ': ' + fmtSignedPct(r.markToMarketPct) + ' before the sell fee, ' + fmtSignedPct(r.netProfitPct) + ' after it. Break-even after the sell fee: ' + fmtRate(r.bepAfterSellFee, base) + '.');
+      setText('fx-kpi-units', fmtQty(r.totalUnits) + ' ' + foreign);
+      setText('fx-kpi-units-sub', r.lotCount + ' lot(s) recorded for ' + r.pairCode);
+      setText('fx-kpi-cost', fmtMoney(r.totalCost, base, 2));
+      setText('fx-kpi-cost-sub', 'Includes ' + fmtMoney(r.totalBuyFees, base, 2) + ' of buy fees');
+      setText('fx-kpi-avg', fmtRate(r.avgCostPerUnit, base));
+      setText('fx-kpi-avg-sub', 'Per 1 ' + foreign + ' · quoted average ' + fmtRate(r.weightedAvgBuyRate, base) + ' before fees');
+      setText('fx-kpi-bep', fmtRate(r.bepAfterSellFee, base));
+      var bepSub = 'Selling all units at a ' + fmtPct(r.sellFeePct, 2) + ' sell fee';
+      if (r.sellFixed > 0) bepSub += ' plus ' + fmtMoney(r.sellFixed, base, 2) + ' fixed';
+      setText('fx-kpi-bep-sub', bepSub);
+      setText('fx-kpi-value', fmtMoney(r.marketValue, base, 2));
+      setText('fx-kpi-value-sub', fmtQty(r.totalUnits) + ' ' + foreign + ' x ' + fmtRate(r.rate, base));
+      setText('fx-kpi-pl', fmtSignedMoney(r.markToMarketProfit, base, 2));
+      setText('fx-kpi-pl-sub', fmtSignedPct(r.markToMarketPct) + ' on cost, before the sell fee');
+      setText('fx-kpi-sellfee', fmtMoney(r.sellFeeAmount, base, 2));
+      var feeSub = fmtPct(r.sellFeePct, 2) + ' of gross';
+      if (r.sellFixed > 0) feeSub += ' plus ' + fmtMoney(r.sellFixed, base, 2) + ' fixed';
+      setText('fx-kpi-sellfee-sub', feeSub);
+      setText('fx-kpi-netpl', fmtSignedMoney(r.netProfit, base, 2));
+      setText('fx-kpi-netpl-sub', 'Net proceeds ' + fmtMoney(r.netProceeds, base, 2) + ' · ' + fmtSignedPct(r.netProfitPct) + ' on cost');
+      setText('fx-summary', 'You hold ' + fmtQty(r.totalUnits) + ' ' + foreign + ' across ' + r.lotCount + ' lot(s) for a total cost of ' + fmtMoney(r.totalCost, base, 2) + ' (' + fmtRate(r.avgCostPerUnit, base) + ' per 1 ' + foreign + '). At ' + fmtRate(r.rate, base) + ' per ' + foreign + ' the position is ' + fmtSignedMoney(r.markToMarketProfit, base, 2) + ' (' + fmtSignedPct(r.markToMarketPct) + ') before the sell fee and ' + fmtSignedMoney(r.netProfit, base, 2) + ' (' + fmtSignedPct(r.netProfitPct) + ') after it. Selling everything breaks even at ' + fmtRate(r.bepAfterSellFee, base) + ' per ' + foreign + '.');
+    } else {
+      setText('fx-out-avg', '—');
+      setText('fx-out-sub', 'No lots for ' + r.pairCode + ' yet. Add a lot above, or press Load sample lots to try the USD/KRW example.');
+      setText('fx-kpi-units', '—');
+      setText('fx-kpi-units-sub', '0 lots recorded for ' + r.pairCode);
+      setText('fx-kpi-cost', '—');
+      setText('fx-kpi-cost-sub', 'Add lots to see your invested principal');
+      setText('fx-kpi-avg', '—');
+      setText('fx-kpi-avg-sub', 'Per 1 ' + foreign + ' · buy fees included');
+      setText('fx-kpi-bep', '—');
+      setText('fx-kpi-bep-sub', 'Selling all units at a ' + fmtPct(r.sellFeePct, 2) + ' sell fee');
+      setText('fx-kpi-value', '—');
+      setText('fx-kpi-value-sub', 'At ' + fmtRate(r.rate, base) + ' per 1 ' + foreign);
+      setText('fx-kpi-pl', '—');
+      setText('fx-kpi-pl-sub', 'Unrealized profit or loss before the sell fee');
+      setText('fx-kpi-sellfee', '—');
+      setText('fx-kpi-sellfee-sub', fmtPct(r.sellFeePct, 2) + ' of gross proceeds');
+      setText('fx-kpi-netpl', '—');
+      setText('fx-kpi-netpl-sub', 'Estimated net profit or loss after the sell fee');
+      setText('fx-summary', 'Add at least one lot with units and a buy rate above 0 to see your weighted-average cost, break-even rate and sell simulation. This tool provides an informational estimate only, not financial, investment, tax, or trading advice.');
+    }
+  }
+
+  function methodRow(label, sim, isCurrent, base){
+    var cls = '';
+    if (isCurrent) cls = ' class="is-current"';
+    var plCls = 'fx-pos';
+    if (sim.realized < 0) plCls = 'fx-neg';
+    return '<tr' + cls + '>'
+      + '<td>' + esc(label) + '</td>'
+      + '<td class="gbl-num">' + fmtQty(sim.unitsSold) + '</td>'
+      + '<td class="gbl-num">' + fmtMoney(sim.grossProceeds, base, 2) + '</td>'
+      + '<td class="gbl-num">' + fmtMoney(sim.sellFee, base, 2) + '</td>'
+      + '<td class="gbl-num">' + fmtMoney(sim.netProceeds, base, 2) + '</td>'
+      + '<td class="gbl-num">' + fmtMoney(sim.costBasis, base, 2) + '</td>'
+      + '<td class="gbl-num ' + plCls + '">' + fmtSignedMoney(sim.realized, base, 2) + '</td>'
+      + '<td class="gbl-num ' + plCls + '">' + fmtSignedPct(sim.realizedPct) + '</td>'
+      + '<td class="gbl-num">' + fmtQty(sim.remainingUnits) + '</td>'
+      + '<td class="gbl-num">' + fmtMoney(sim.remainingCost, base, 2) + '</td>'
+      + '</tr>';
+  }
+
+  function renderSell(r, method){
+    var base = r.base;
+    if (r.lotCount > 0) {
+      var h = '';
+      h += methodRow('FIFO — oldest lot first', r.fifo, method === 'fifo', base);
+      h += methodRow('Highest-profit lot first', r.profit, method === 'profit', base);
+      setHTML('fx-compare-body', h);
+    } else {
+      setHTML('fx-compare-body', '<tr><td colspan="10" class="fx-empty">Add lots to compare FIFO and highest-profit lot first.</td></tr>');
+    }
+
+    var plan = r.fifo;
+    var planName = 'FIFO — oldest lot first';
+    if (method === 'profit') {
+      plan = r.profit;
+      planName = 'Highest-profit lot first';
+    }
+
+    var body = '';
+    for (var i = 0; i < plan.rows.length; i++) {
+      var row = plan.rows[i];
+      var rowCls = 'fx-pos';
+      if (row.realized < 0) rowCls = 'fx-neg';
+      body += '<tr>'
+        + '<td>' + (i + 1) + '</td>'
+        + '<td>' + esc(row.date === '' ? '(no date)' : row.date) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(row.unitsSold) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.costPerUnit, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.grossProceeds, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.sellFee, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.costBasis, base, 2) + '</td>'
+        + '<td class="gbl-num ' + rowCls + '">' + fmtSignedMoney(row.realized, base, 2) + '</td>'
+        + '<td class="gbl-num ' + rowCls + '">' + fmtSignedPct(row.realizedPct) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(row.remainingUnits) + '</td>'
+        + '</tr>';
+    }
+    if (body === '') {
+      body = '<tr><td colspan="10" class="fx-empty">No sale simulated yet. Add lots and enter a positive number of units to sell.</td></tr>';
+    } else {
+      var totCls = 'fx-pos';
+      if (plan.realized < 0) totCls = 'fx-neg';
+      body += '<tr class="fx-total-row">'
+        + '<td colspan="2">Total — ' + esc(planName) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(plan.unitsSold) + '</td>'
+        + '<td class="gbl-num">—</td>'
+        + '<td class="gbl-num">' + fmtMoney(plan.grossProceeds, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(plan.sellFee, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(plan.costBasis, base, 2) + '</td>'
+        + '<td class="gbl-num ' + totCls + '">' + fmtSignedMoney(plan.realized, base, 2) + '</td>'
+        + '<td class="gbl-num ' + totCls + '">' + fmtSignedPct(plan.realizedPct) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(plan.remainingUnits) + '</td>'
+        + '</tr>';
+    }
+    setHTML('fx-sell-plan-body', body);
+
+    var rem = '';
+    for (var j = 0; j < plan.remainingRows.length; j++) {
+      var rr = plan.remainingRows[j];
+      var rrCls = 'fx-pos';
+      if (rr.unrealized < 0) rrCls = 'fx-neg';
+      var rrPctCls = 'fx-pos';
+      if (rr.profitPct < 0) rrPctCls = 'fx-neg';
+      rem += '<tr>'
+        + '<td>' + esc(rr.date === '' ? '(no date)' : rr.date) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(rr.unitsRemaining) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(rr.costPerUnit, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(rr.costBasisRemaining, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(rr.valueAtRate, base, 2) + '</td>'
+        + '<td class="gbl-num ' + rrCls + '">' + fmtSignedMoney(rr.unrealized, base, 2) + '</td>'
+        + '<td class="gbl-num ' + rrPctCls + '">' + fmtSignedPct(rr.profitPct) + '</td>'
+        + '</tr>';
+    }
+    if (rem === '') rem = '<tr><td colspan="7" class="fx-empty">No lots remain after this sale.</td></tr>';
+    setHTML('fx-sell-remain-body', rem);
+
+    var msg;
+    if (r.lotCount === 0) {
+      msg = 'Add lots first to simulate a sale.';
+    } else if (r.sellClamped) {
+      msg = 'You asked to sell ' + fmtQty(r.sellRequested) + ' ' + r.foreign + ' but only ' + fmtQty(r.totalUnits) + ' are held — the simulation sells all ' + fmtQty(r.totalUnits) + ' units.';
+    } else if (r.sellAll) {
+      msg = 'Showing a simulation of selling all ' + fmtQty(r.totalUnits) + ' ' + r.foreign + ' (units to sell was blank or 0).';
+    } else {
+      msg = 'Showing a simulation of selling ' + fmtQty(r.sellEffective) + ' of ' + fmtQty(r.totalUnits) + ' ' + r.foreign + ' at ' + fmtRate(r.rate, base) + ' per 1 ' + r.foreign + '. Chosen plan: ' + planName + '.';
+    }
+    setText('fx-sell-status', msg);
+  }
+
+  function renderScenarios(r){
+    var base = r.base;
+    var h = '';
+    for (var i = 0; i < r.scenarios.length; i++) {
+      var sc = r.scenarios[i];
+      var cls = '';
+      var lbl = (sc.deltaPct > 0 ? '+' : '') + sc.deltaPct + '%';
+      if (sc.deltaPct === 0) {
+        cls = ' class="is-current"';
+        lbl = '0% (current)';
+      }
+      var plCls = 'fx-pos';
+      if (sc.netProfit < 0) plCls = 'fx-neg';
+      h += '<tr' + cls + '>'
+        + '<td>' + lbl + '</td>'
+        + '<td class="gbl-num">' + fmtRate(sc.rate, base) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(sc.marketValue, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(sc.sellFee, base, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(sc.netProceeds, base, 2) + '</td>'
+        + '<td class="gbl-num ' + plCls + '">' + fmtSignedMoney(sc.netProfit, base, 2) + '</td>'
+        + '<td class="gbl-num ' + plCls + '">' + fmtSignedPct(sc.netProfitPct) + '</td>'
+        + '<td class="gbl-num">' + fmtSignedPct(sc.vsBepPct) + '</td>'
+        + '</tr>';
+    }
+    setHTML('fx-scenario-body', h);
+  }
+
+  function renderAll(){
+    var cfg = getCfg();
+    var r = calcFx(cfg);
+    renderPairUI(r);
+    renderLotsTable(r);
+    renderSummary(r);
+    var method = valOf('fx-method') === 'profit' ? 'profit' : 'fifo';
+    renderSell(r, method);
+    renderScenarios(r);
+    return r;
+  }
+
+  function storageSet(key, value){
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  function storageGet(key){
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+  function storageRemove(key){
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function saveAll(){
+    var data = {
+      version: 1,
+      pair: valOf('fx-pair'), customForeign: valOf('fx-custom-foreign'), customBase: valOf('fx-custom-base'),
+      rate: valOf('fx-rate'), sellFeePct: valOf('fx-sell-fee'), sellFixed: valOf('fx-sell-fixed'),
+      sellUnits: valOf('fx-sell-units'), method: valOf('fx-method'), nextId: nextId, lots: copyLots(lots)
+    };
+    var ok = storageSet(STORAGE_KEY, JSON.stringify(data));
+    if (ok) setText('fx-save-status', 'Saved in this browser (localStorage) on this device only.');
+    else setText('fx-save-status', 'Browser storage is blocked — lots stay in this page only until you close it.');
+  }
+
+  function applyFields(data){
+    data = data || {};
+    if (data.pair === 'CUSTOM' || PAIRS[data.pair]) setVal('fx-pair', data.pair);
+    else setVal('fx-pair', DEFAULTS.pair);
+    setVal('fx-custom-foreign', data.customForeign == null ? DEFAULTS.customForeign : String(data.customForeign));
+    setVal('fx-custom-base', data.customBase == null ? DEFAULTS.customBase : String(data.customBase));
+    setVal('fx-rate', data.rate == null ? DEFAULTS.rate : String(data.rate));
+    setVal('fx-sell-fee', data.sellFeePct == null ? DEFAULTS.sellFeePct : String(data.sellFeePct));
+    setVal('fx-sell-fixed', data.sellFixed == null ? DEFAULTS.sellFixed : String(data.sellFixed));
+    setVal('fx-sell-units', data.sellUnits == null ? DEFAULTS.sellUnits : String(data.sellUnits));
+    setVal('fx-method', data.method === 'profit' ? 'profit' : 'fifo');
+  }
+
+  function loadSaved(){
+    var raw = storageGet(STORAGE_KEY);
+    if (!raw) return false;
+    var data = null;
+    try {
+      data = JSON.parse(raw);
+    } catch (err) {
+      data = null;
+    }
+    if (!data) return false;
+    if (typeof data !== 'object') return false;
+    applyFields(data);
+    var out = [];
+    var maxId = 0;
+    if (data.lots) {
+      for (var i = 0; i < data.lots.length; i++) {
+        if (out.length >= MAX_LOTS) break;
+        var src = data.lots[i] || {};
+        var nl = normLot(src);
+        if (nl.units <= 0) continue;
+        if (nl.buyRate <= 0) continue;
+        var idStr = src.id == null ? '' : String(src.id);
+        var idNum = parseNum(idStr);
+        if (idStr === '') {
+          maxId += 1;
+          idStr = String(maxId);
+        }
+        if (idNum > maxId) maxId = idNum;
+        var lpair = src.pair;
+        if (lpair !== 'CUSTOM') {
+          if (!PAIRS[lpair]) lpair = 'USD/KRW';
+        }
+        out.push({
+          id: idStr,
+          date: nl.date,
+          pair: lpair,
+          units: String(nl.units),
+          buyRate: String(nl.buyRate),
+          feeMode: nl.feeMode,
+          feeValue: String(nl.feeValue),
+          note: nl.note
+        });
+      }
+    }
+    lots = out;
+    nextId = Math.max(maxId + 1, parseNum(data.nextId), 1);
+    return true;
+  }
+
+  function addOrSaveLot(){
+    var units = parseNum(valOf('fx-new-units'));
+    var buyRate = parseNum(valOf('fx-new-rate'));
+    if (units <= 0) {
+      setText('fx-lot-status', 'Enter units above 0 to add a lot.');
+      return;
+    }
+    if (buyRate <= 0) {
+      setText('fx-lot-status', 'Enter a buy rate above 0 to add a lot.');
+      return;
+    }
+    if (lots.length >= MAX_LOTS) {
+      setText('fx-lot-status', 'Lot limit reached (' + MAX_LOTS + ' lots). Delete a lot before adding more.');
+      return;
+    }
+    var date = valOf('fx-new-date');
+    var feeMode = valOf('fx-fee-mode') === 'fixed' ? 'fixed' : 'pct';
+    var feeValue = valOf('fx-new-fee');
+    if (feeValue.trim() === '') feeValue = '0';
+    var note = valOf('fx-new-note');
+    var target = null;
+    if (editingId !== null) {
+      for (var i = 0; i < lots.length; i++) {
+        if (String(lots[i].id) === String(editingId)) target = lots[i];
+      }
+    }
+    if (target) {
+      target.date = date;
+      target.units = String(units);
+      target.buyRate = String(buyRate);
+      target.feeMode = feeMode;
+      target.feeValue = feeValue;
+      target.note = note;
+      editingId = null;
+      resetLotForm();
+      renderAll();
+      saveAll();
+      setText('fx-lot-status', 'Saved changes to the lot dated ' + (date === '' ? '(no date)' : date) + '.');
+      return;
+    }
+    var pair = currentPairCode();
+    lots.push({
+      id: String(nextId), date: date, pair: pair, units: String(units),
+      buyRate: String(buyRate), feeMode: feeMode, feeValue: feeValue, note: note
+    });
+    nextId += 1;
+    editingId = null;
+    resetLotForm();
+    var r = renderAll();
+    saveAll();
+    setText('fx-lot-status', 'Added a lot: ' + fmtQty(units) + ' ' + r.foreign + ' at ' + fmtRate(buyRate, r.base) + '.');
+  }
+
+  function startEdit(id){
+    var lot = null;
+    for (var i = 0; i < lots.length; i++) {
+      if (String(lots[i].id) === String(id)) lot = lots[i];
+    }
+    if (!lot) return;
+    editingId = lot.id;
+    setVal('fx-new-date', lot.date);
+    setVal('fx-new-units', lot.units);
+    setVal('fx-new-rate', lot.buyRate);
+    setVal('fx-fee-mode', lot.feeMode === 'fixed' ? 'fixed' : 'pct');
+    setVal('fx-new-fee', lot.feeValue);
+    setVal('fx-new-note', lot.note);
+    setText('fx-add-lot', 'Save changes');
+    showBtn('fx-cancel-edit', true);
+    renderAll();
+    setText('fx-lot-status', 'Editing the lot dated ' + (lot.date === '' ? '(no date)' : lot.date) + ' — change the fields and press Save changes.');
+  }
+
+  function cancelEdit(){
+    editingId = null;
+    resetLotForm();
+    renderAll();
+    setText('fx-lot-status', 'Edit cancelled. The lot was not changed.');
+  }
+
+  function cancelEditQuiet(){
+    editingId = null;
+    resetLotForm();
+  }
+
+  function deleteLot(id){
+    var out = [];
+    for (var i = 0; i < lots.length; i++) {
+      if (String(lots[i].id) !== String(id)) out.push(lots[i]);
+    }
+    lots = out;
+    if (editingId !== null) {
+      if (String(editingId) === String(id)) {
+        editingId = null;
+        resetLotForm();
+      }
+    }
+    var r = renderAll();
+    saveAll();
+    setText('fx-lot-status', 'Deleted the lot (' + r.lotCount + ' lot(s) left for ' + r.pairCode + ').');
+  }
+
+  function onLotsClick(e){
+    if (!e) return;
+    var t = e.target;
+    if (!t) return;
+    if (typeof t.getAttribute !== 'function') return;
+    var editId = t.getAttribute('data-edit');
+    if (editId !== null) {
+      if (editId !== '') {
+        startEdit(editId);
+        return;
+      }
+    }
+    var delId = t.getAttribute('data-del');
+    if (delId !== null) {
+      if (delId !== '') deleteLot(delId);
+    }
+  }
+
+  function loadSample(){
+    setVal('fx-pair', 'USD/KRW');
+    setVal('fx-custom-foreign', DEFAULTS.customForeign);
+    setVal('fx-custom-base', DEFAULTS.customBase);
+    setVal('fx-rate', DEFAULTS.rate);
+    setVal('fx-sell-fee', DEFAULTS.sellFeePct);
+    setVal('fx-sell-fixed', DEFAULTS.sellFixed);
+    setVal('fx-sell-units', DEFAULTS.sellUnits);
+    setVal('fx-method', DEFAULTS.method);
+    editingId = null;
+    resetLotForm();
+    var kept = [];
+    for (var i = 0; i < lots.length; i++) {
+      if (lots[i].pair !== 'USD/KRW') kept.push(lots[i]);
+    }
+    lots = kept.concat(freshLots(SAMPLE_LOTS));
+    var r = renderAll();
+    saveAll();
+    setText('fx-lot-status', 'Sample USD/KRW lots loaded: ' + r.lotCount + ' lots, ' + fmtQty(r.totalUnits) + ' ' + r.foreign + '.');
+  }
+
+  function resetAll(){
+    storageRemove(STORAGE_KEY);
+    setVal('fx-pair', DEFAULTS.pair);
+    setVal('fx-custom-foreign', DEFAULTS.customForeign);
+    setVal('fx-custom-base', DEFAULTS.customBase);
+    setVal('fx-rate', DEFAULTS.rate);
+    setVal('fx-sell-fee', DEFAULTS.sellFeePct);
+    setVal('fx-sell-fixed', DEFAULTS.sellFixed);
+    setVal('fx-sell-units', DEFAULTS.sellUnits);
+    setVal('fx-method', DEFAULTS.method);
+    lots = [];
+    editingId = null;
+    resetLotForm();
+    renderAll();
+    setVal('fx-export-out', '');
+    setText('fx-lot-status', 'All lots cleared and example settings restored. Add a lot or press Load sample lots to start again.');
+    setText('fx-save-status', 'Cleared the saved data in this browser.');
+    setText('fx-export-status', 'Exports appear in the box below when you press Export JSON or Export CSV.');
+  }
+
+  function useAllUnits(){
+    var r = calcFx(getCfg());
+    setVal('fx-sell-units', fmtQty(r.totalUnits));
+    renderAll();
+    saveAll();
+    if (r.totalUnits > 0) setText('fx-sell-status', 'Units to sell set to all ' + fmtQty(r.totalUnits) + ' ' + r.foreign + ' held.');
+    else setText('fx-sell-status', 'There are no lots to sell for this pair.');
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function buildCsv(){
+    var header = ['Pair', 'Date', 'Units', 'Buy Rate', 'Buy Fee Mode', 'Buy Fee Value', 'Buy Fee Amount', 'Cost Per Unit', 'Total Cost', 'Note'];
+    var sorted = lots.slice(0);
+    sorted.sort(function(a, b){
+      var pa = String(a.pair);
+      var pb = String(b.pair);
+      if (pa < pb) return -1;
+      if (pa > pb) return 1;
+      var da = a.date === '' ? '9999-12-31' : a.date;
+      var db = b.date === '' ? '9999-12-31' : b.date;
+      if (da < db) return -1;
+      if (da > db) return 1;
+      return parseNum(a.id) - parseNum(b.id);
+    });
+    var lines = [header.join(',')];
+    for (var i = 0; i < sorted.length; i++) {
+      var lot = normLot(sorted[i]);
+      var vals = [sorted[i].pair, lot.date, numPlain(lot.units), numPlain(lot.buyRate), lot.feeMode, numPlain(lot.feeValue), numPlain(lot.buyFee), numPlain(lot.costPerUnit), numPlain(lot.totalCost), lot.note];
+      var cells = [];
+      for (var c = 0; c < vals.length; c++) cells.push(csvCell(vals[c]));
+      lines.push(cells.join(','));
+    }
+    return lines.join('\n');
+  }
+
+  function buildJson(){
+    var r = calcFx(getCfg());
+    var outLots = [];
+    for (var i = 0; i < lots.length; i++) {
+      var lot = normLot(lots[i]);
+      outLots.push({
+        id: lots[i].id, pair: lots[i].pair, date: lot.date, units: lot.units, buyRate: lot.buyRate,
+        feeMode: lot.feeMode, feeValue: lot.feeValue, buyFee: round2(lot.buyFee),
+        costPerUnit: round4(lot.costPerUnit), totalCost: round2(lot.totalCost), note: lot.note
+      });
+    }
+    return {
+      format: 'gbl-fx-lots-v1',
+      pair: { code: r.pairCode, foreign: r.foreign, base: r.base },
+      rate: r.rate, sellFeePct: r.sellFeePct, sellFixed: r.sellFixed, sellUnits: r.sellEffective,
+      summary: {
+        lots: r.lotCount, totalUnits: round4(r.totalUnits), totalCost: round2(r.totalCost),
+        avgCostPerUnit: round4(r.avgCostPerUnit), bepAfterSellFee: round4(r.bepAfterSellFee),
+        marketValue: round2(r.marketValue), netProfit: round2(r.netProfit), netProfitPct: round2(r.netProfitPct),
+        fifoRealized: round2(r.fifo.realized), profitFirstRealized: round2(r.profit.realized)
+      },
+      lots: outLots
+    };
+  }
+
+  function downloadText(filename, mime, text){
+    try {
+      if (typeof Blob === 'undefined') return false;
+      if (typeof URL === 'undefined') return false;
+      if (typeof URL.createObjectURL !== 'function') return false;
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      if (!a) return false;
+      a.href = url;
+      a.download = filename;
+      if (typeof a.click === 'function') a.click();
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function exportCsv(){
+    var csv = buildCsv();
+    setVal('fx-export-out', csv);
+    var dl = downloadText('fx-lots-export.csv', 'text/csv', csv);
+    var msg = 'CSV export generated for ' + lots.length + ' lot(s) across all pairs. ';
+    if (dl) msg += 'Download started; the text is also in the box below.';
+    else msg += 'Copy it from the box below or press Copy CSV.';
+    setText('fx-export-status', msg);
+  }
+
+  function exportJson(){
+    var txt = JSON.stringify(buildJson(), null, 2);
+    setVal('fx-export-out', txt);
+    var dl = downloadText('fx-lots-export.json', 'application/json', txt);
+    var msg = 'JSON export generated for ' + lots.length + ' lot(s) across all pairs. ';
+    if (dl) msg += 'Download started; the text is also in the box below.';
+    else msg += 'Copy it from the box below.';
+    setText('fx-export-status', msg);
+  }
+
+  function fallbackCopy(){
+    var box = $('fx-export-out');
+    var ok = false;
+    if (box) {
+      try {
+        if (typeof box.focus === 'function') box.focus();
+        if (typeof box.select === 'function') box.select();
+        if (typeof box.setSelectionRange === 'function') box.setSelectionRange(0, String(box.value).length);
+        if (typeof document.execCommand === 'function') ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+    }
+    if (ok) setText('fx-export-status', 'CSV copied to clipboard.');
+    else setText('fx-export-status', 'Automatic copy is not available here — the box is selected; press Ctrl+C (Cmd+C on Mac) to copy.');
+  }
+
+  function copyCsv(){
+    var csv = buildCsv();
+    setVal('fx-export-out', csv);
+    var clip = null;
+    if (typeof navigator !== 'undefined') {
+      if (navigator.clipboard) {
+        if (typeof navigator.clipboard.writeText === 'function') clip = navigator.clipboard;
+      }
+    }
+    if (clip) {
+      try {
+        clip.writeText(csv).then(function(){ setText('fx-export-status', 'CSV copied to clipboard.'); }, function(){ fallbackCopy(); });
+        setText('fx-export-status', 'CSV copied to clipboard.');
+        return;
+      } catch (err) {
+        fallbackCopy();
+        return;
+      }
+    }
+    fallbackCopy();
+  }
+
+  // ---------- initial state ----------
+  nextId = 1;
+  lots = freshLots(SAMPLE_LOTS);
+  var restored = loadSaved();
+  resetLotForm();
+  renderAll();
+  if (restored) {
+    setText('fx-save-status', 'Restored your saved lots from this browser (localStorage).');
+  } else {
+    saveAll();
+  }
+
+  // ---------- listeners ----------
+  var rateEl = $('fx-rate');
+  if (rateEl) {
+    rateEl.addEventListener('input', function(){ formatTypedInput(rateEl, 4); renderAll(); saveAll(); });
+  }
+  var sellFeeEl = $('fx-sell-fee');
+  if (sellFeeEl) {
+    sellFeeEl.addEventListener('input', function(){ formatTypedInput(sellFeeEl, 2); renderAll(); saveAll(); });
+  }
+  var sellFixedEl = $('fx-sell-fixed');
+  if (sellFixedEl) {
+    sellFixedEl.addEventListener('input', function(){ formatTypedInput(sellFixedEl, 2); renderAll(); saveAll(); });
+  }
+  var sellUnitsEl = $('fx-sell-units');
+  if (sellUnitsEl) {
+    sellUnitsEl.addEventListener('input', function(){ formatTypedInput(sellUnitsEl, 2); renderAll(); saveAll(); });
+  }
+  var pairEl = $('fx-pair');
+  if (pairEl) {
+    pairEl.addEventListener('change', function(){ cancelEditQuiet(); renderAll(); saveAll(); });
+  }
+  var cfEl = $('fx-custom-foreign');
+  if (cfEl) cfEl.addEventListener('input', function(){ renderAll(); saveAll(); });
+  var cbEl = $('fx-custom-base');
+  if (cbEl) cbEl.addEventListener('input', function(){ renderAll(); saveAll(); });
+  var methodEl = $('fx-method');
+  if (methodEl) methodEl.addEventListener('change', function(){ renderAll(); saveAll(); });
+  var feeModeEl = $('fx-fee-mode');
+  if (feeModeEl) feeModeEl.addEventListener('change', function(){ renderAll(); saveAll(); });
+  var newUnitsEl = $('fx-new-units');
+  if (newUnitsEl) newUnitsEl.addEventListener('input', function(){ formatTypedInput(newUnitsEl, 2); });
+  var newRateEl = $('fx-new-rate');
+  if (newRateEl) newRateEl.addEventListener('input', function(){ formatTypedInput(newRateEl, 4); });
+  var newFeeEl = $('fx-new-fee');
+  if (newFeeEl) newFeeEl.addEventListener('input', function(){ formatTypedInput(newFeeEl, 2); });
+
+  var addBtn = $('fx-add-lot');
+  if (addBtn) addBtn.addEventListener('click', addOrSaveLot);
+  var cancelBtn = $('fx-cancel-edit');
+  if (cancelBtn) cancelBtn.addEventListener('click', cancelEdit);
+  var lotsBody = $('fx-lots-body');
+  if (lotsBody) lotsBody.addEventListener('click', onLotsClick);
+  var sampleBtn = $('fx-load-sample');
+  if (sampleBtn) sampleBtn.addEventListener('click', loadSample);
+  var resetBtn = $('fx-reset-all');
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+  var sellAllBtn = $('fx-sell-all');
+  if (sellAllBtn) sellAllBtn.addEventListener('click', useAllUnits);
+  var exportJsonBtn = $('fx-export-json');
+  if (exportJsonBtn) exportJsonBtn.addEventListener('click', exportJson);
+  var exportCsvBtn = $('fx-export-csv');
+  if (exportCsvBtn) exportCsvBtn.addEventListener('click', exportCsv);
+  var copyCsvBtn = $('fx-copy-csv');
+  if (copyCsvBtn) copyCsvBtn.addEventListener('click', copyCsv);
+})();
+</script>
+</body>
+</html>
