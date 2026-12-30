@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest and Savings Goal Calculator — Free Offline Tool</title>
+<meta name="description" content="Free offline compound interest calculator: project future value with monthly contributions, APY, inflation and tax drag, and solve your savings goal.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mogleyam.github.io/freelance-rate-calculator/compound-interest/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Compound Interest and Savings Goal Calculator">
+<meta property="og:description" content="Project compound growth with recurring contributions, APY, inflation and tax drag, then reverse-solve a savings target. No sign-up, no data sent.">
+<meta property="og:url" content="https://mogleyam.github.io/freelance-rate-calculator/compound-interest/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compound Interest and Savings Goal Calculator">
+<meta name="twitter:description" content="Project compound growth with recurring contributions, APY, inflation and tax drag, then reverse-solve a savings target. No sign-up, no data sent.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body style="margin:0;background:#f4f8fc">
+<div class="gbl-ci" id="gbl-ci">
+<style>
+.gbl-ci{
+  --gbl-navy:#0f2f52; --gbl-navy2:#1a4d80; --gbl-teal:#0e7c6f; --gbl-teal-soft:#e3f4f1;
+  --gbl-amber:#9a5209; --gbl-amber-soft:#fdf2d9; --gbl-red:#b42318; --gbl-red-soft:#fde8e6;
+  --gbl-blue:#1d5fa8; --gbl-blue-soft:#e8f0fa; --gbl-gold:#a16207; --gbl-gold-soft:#fdf3d8;
+  --gbl-goldbar:#d99a1e;
+  --gbl-ink:#1c2a37; --gbl-muted:#586a7c; --gbl-line:#d9e3ee; --gbl-bg:#f4f8fc; --gbl-card:#ffffff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.66; color:var(--gbl-ink); letter-spacing:-.005em; text-align:left;
+  -webkit-text-size-adjust:100%; max-width:940px; margin:0 auto; padding:18px 14px 28px; word-break:normal;
+}
+.gbl-ci *,.gbl-ci *::before,.gbl-ci *::after{box-sizing:border-box}
+.gbl-ci h1,.gbl-ci h2,.gbl-ci h3,.gbl-ci h4{margin:0;padding:0;border:0;background:none;color:var(--gbl-navy);font-family:inherit;font-weight:800;line-height:1.3;letter-spacing:-.015em;text-transform:none;text-shadow:none}
+.gbl-ci h1{font-size:1.62rem}
+.gbl-ci h2{font-size:1.35rem}
+.gbl-ci h3{font-size:1.12rem;margin:0 0 10px}
+.gbl-ci h4{font-size:1.02rem;margin:20px 0 8px}
+.gbl-ci p{margin:0 0 10px}
+.gbl-ci ul,.gbl-ci ol{margin:0 0 12px;padding-left:1.25em}
+.gbl-ci li{margin:0 0 6px}
+.gbl-ci a{color:var(--gbl-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.gbl-ci a:hover{color:var(--gbl-navy)}
+.gbl-ci table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:.9em;background:#fff}
+.gbl-ci th,.gbl-ci td{border:1px solid var(--gbl-line);padding:8px 9px;text-align:left;vertical-align:top}
+.gbl-ci th{background:#edf4fb;font-weight:700;color:var(--gbl-navy);white-space:nowrap}
+.gbl-ci td.gbl-num,.gbl-ci th.gbl-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbl-ci button{font-family:inherit;cursor:pointer}
+.gbl-ci code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eef4fa;border-radius:5px;padding:1px 5px;color:var(--gbl-navy);word-break:break-word}
+.gbl-ci .gbl-hero{background:linear-gradient(135deg,#0f2f52 0%,#1a4d80 62%,#0e7c6f 135%);color:#fff;border-radius:20px;padding:26px 24px 24px;margin:0 0 16px;position:relative;overflow:hidden}
+.gbl-ci .gbl-hero::after{content:"";position:absolute;right:-46px;top:-56px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.gbl-ci .gbl-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.16);color:#fff;padding:4px 11px;border-radius:999px;margin:0 0 11px}
+.gbl-ci .gbl-hero h1{color:#fff;margin:0 0 8px}
+.gbl-ci .gbl-hero-lead{margin:0;color:#e3eefb;font-size:.98rem;max-width:740px}
+.gbl-ci .gbl-hero-lead strong{color:#fff}
+.gbl-ci .gbl-card{background:var(--gbl-card);border:1px solid var(--gbl-line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px;box-shadow:0 6px 18px rgba(15,47,82,.05)}
+.gbl-ci .gbl-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.gbl-ci .gbl-card-head h2,.gbl-ci .gbl-card-head h3{margin:0}
+.gbl-ci .gbl-btn{border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.86rem;font-weight:700;padding:9px 14px;border-radius:10px;line-height:1.25;min-height:40px}
+.gbl-ci .gbl-btn:hover{background:#eef4fa}
+.gbl-ci .gbl-btn.is-primary{background:var(--gbl-teal);border-color:var(--gbl-teal);color:#fff}
+.gbl-ci .gbl-btn.is-primary:hover{background:#0b6a5f}
+.gbl-ci .gbl-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.gbl-ci .gbl-btn-row.is-tight{margin:0}
+.gbl-ci .ci-btn-row{margin:0 0 12px}
+.gbl-ci .gbl-status{font-size:.8rem;color:var(--gbl-muted);font-weight:600;line-height:1.45}
+.gbl-ci .gbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 16px;margin:0 0 6px}
+.gbl-ci .gbl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.gbl-ci .gbl-field.is-wide{grid-column:1/-1}
+.gbl-ci .gbl-label{font-size:.85rem;font-weight:700;color:var(--gbl-navy);line-height:1.4}
+.gbl-ci .gbl-input{width:100%;padding:11px 12px;border:1px solid var(--gbl-line);border-radius:10px;background:#fff;color:var(--gbl-ink);font-size:16px;font-weight:600;line-height:1.4;box-shadow:none;margin:0;min-height:44px}
+.gbl-ci .gbl-input:focus{outline:none;border-color:var(--gbl-teal);box-shadow:0 0 0 3px rgba(14,124,111,.18)}
+.gbl-ci select.gbl-input{appearance:auto;-webkit-appearance:auto;padding-right:30px}
+.gbl-ci textarea.gbl-input{min-height:120px;resize:vertical;line-height:1.5;font-weight:500;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.gbl-ci .gbl-hint{font-size:.79rem;color:var(--gbl-muted);line-height:1.55}
+.gbl-ci .gbl-input-wrap{position:relative;display:flex;align-items:stretch}
+.gbl-ci .gbl-unit-addon{display:flex;align-items:center;justify-content:center;min-width:38px;padding:0 8px;flex:0 0 auto;background:#eef4fa;border:1px solid var(--gbl-line);border-right:0;border-radius:10px 0 0 10px;color:var(--gbl-muted);font-weight:700;font-size:.85rem;white-space:nowrap}
+.gbl-ci .gbl-input-wrap .gbl-input{border-radius:0 10px 10px 0;flex:1 1 auto;min-width:0}
+.gbl-ci .gbl-result-head{display:flex;flex-direction:column;gap:6px;background:var(--gbl-teal-soft);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.gbl-ci .gbl-result-tag{align-self:flex-start;font-size:.76rem;font-weight:800;color:#fff;background:var(--gbl-teal);padding:3px 9px;border-radius:999px}
+.gbl-ci .gbl-result-label{display:block;font-size:.86rem;font-weight:700;color:#0b5a51}
+.gbl-ci .gbl-result-value{display:block;font-size:2.05rem;font-weight:900;color:var(--gbl-navy);letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-ci .gbl-result-sub{display:block;font-size:.85rem;color:#28535a;line-height:1.55}
+.gbl-ci .gbl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gbl-ci .gbl-kpi{border:1px solid var(--gbl-line);border-radius:12px;padding:12px 13px;background:#fbfdff;min-width:0}
+.gbl-ci .gbl-kpi-label{display:block;font-size:.77rem;font-weight:700;color:var(--gbl-muted);line-height:1.4}
+.gbl-ci .gbl-kpi-value{display:block;font-size:1.16rem;font-weight:800;color:var(--gbl-navy);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-ci .gbl-kpi-sub{display:block;font-size:.76rem;color:var(--gbl-muted);line-height:1.45;margin-top:2px}
+.gbl-ci .gbl-kpi.is-gold{background:var(--gbl-gold-soft);border-color:#ecd698}
+.gbl-ci .gbl-kpi.is-good{background:#f2fbf7;border-color:#bfe6d8}
+.gbl-ci .gbl-kpi.is-warn{background:#fffaf0;border-color:#f1dcb0}
+.gbl-ci .gbl-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:10px}
+.gbl-ci .gbl-table-wrap table{margin:0;min-width:620px}
+.gbl-ci .gbl-table-wrap tr.is-current td{background:#eef6f4;font-weight:800;color:var(--gbl-navy)}
+.gbl-ci .ci-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;background:#fff;border:1px solid var(--gbl-line);border-radius:14px;padding:8px;box-shadow:0 6px 18px rgba(15,47,82,.05)}
+.gbl-ci .ci-tab{flex:1 1 240px;border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.9rem;font-weight:800;padding:11px 14px;border-radius:10px;line-height:1.3;min-height:46px;text-align:center}
+.gbl-ci .ci-tab:hover{background:#eef4fa}
+.gbl-ci .ci-tab.is-active{background:var(--gbl-navy);border-color:var(--gbl-navy);color:#fff}
+.gbl-ci .ci-currency-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:10px 16px;align-items:end}
+.gbl-ci .ci-mix{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#eef4fa;border:1px solid var(--gbl-line);margin:0 0 8px}
+.gbl-ci .ci-mix-principal{background:var(--gbl-teal);height:100%;width:0}
+.gbl-ci .ci-mix-interest{background:var(--gbl-goldbar);height:100%;width:0}
+.gbl-ci .ci-mix-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--gbl-muted);font-weight:600;margin:0 0 4px}
+.gbl-ci .ci-mix-legend strong{color:var(--gbl-navy);font-weight:800}
+.gbl-ci .ci-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.gbl-ci .ci-dot.is-principal{background:var(--gbl-teal)}
+.gbl-ci .ci-dot.is-interest{background:var(--gbl-goldbar)}
+.gbl-ci .ci-chart{display:block;width:100%;max-width:620px;height:auto;margin:0 auto 10px;background:#fbfdff;border:1px solid var(--gbl-line);border-radius:12px}
+.gbl-ci .ci-chart text{font-family:inherit;font-size:12px;fill:#586a7c}
+.gbl-ci .ci-chart .ci-grid{stroke:#d9e3ee;stroke-width:1}
+.gbl-ci .ci-chart .ci-axis{stroke:#b6c6d6;stroke-width:1.2}
+.gbl-ci .ci-total-row td{background:#f1f7f5;font-weight:800;color:var(--gbl-navy)}
+.gbl-ci .ci-empty{color:var(--gbl-muted);text-align:center;padding:14px 10px;font-weight:600}
+.gbl-ci .ci-year-wrap table{min-width:760px}
+.gbl-ci .ci-scenario-wrap table{min-width:700px}
+.gbl-ci .gbl-article .gbl-table-wrap table{min-width:560px}
+.gbl-ci .gbl-note{background:var(--gbl-amber-soft);border:1px solid #efd9a6;color:#5b3b08;border-radius:12px;padding:13px 15px;font-size:.84rem;line-height:1.65;margin:0 0 14px}
+.gbl-ci .gbl-note strong{color:#4a2f05}
+.gbl-ci .gbl-article h2{margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--gbl-teal)}
+.gbl-ci .gbl-article h2:first-child{margin-top:0}
+.gbl-ci .gbl-article h3{margin:20px 0 8px}
+.gbl-ci .gbl-article table{font-size:.89em}
+.gbl-ci .gbl-check{list-style:none;padding-left:0}
+.gbl-ci .gbl-check li{position:relative;padding-left:22px}
+.gbl-ci .gbl-check li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--gbl-teal)}
+.gbl-ci .gbl-faq{margin:4px 0 0}
+.gbl-ci .gbl-faq details{border:1px solid var(--gbl-line);border-radius:12px;padding:0;margin:0 0 9px;background:#fbfdff;overflow:hidden}
+.gbl-ci .gbl-faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:800;font-size:.94rem;color:var(--gbl-navy);position:relative;line-height:1.45}
+.gbl-ci .gbl-faq summary::-webkit-details-marker{display:none}
+.gbl-ci .gbl-faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:700;color:var(--gbl-teal);line-height:1}
+.gbl-ci .gbl-faq details[open] summary::after{content:"-"}
+.gbl-ci .gbl-faq .gbl-faq-a{padding:0 14px 13px;font-size:.9rem;color:#33465a;line-height:1.7}
+.gbl-ci .gbl-faq .gbl-faq-a p:last-child{margin-bottom:0}
+.gbl-ci .gbl-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--gbl-line);font-size:.78rem;color:var(--gbl-muted);line-height:1.6}
+.gbl-ci noscript{display:block;background:var(--gbl-red-soft);color:var(--gbl-red);padding:10px 12px;border-radius:8px;font-size:.86rem;margin:0 0 12px}
+.gbl-ci .gbl-subhead{margin:18px 0 10px;font-size:.98rem;color:var(--gbl-navy)}
+.gbl-ci .gbl-subhead:first-child{margin-top:0}
+.gbl-ci .gbl-plain{margin:0;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff;padding:0;overflow:hidden}
+.gbl-ci .gbl-plain-label{display:block;padding:11px 14px 8px;font-weight:800;font-size:.88rem;color:var(--gbl-navy)}
+.gbl-ci .gbl-plain textarea{width:100%;min-height:150px;border:0;border-top:1px solid var(--gbl-line);border-radius:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:500;line-height:1.5;padding:11px 13px;resize:vertical;background:#fff;color:var(--gbl-ink);display:block}
+.gbl-ci .ci-formula{background:#f4f8fc;border:1px solid var(--gbl-line);border-radius:10px;padding:10px 13px;margin:0 0 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;font-weight:600;color:var(--gbl-navy);overflow-x:auto;white-space:nowrap}
+@media (max-width:640px){
+  .gbl-ci{font-size:15.5px;padding:12px 10px 22px}
+  .gbl-ci h1{font-size:1.34rem}
+  .gbl-ci .gbl-hero{padding:20px 18px 18px;border-radius:16px}
+  .gbl-ci .gbl-card{padding:16px 15px 14px;border-radius:15px}
+  .gbl-ci .gbl-result-value{font-size:1.7rem}
+  .gbl-ci .gbl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gbl-ci .gbl-kpi{padding:10px 10px}
+  .gbl-ci .gbl-kpi-value{font-size:1.02rem}
+  .gbl-ci th,.gbl-ci td{padding:7px 8px}
+  .gbl-ci .gbl-btn{padding:9px 12px}
+  .gbl-ci .ci-currency-grid{grid-template-columns:1fr}
+  .gbl-ci .ci-tab{flex:1 1 100%}
+}
+</style>
+
+<header class="gbl-hero">
+  <span class="gbl-badge">Free offline compound interest calculator · Updated December 2026 · Educational estimator</span>
+  <h1>Compound Interest and Savings Goal Calculator</h1>
+  <p class="gbl-hero-lead">Project how your <strong>initial deposit and recurring contributions</strong> grow with <strong>compound interest</strong>, see the <strong>after-tax and inflation-adjusted value</strong>, then reverse-solve how much to save each month — or how long a savings goal will take. <strong>Free, no sign-up, no account — everything runs in your browser.</strong></p>
+</header>
+
+<noscript>This compound interest calculator needs JavaScript. Please allow JavaScript in your browser to use it.</noscript>
+
+<div class="gbl-note">
+  <strong>Please read first — this tool provides an informational estimate only, not financial, investment, tax, or legal advice.</strong><br>
+  It applies the numbers you type to standard compound-interest formulas. It does not connect to any bank or account, does not fetch rates, and does not suggest what to buy or where to save. Interest rates, inflation and tax rules change; confirm the terms with your provider and ask a qualified tax professional. More free tools: <a href="../">Freelance Margin and Tax Calculator</a>, <a href="../invoice-calculator/">Freelance Hourly Rate and Invoice Calculator</a> and <a href="../fx-lot-tracker/">FX Lot Tracker</a>.
+</div>
+
+<section class="gbl-card" aria-label="Display currency">
+  <div class="ci-currency-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-currency">Display currency</label>
+      <select class="gbl-input" id="ci-currency">
+        <option value="USD" selected>USD — US dollar ($)</option>
+        <option value="GBP">GBP — British pound (£)</option>
+        <option value="CAD">CAD — Canadian dollar (CA$)</option>
+        <option value="AUD">AUD — Australian dollar (A$)</option>
+        <option value="EUR">EUR — Euro (€)</option>
+      </select>
+    </div>
+    <span class="gbl-hint">Changing the currency only changes the symbol shown — no exchange-rate conversion is applied. Your inputs stay exactly as you typed them.</span>
+  </div>
+</section>
+
+<div class="ci-tabs" role="tablist" aria-label="Calculator mode">
+  <button class="ci-tab is-active" id="ci-tab-a" type="button" role="tab" aria-selected="true" aria-controls="ci-panel-a">Mode A · Future Value (Compound Growth)</button>
+  <button class="ci-tab" id="ci-tab-b" type="button" role="tab" aria-selected="false" aria-controls="ci-panel-b">Mode B · Savings Goal Planner</button>
+</div>
+
+<div id="ci-panel-a" role="tabpanel" aria-labelledby="ci-tab-a">
+
+<section class="gbl-card" aria-label="Future value inputs">
+  <div class="gbl-card-head">
+    <h2>Mode A · Growth inputs</h2>
+    <span class="gbl-hint" id="ci-save-status" role="status">Auto-save is on — inputs stay in this browser only.</span>
+  </div>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-initial">Initial deposit</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="ci-a-sym-initial">$</span>
+        <input class="gbl-input" id="ci-a-initial" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10,000">
+      </div>
+      <span class="gbl-hint">Lump sum you start with today. Enter 0 if you start from nothing.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-contrib">Recurring contribution</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="ci-a-sym-contrib">$</span>
+        <input class="gbl-input" id="ci-a-contrib" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500">
+      </div>
+      <span class="gbl-hint">Amount added at the end of every contribution period.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-freq">Contribution frequency</label>
+      <select class="gbl-input" id="ci-a-freq">
+        <option value="monthly" selected>Monthly (12 per year)</option>
+        <option value="quarterly">Quarterly (4 per year)</option>
+        <option value="annual">Annually (1 per year)</option>
+      </select>
+      <span class="gbl-hint">How often you add the recurring contribution, at the end of each period.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-rate">Annual interest rate (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="ci-a-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5">
+      </div>
+      <span class="gbl-hint">Nominal annual rate, before tax and inflation. 0% to 100%.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-comp">Compounding frequency</label>
+      <select class="gbl-input" id="ci-a-comp">
+        <option value="daily">Daily (365 per year)</option>
+        <option value="monthly" selected>Monthly (12 per year)</option>
+        <option value="quarterly">Quarterly (4 per year)</option>
+        <option value="annual">Annually (1 per year)</option>
+      </select>
+      <span class="gbl-hint">How often interest is added to the balance.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-years">Investment period (years)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">yrs</span>
+        <input class="gbl-input" id="ci-a-years" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
+      </div>
+      <span class="gbl-hint">Whole years, 1 to 60 (decimals are rounded to the nearest year).</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-inflation">Expected inflation (% per year)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="ci-a-inflation" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.5">
+      </div>
+      <span class="gbl-hint">Used only for the inflation-adjusted (real) value. Enter 0 to ignore inflation.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-a-tax">Tax drag on interest (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="ci-a-tax" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="15">
+      </div>
+      <span class="gbl-hint">Share of each period's interest lost to tax. Enter 0 for tax-free or tax-deferred accounts.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Future value results" aria-live="polite">
+  <div class="gbl-card-head">
+    <h2>Results · Future Value</h2>
+    <span class="gbl-hint" id="ci-a-mode-note">Nominal balance, before tax and inflation</span>
+  </div>
+  <div class="gbl-result-head">
+    <span class="gbl-result-tag">Final balance (nominal)</span>
+    <span class="gbl-result-value" id="ci-a-result">—</span>
+    <span class="gbl-result-sub" id="ci-a-result-sub">—</span>
+  </div>
+  <div class="gbl-kpis">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Total contributed</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-contrib">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-contrib-sub">—</span>
+    </div>
+    <div class="gbl-kpi is-good">
+      <span class="gbl-kpi-label">Total compound interest</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-interest">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-interest-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Earnings ratio</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-ratio">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-ratio-sub">—</span>
+    </div>
+    <div class="gbl-kpi is-gold">
+      <span class="gbl-kpi-label">After-tax balance</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-aftertax">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-aftertax-sub">—</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Tax cost (nominal minus after-tax)</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-tax">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-tax-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Real value (today's money)</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-real">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-real-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">APY / EAR</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-apy">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-apy-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Growth multiple</span>
+      <span class="gbl-kpi-value" id="ci-a-kpi-multiple">—</span>
+      <span class="gbl-kpi-sub" id="ci-a-kpi-multiple-sub">—</span>
+    </div>
+  </div>
+  <h3 class="gbl-subhead">Principal vs compound interest</h3>
+  <div class="ci-mix" role="img" aria-label="Share of total contributions and compound interest in the final balance">
+    <div class="ci-mix-principal" id="ci-mix-principal"></div>
+    <div class="ci-mix-interest" id="ci-mix-interest"></div>
+  </div>
+  <div class="ci-mix-legend">
+    <span><span class="ci-dot is-principal"></span>Principal (contributions) <strong id="ci-mix-principal-pct">—</strong></span>
+    <span><span class="ci-dot is-interest"></span>Compound interest <strong id="ci-mix-interest-pct">—</strong></span>
+  </div>
+  <span class="gbl-hint">Share of the nominal final balance: the bar shows how much of the ending balance came from your own deposits and how much came from interest.</span>
+</section>
+
+<section class="gbl-card" aria-label="Year-by-year growth schedule">
+  <div class="gbl-card-head">
+    <h2>Year-by-year growth schedule</h2>
+    <span class="gbl-hint" id="ci-year-note">—</span>
+  </div>
+  <svg class="ci-chart" id="ci-chart" viewBox="0 0 480 264" role="img" aria-label="Stacked bar chart of cumulative principal and compound interest at the end of each year"></svg>
+  <div class="ci-mix-legend">
+    <span><span class="ci-dot is-principal"></span>Principal (initial deposit + contributions)</span>
+    <span><span class="ci-dot is-interest"></span>Compound interest</span>
+  </div>
+  <span class="gbl-hint">Each bar is the end of one year. The gold top is the interest earned to date; the teal base is the money you put in.</span>
+  <h3 class="gbl-subhead">Year-by-Year Breakdown Table</h3>
+  <div class="gbl-table-wrap ci-year-wrap">
+    <table>
+      <thead>
+        <tr><th>Year</th><th class="gbl-num">Opening Balance</th><th class="gbl-num">Contributions</th><th class="gbl-num">Interest Earned</th><th class="gbl-num">Ending Balance</th><th class="gbl-num">Real Value</th></tr>
+      </thead>
+      <tbody id="ci-year-body"></tbody>
+    </table>
+  </div>
+  <span class="gbl-hint" id="ci-year-hint">The Contributions column counts recurring deposits made during the year; your initial deposit appears in the Year 1 opening balance. Real Value = ending balance ÷ (1 + inflation)^year.</span>
+</section>
+
+<section class="gbl-card" aria-label="Rate comparison scenario matrix">
+  <div class="gbl-card-head">
+    <h2>Rate comparison — scenario matrix</h2>
+    <span class="gbl-hint" id="ci-scenario-note">Mode A plan at −2 to +2 percentage points</span>
+  </div>
+  <div class="gbl-table-wrap ci-scenario-wrap">
+    <table>
+      <thead>
+        <tr><th>Rate shift</th><th class="gbl-num">Annual rate</th><th class="gbl-num">APY / EAR</th><th class="gbl-num">Final balance</th><th class="gbl-num">Total interest</th><th class="gbl-num">Difference vs current</th></tr>
+      </thead>
+      <tbody id="ci-scenario-body"></tbody>
+    </table>
+  </div>
+  <span class="gbl-hint">Each row re-runs the Mode A plan with the annual rate shifted by that many percentage points. Rates never go below 0%. Contribution amount, contribution frequency, compounding frequency and years stay the same.</span>
+</section>
+
+</div>
+
+<div id="ci-panel-b" role="tabpanel" aria-labelledby="ci-tab-b" style="display:none">
+
+<section class="gbl-card" aria-label="Savings goal inputs">
+  <div class="gbl-card-head">
+    <h2>Mode B · Savings Goal Planner inputs</h2>
+    <span class="gbl-hint" id="ci-b-solve-hint">Reverse solve: find the monthly contribution</span>
+  </div>
+  <div class="gbl-grid">
+    <div class="gbl-field is-wide">
+      <label class="gbl-label" for="ci-b-solve">What should the planner solve for?</label>
+      <select class="gbl-input" id="ci-b-solve">
+        <option value="contrib" selected>Monthly contribution needed for a set time frame</option>
+        <option value="time">Time needed for a set monthly contribution</option>
+      </select>
+      <span class="gbl-hint" id="ci-b-solve-desc">Enter a goal, a time frame and a rate — the calculator works out the monthly amount.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-b-goal">Target goal</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="ci-b-sym-goal">$</span>
+        <input class="gbl-input" id="ci-b-goal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50,000">
+      </div>
+      <span class="gbl-hint">The amount you want to have at the end.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-b-initial">Initial funds</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="ci-b-sym-initial">$</span>
+        <input class="gbl-input" id="ci-b-initial" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5,000">
+      </div>
+      <span class="gbl-hint">Money already set aside for this goal today (0 is fine).</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-b-rate">Annual interest rate (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="ci-b-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5">
+      </div>
+      <span class="gbl-hint">Nominal annual rate, before tax and inflation. 0% to 100%.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="ci-b-comp">Compounding frequency</label>
+      <select class="gbl-input" id="ci-b-comp">
+        <option value="daily">Daily (365 per year)</option>
+        <option value="monthly" selected>Monthly (12 per year)</option>
+        <option value="quarterly">Quarterly (4 per year)</option>
+        <option value="annual">Annually (1 per year)</option>
+      </select>
+      <span class="gbl-hint">Contributions are always made monthly at the end of each month.</span>
+    </div>
+
+    <div class="gbl-field" id="ci-b-years-field">
+      <label class="gbl-label" for="ci-b-years">Years available</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">yrs</span>
+        <input class="gbl-input" id="ci-b-years" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
+      </div>
+      <span class="gbl-hint">Whole years, 1 to 60 (decimals are rounded to the nearest year).</span>
+    </div>
+
+    <div class="gbl-field" id="ci-b-contrib-field">
+      <label class="gbl-label" for="ci-b-contrib">Monthly contribution</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="ci-b-sym-contrib">$</span>
+        <input class="gbl-input" id="ci-b-contrib" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500">
+      </div>
+      <span class="gbl-hint">The amount you plan to add at the end of every month.</span>
+    </div>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Savings goal results" aria-live="polite">
+  <div class="gbl-card-head">
+    <h2>Results · Savings Goal Planner</h2>
+    <span class="gbl-hint">Monthly contributions at the end of each month</span>
+  </div>
+  <div class="gbl-result-head">
+    <span class="gbl-result-tag" id="ci-b-result-tag">Required monthly contribution</span>
+    <span class="gbl-result-value" id="ci-b-result">—</span>
+    <span class="gbl-result-sub" id="ci-b-result-sub">—</span>
+  </div>
+  <span class="gbl-hint" id="ci-b-status" role="status">—</span>
+
+  <div class="gbl-kpis" id="ci-b-kpis-contrib" style="margin-top:14px">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Annual contribution</span>
+      <span class="gbl-kpi-value" id="ci-b-c-annual">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-annual-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Total contributed</span>
+      <span class="gbl-kpi-value" id="ci-b-c-total">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-total-sub">—</span>
+    </div>
+    <div class="gbl-kpi is-good">
+      <span class="gbl-kpi-label">Interest earned by target date</span>
+      <span class="gbl-kpi-value" id="ci-b-c-interest">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-interest-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Projected balance at target date</span>
+      <span class="gbl-kpi-value" id="ci-b-c-projected">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-projected-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">APY / EAR</span>
+      <span class="gbl-kpi-value" id="ci-b-c-apy">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-apy-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Months in plan</span>
+      <span class="gbl-kpi-value" id="ci-b-c-months">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-c-months-sub">—</span>
+    </div>
+  </div>
+
+  <div class="gbl-kpis" id="ci-b-kpis-time" style="display:none;margin-top:14px">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Time to goal</span>
+      <span class="gbl-kpi-value" id="ci-b-t-months">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-months-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Total contributed</span>
+      <span class="gbl-kpi-value" id="ci-b-t-total">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-total-sub">—</span>
+    </div>
+    <div class="gbl-kpi is-good">
+      <span class="gbl-kpi-label">Interest earned</span>
+      <span class="gbl-kpi-value" id="ci-b-t-interest">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-interest-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Balance when goal is reached</span>
+      <span class="gbl-kpi-value" id="ci-b-t-balance">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-balance-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">APY / EAR</span>
+      <span class="gbl-kpi-value" id="ci-b-t-apy">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-apy-sub">—</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Monthly contribution used</span>
+      <span class="gbl-kpi-value" id="ci-b-t-contrib">—</span>
+      <span class="gbl-kpi-sub" id="ci-b-t-contrib-sub">—</span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="gbl-card" aria-label="Export and reset">
+  <div class="gbl-card-head">
+    <h2>Export and reset</h2>
+    <span class="gbl-hint" id="ci-export-status" role="status">CSV exports appear in the box below.</span>
+  </div>
+  <div class="gbl-btn-row is-tight ci-btn-row">
+    <button class="gbl-btn is-primary" id="ci-export-csv" type="button">Export CSV</button>
+    <button class="gbl-btn" id="ci-copy-csv" type="button">Copy CSV</button>
+    <button class="gbl-btn" id="ci-reset-all" type="button">Reset all</button>
+  </div>
+  <div class="gbl-plain">
+    <label class="gbl-plain-label" for="ci-export-out">CSV export — summary, year-by-year table, rate comparison and Mode B result</label>
+    <textarea id="ci-export-out" readonly aria-label="CSV export text"></textarea>
+  </div>
+</section>
+
+<section class="gbl-card gbl-article">
+  <h2>What this compound interest calculator does</h2>
+  <p>Compound interest is interest added to your balance, so later interest is calculated on a larger sum. This page shows that growth year by year in two ways. <b>Mode A</b> projects a starting deposit and recurring contributions at a nominal annual rate, with any compounding frequency, inflation assumption and tax drag. <b>Mode B</b> works backwards: it finds the monthly contribution needed to reach a savings goal in a set time, or the months a fixed contribution will take. Everything runs in your browser — nothing is uploaded and no account is needed.</p>
+
+  <h2>The compound interest formula explained</h2>
+  <p>The calculator uses the standard future value formula for a lump sum plus deposits made at the end of each contribution period:</p>
+  <div class="ci-formula">FV = P × (1 + i)^n + C × ((1 + i)^n − 1) ÷ i</div>
+  <ul>
+    <li><b>P</b> is the initial deposit.</li>
+    <li><b>C</b> is the recurring contribution (monthly, quarterly or annual).</li>
+    <li><b>i</b> is the interest rate for one contribution period, as a decimal.</li>
+    <li><b>n</b> is the number of contribution periods (years × periods per year).</li>
+  </ul>
+  <p>When compounding and contribution frequencies differ, i is not the annual rate divided by twelve. The calculator converts the nominal annual rate r, compounded m times a year, into the equivalent rate for one contribution period: <code>i = (1 + r ÷ m)^(m ÷ k) − 1</code>, where k is contributions per year. At 5% compounded monthly with monthly contributions, i = 0.4167% per month. At 5% compounded daily with monthly contributions, i = (1 + 0.05 ÷ 365)^(365 ÷ 12) − 1 = 0.4175% per month. If i is zero the formula simplifies to FV = P + C × n. The second term is an ordinary annuity: each deposit earns interest from the end of the period in which it is made.</p>
+
+  <h2>APY vs APR: which rate are you really comparing?</h2>
+  <p>The annual rate you type is a nominal rate (APR), quoted before compounding. Two accounts can both advertise 5% and pay different amounts if one compounds monthly and the other annually. The effective annual rate — also called APY (annual percentage yield) or EAR — folds compounding into one yearly number:</p>
+  <div class="ci-formula">APY = (1 + r ÷ m)^m − 1</div>
+  <p>At 5% nominal, annual compounding gives 5.00%, quarterly 5.09%, monthly 5.12% and daily 5.13%. Use APY to compare offers with different compounding frequencies and APR when a contract states its nominal rate. This calculator shows both.</p>
+
+  <h2>How regular contributions change the result</h2>
+  <p>A one-time deposit grows by (1 + i)^n. A recurring contribution adds a second stream: each deposit has less time to compound than the one before, but later deposits keep joining a base that already earns interest. With the example on this page — $10,000 to start, $500 a month, 5% compounded monthly, 10 years — deposits total $70,000 and the final balance is $94,111.23. The compound interest is $24,111.23, an earnings ratio of 34.4%. Contribution frequency matters too: $500 a month earns interest during the year, while a single $6,000 deposit at year end earns nothing until the following year. Monthly contributions therefore beat annual ones of the same yearly total.</p>
+
+  <h2>The Rule of 72</h2>
+  <p>The Rule of 72 estimates how long money takes to double: divide 72 by the annual rate. At 6% it suggests 12 years; the exact answer for annual compounding is ln(2) ÷ ln(1.06) = 11.9 years. At 3% it gives 24 years against an exact 23.4. It is closest for rates between about 4% and 10%. Use it as a mental check, not a replacement for a calculator, and note that regular contributions change the average age of the money.</p>
+
+  <h2>Inflation and taxes: real value and tax drag</h2>
+  <p>A 5% balance growing while prices rise 2.5% does not gain 2.5% in purchasing power. Real value is <code>nominal ÷ (1 + inflation)^years</code>: the $94,111.23 example is worth $73,519.55 in today's money after ten years at 2.5% inflation. This is a single constant assumption; actual inflation varies by year and by what you buy.</p>
+  <p>Tax drag is the share of each period's interest lost to tax. The calculator applies your tax rate to each period's interest and compounds the rest, so the after-tax periodic rate is <code>i × (1 − tax rate)</code>. At 15%, the example ends at $89,888.05 instead of $94,111.23 — a tax cost of $4,223.18 — and the after-tax APY drops from 5.12% to 4.33%. Real tax rules are more complex; treat this as a rough drag.</p>
+
+  <h2>How Mode B solves a savings goal</h2>
+  <p>Mode B reverses the formula. Choose "Monthly contribution needed for a set time frame" and enter a goal, initial funds, rate, compounding frequency and years. The calculator solves:</p>
+  <div class="ci-formula">C = (goal − P × (1 + i)^n) × i ÷ ((1 + i)^n − 1)</div>
+  <p>For a $50,000 goal, $5,000 saved, 5% compounded monthly and ten years, the exact answer is $268.96 a month. It rounds up to the nearest cent ($268.97) so the plan reaches the goal, projecting $50,001.32. If your initial funds already pass the goal, the required contribution is $0.</p>
+  <p>Choose "Time needed for a set monthly contribution" to solve for months. With the same goal and $500 a month, the balance hits $50,000 after 73.95 months, reported as 74 months — 6 years 2 months — at $50,035.37. At a 0% rate, time is the gap divided by the monthly amount. With no contribution and no growth, the goal cannot be reached and the calculator says so. Contributions are at the end of each month.</p>
+
+  <h2>Reading the year-by-year schedule and the rate comparison</h2>
+  <p>The schedule lists, for each year, the opening balance, contributions made during the year, interest earned, ending balance and real value in today's money. The chart above draws them as stacked bars: the teal base is your own money (initial deposit plus contributions), the gold top is compound interest. In year one of the example, $6,000 of contributions and $651.05 of interest raise the balance from $10,000 to $16,651.05; by year ten annual interest is $4,421.17 — the interest itself now earns interest.</p>
+  <p>The rate comparison re-runs the Mode A plan at −2, −1, 0, +1 and +2 percentage points around your rate. At 3% the example ends at $83,364.24; at 7% at $106,639.02, which is $12,527.78 more than at 5%. The rate never falls below 0%. It is a what-if comparison, not a forecast.</p>
+
+  <h2>How to use the calculator</h2>
+  <ol>
+    <li><b>Pick a display currency</b> (USD, GBP, CAD, AUD or EUR). Only the symbol changes — no conversion is applied.</li>
+    <li><b>In Mode A</b>, enter the initial deposit, recurring contribution, contribution frequency, annual rate, compounding frequency and years. Set inflation and tax drag to 0 to ignore them.</li>
+    <li><b>Read the results</b>: final balance, total contributed, compound interest, earnings ratio, after-tax balance, tax cost, real value, APY / EAR and growth multiple.</li>
+    <li><b>Check the chart and table</b>, then the rate comparison at ±1 and ±2 percentage points.</li>
+    <li><b>Switch to Mode B</b> to solve a goal for the monthly amount or the time needed.</li>
+    <li><b>Export CSV or Copy CSV</b> to keep the tables. Inputs save in this browser; Reset all clears them.</li>
+  </ol>
+
+  <h2>What this calculator does not include</h2>
+  <ul>
+    <li>Bank or account connections, live rates, or comparisons of specific accounts.</li>
+    <li>Country-specific tax rules, brackets or deductions.</li>
+    <li>Variable rates, fees, or changing contribution amounts.</li>
+    <li>Investment advice, product picks, or promises about future returns.</li>
+  </ul>
+  <p>This page provides an informational estimate only, not financial, investment, tax, or legal advice. Rates, inflation and tax rules change; confirm the terms with your provider and ask a qualified tax professional.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="gbl-faq">
+    <details>
+      <summary>Q1. What is the difference between APR and APY?</summary>
+      <div class="gbl-faq-a"><p>APR is the nominal annual rate before compounding. APY (also called EAR) is the effective annual rate after compounding: (1 + r ÷ m)^m − 1, where m is the number of compounding periods per year. At a 5% nominal rate, daily compounding gives about 5.13% APY and annual compounding exactly 5.00%. Use APY to compare accounts that compound at different frequencies.</p></div>
+    </details>
+    <details>
+      <summary>Q2. How does the calculator handle contributions when compounding is daily?</summary>
+      <div class="gbl-faq-a"><p>It converts the nominal annual rate into the equivalent rate for one contribution period. For 5% compounded daily with monthly contributions, the monthly-equivalent rate is (1 + 0.05 ÷ 365)^(365 ÷ 12) − 1 = 0.4175%. Each monthly deposit compounds at that rate for the months that remain.</p></div>
+    </details>
+    <details>
+      <summary>Q3. What is the Rule of 72 and how accurate is it?</summary>
+      <div class="gbl-faq-a"><p>Divide 72 by the annual rate to estimate the years money takes to double. At 6% the rule says 12 years; the exact answer is 11.9. At 3% it says 24 against an exact 23.4. It is close for rates between roughly 4% and 10%.</p></div>
+    </details>
+    <details>
+      <summary>Q4. How do inflation and tax drag change the result?</summary>
+      <div class="gbl-faq-a"><p>Inflation is removed by dividing the nominal balance by (1 + inflation)^years, giving today's money. Tax drag reduces each period's interest by the percentage you enter before the rest compounds. Both are single constant assumptions; recheck a real plan with actual inflation and your local tax rules.</p></div>
+    </details>
+    <details>
+      <summary>Q5. Is this calculator financial, investment or tax advice?</summary>
+      <div class="gbl-faq-a"><p>No. It applies the numbers you enter to standard compound-interest formulas. It provides an informational estimate only, not financial, investment, tax, or legal advice. It does not connect to any bank or account, does not fetch rates, and does not suggest what to buy or where to save.</p></div>
+    </details>
+  </div>
+
+  <p class="gbl-footer">Updated December 2026 · Free offline compound interest and savings goal calculator — informational estimate only, not financial, investment, tax, or legal advice. Every calculation runs locally in your browser; no data is sent anywhere. Companion tools: <a href="../">Freelance Margin and Tax Calculator</a> · <a href="../invoice-calculator/">Freelance Hourly Rate and Invoice Calculator</a> · <a href="../fx-lot-tracker/">FX Lot Tracker</a> · <a href="../privacy.html">Privacy Policy</a></p>
+</section>
+
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var STORAGE_KEY = 'gbl_ci_v1';
+  var CURRENCIES = {
+    USD: { sym: '$', name: 'US dollar' },
+    GBP: { sym: '\u00a3', name: 'British pound' },
+    CAD: { sym: 'CA$', name: 'Canadian dollar' },
+    AUD: { sym: 'A$', name: 'Australian dollar' },
+    EUR: { sym: '\u20ac', name: 'Euro' }
+  };
+  var FREQ = { monthly: 12, quarterly: 4, annual: 1 };
+  var COMP = { daily: 365, monthly: 12, quarterly: 4, annual: 1 };
+  var FREQ_WORD = { monthly: 'monthly', quarterly: 'quarterly', annual: 'annual' };
+  var COMP_WORD = { daily: 'compounded daily', monthly: 'compounded monthly', quarterly: 'compounded quarterly', annual: 'compounded annually' };
+  var SHIFTS = [-2, -1, 0, 1, 2];
+
+  function parseNum(v){
+    if (typeof v === 'number') {
+      if (isFinite(v)) return v;
+      return 0;
+    }
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var neg = s.charAt(0) === '-';
+    s = s.replace(/-/g, '');
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    if (neg) return -n;
+    return n;
+  }
+  function clampNum(n, lo, hi){
+    if (!isFinite(n)) return lo;
+    var out = Math.max(lo, Math.min(hi, n));
+    if (!isFinite(out)) return lo;
+    return out;
+  }
+  function capNum(n, cap){
+    if (!isFinite(n)) return 0;
+    if (n < 0) return 0;
+    if (n > cap) return cap;
+    return n;
+  }
+  function round2(n){
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 100 + 1e-7) / 100;
+  }
+  function round4(n){
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 10000 + 1e-7) / 10000;
+  }
+  function groupDigits(intStr){
+    return String(intStr).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtNumFixed(n, dec){
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var p = Math.pow(10, dec);
+    var r = Math.round(a * p + 1e-7) / p;
+    if (r === 0) neg = false;
+    var parts = r.toFixed(dec).split('.');
+    parts[0] = groupDigits(parts[0]);
+    if (neg) return '-' + parts.join('.');
+    return parts.join('.');
+  }
+  function symFor(code){
+    var c = String(code == null ? '' : code).toUpperCase();
+    if (CURRENCIES[c]) return CURRENCIES[c].sym;
+    return '$';
+  }
+  function fmtMoney(n, code, dec){
+    return symFor(code) + fmtNumFixed(n, dec);
+  }
+  function fmtSignedMoney(n, code, dec){
+    if (!isFinite(n)) n = 0;
+    if (n > 0) return '+' + fmtMoney(n, code, dec);
+    if (n < 0) return '-' + fmtMoney(-n, code, dec);
+    return fmtMoney(0, code, dec);
+  }
+  function fmtPct(p, dec){
+    if (!isFinite(p)) p = 0;
+    return fmtNumFixed(p, dec) + '%';
+  }
+  function fmtSignedPct(p, dec){
+    if (dec === undefined) dec = 2;
+    if (!isFinite(p)) p = 0;
+    if (p > 0) return '+' + fmtNumFixed(p, dec) + '%';
+    return fmtNumFixed(p, dec) + '%';
+  }
+  function trimZero(s){
+    return String(s).replace(/\.0$/, '');
+  }
+  function fmtCompact(n, code){
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var s;
+    if (a >= 1000000000000000) s = a.toExponential(1).replace('e+', 'e');
+    else if (a >= 1000000000000) s = trimZero(fmtNumFixed(a / 1000000000000, 1)) + 'T';
+    else if (a >= 1000000000) s = trimZero(fmtNumFixed(a / 1000000000, 1)) + 'B';
+    else if (a >= 1000000) s = trimZero(fmtNumFixed(a / 1000000, 1)) + 'M';
+    else if (a >= 1000) s = trimZero(fmtNumFixed(a / 1000, 1)) + 'K';
+    else s = fmtNumFixed(a, 0);
+    if (neg) s = '-' + s;
+    return symFor(code) + s;
+  }
+  function fmtDuration(months){
+    var m = Math.round(months);
+    if (m <= 0) return '0 months';
+    var yr = Math.floor(m / 12);
+    var rem = m % 12;
+    var parts = [];
+    if (yr > 0) parts.push(yr + (yr === 1 ? ' year' : ' years'));
+    if (rem > 0) parts.push(rem + (rem === 1 ? ' month' : ' months'));
+    return parts.join(' ');
+  }
+  function numPlain(n){
+    if (!isFinite(n)) return '0';
+    return String(Math.round(n * 10000 + 1e-7) / 10000);
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/\x26/g, '\x26amp;')
+      .replace(/</g, '\x26lt;')
+      .replace(/>/g, '\x26gt;')
+      .replace(/"/g, '\x26quot;')
+      .replace(/'/g, '\x26#39;');
+  }
+
+  // ---------- pure calculation engine ----------
+  function periodicRate(ratePct, compPerYear, freqPerYear){
+    var r = ratePct / 100;
+    if (r <= 0) return 0;
+    return Math.pow(1 + r / compPerYear, compPerYear / freqPerYear) - 1;
+  }
+  function effectiveAnnual(ratePct, compPerYear){
+    var r = ratePct / 100;
+    if (r <= 0) return 0;
+    return Math.pow(1 + r / compPerYear, compPerYear) - 1;
+  }
+  function fvCore(P, C, i, n){
+    if (n <= 0) return P;
+    if (i === 0) return P + C * n;
+    var g = Math.pow(1 + i, n);
+    var out = P * g + C * (g - 1) / i;
+    if (!isFinite(out)) return 0;
+    return out;
+  }
+
+  function calcA(acfg){
+    acfg = acfg || {};
+    var initial = capNum(parseNum(acfg.initial), 1000000000000);
+    var contrib = capNum(parseNum(acfg.contrib), 1000000000000);
+    var freqKey = FREQ[acfg.freq] ? acfg.freq : 'monthly';
+    var compKey = COMP[acfg.comp] ? acfg.comp : 'monthly';
+    var freqPerYear = FREQ[freqKey];
+    var compPerYear = COMP[compKey];
+    var rate = clampNum(parseNum(acfg.rate), 0, 100);
+    var years = Math.round(clampNum(parseNum(acfg.years), 1, 60));
+    var inflation = clampNum(parseNum(acfg.inflation), 0, 50);
+    var tax = clampNum(parseNum(acfg.tax), 0, 100);
+    var i = periodicRate(rate, compPerYear, freqPerYear);
+    var n = years * freqPerYear;
+    var apyPct = effectiveAnnual(rate, compPerYear) * 100;
+    var finalBalance = fvCore(initial, contrib, i, n);
+    var totalContributed = initial + contrib * n;
+    var totalInterest = finalBalance - totalContributed;
+    var earningsRatioPct = 0;
+    if (totalContributed > 0) earningsRatioPct = totalInterest / totalContributed * 100;
+    var iAfter = i * (1 - tax / 100);
+    var afterTaxBalance = fvCore(initial, contrib, iAfter, n);
+    var afterTaxInterest = afterTaxBalance - totalContributed;
+    var taxCost = finalBalance - afterTaxBalance;
+    var afterTaxApyPct = (Math.pow(1 + iAfter, freqPerYear) - 1) * 100;
+    var deflator = Math.pow(1 + inflation / 100, years);
+    var realValue = finalBalance / deflator;
+    var realAfterTax = afterTaxBalance / deflator;
+    var growthMultiple = 0;
+    if (totalContributed > 0) growthMultiple = finalBalance / totalContributed;
+
+    var schedule = [];
+    var bal = initial;
+    var y, p;
+    for (y = 1; y <= years; y++) {
+      var opening = bal;
+      var yearContrib = 0;
+      var yearInterest = 0;
+      for (p = 1; p <= freqPerYear; p++) {
+        var gain = bal * i;
+        yearInterest += gain;
+        bal = bal + gain + contrib;
+        yearContrib += contrib;
+      }
+      var dv = Math.pow(1 + inflation / 100, y);
+      schedule.push({ year: y, opening: opening, contributions: yearContrib, interest: yearInterest, ending: bal, realValue: bal / dv });
+    }
+
+    var scenarios = [];
+    for (var s = 0; s < SHIFTS.length; s++) {
+      var d = SHIFTS[s];
+      var sr = clampNum(rate + d, 0, 100);
+      var si = periodicRate(sr, compPerYear, freqPerYear);
+      var sfv = fvCore(initial, contrib, si, n);
+      scenarios.push({
+        shiftPp: d, rate: sr, apyPct: effectiveAnnual(sr, compPerYear) * 100,
+        finalBalance: sfv, totalInterest: sfv - totalContributed, difference: sfv - finalBalance
+      });
+    }
+
+    return {
+      initial: initial, contrib: contrib, freqKey: freqKey, compKey: compKey,
+      freqPerYear: freqPerYear, compPerYear: compPerYear,
+      rate: rate, years: years, inflation: inflation, tax: tax,
+      periodicRatePct: i * 100, nPeriods: n, apyPct: apyPct,
+      afterTaxPeriodicRatePct: iAfter * 100, afterTaxApyPct: afterTaxApyPct,
+      finalBalance: finalBalance, totalContributed: totalContributed, totalInterest: totalInterest,
+      earningsRatioPct: earningsRatioPct, afterTaxBalance: afterTaxBalance, afterTaxInterest: afterTaxInterest,
+      taxCost: taxCost, realValue: realValue, realAfterTax: realAfterTax, growthMultiple: growthMultiple,
+      schedule: schedule, scenarios: scenarios
+    };
+  }
+
+  function calcB(bcfg){
+    bcfg = bcfg || {};
+    var goal = capNum(parseNum(bcfg.goal), 1000000000000);
+    var initial = capNum(parseNum(bcfg.initial), 1000000000000);
+    var rate = clampNum(parseNum(bcfg.rate), 0, 100);
+    var compKey = COMP[bcfg.comp] ? bcfg.comp : 'monthly';
+    var compPerYear = COMP[compKey];
+    var solve = bcfg.solve === 'time' ? 'time' : 'contrib';
+    var i = periodicRate(rate, compPerYear, 12);
+    var apyPct = effectiveAnnual(rate, compPerYear) * 100;
+    var years = Math.round(clampNum(parseNum(bcfg.years), 1, 60));
+    var n = years * 12;
+
+    // solve for the monthly contribution
+    var growth = Math.pow(1 + i, n);
+    var alreadyCovered = goal <= initial;
+    var requiredMonthly = 0;
+    if (!alreadyCovered) {
+      if (i === 0) requiredMonthly = (goal - initial) / n;
+      else requiredMonthly = (goal - initial * growth) * i / (growth - 1);
+      if (!isFinite(requiredMonthly)) requiredMonthly = 0;
+      if (requiredMonthly < 0) requiredMonthly = 0;
+    }
+    var monthlyRounded = 0;
+    if (requiredMonthly > 0) monthlyRounded = Math.ceil(requiredMonthly * 100 - 1e-7) / 100;
+    var projectedBalance = fvCore(initial, monthlyRounded, i, n);
+    var totalContributedC = initial + monthlyRounded * n;
+    var interestC = projectedBalance - totalContributedC;
+
+    // solve for the time to reach the goal
+    var monthlyContribution = capNum(parseNum(bcfg.contrib), 1000000000000);
+    var alreadyReached = initial >= goal;
+    var reachable = true;
+    var exactMonths = 0;
+    if (alreadyReached) {
+      exactMonths = 0;
+    } else if (i === 0) {
+      if (monthlyContribution <= 0) reachable = false;
+      else exactMonths = (goal - initial) / monthlyContribution;
+    } else if (initial <= 0) {
+      if (monthlyContribution <= 0) reachable = false;
+      else exactMonths = Math.log((goal + monthlyContribution / i) / (monthlyContribution / i)) / Math.log(1 + i);
+    } else {
+      var num = goal + monthlyContribution / i;
+      var den = initial + monthlyContribution / i;
+      if (num <= den) exactMonths = 0;
+      else exactMonths = Math.log(num / den) / Math.log(1 + i);
+    }
+    var monthsToGoal = 0;
+    if (reachable) {
+      if (!isFinite(exactMonths)) { reachable = false; exactMonths = 0; }
+      else if (exactMonths <= 0) { exactMonths = 0; monthsToGoal = 0; }
+      else monthsToGoal = Math.ceil(exactMonths - 1e-9);
+      if (!isFinite(monthsToGoal)) { reachable = false; monthsToGoal = 0; }
+    }
+    if (!reachable) exactMonths = 0;
+    var yearsToGoal = Math.floor(monthsToGoal / 12);
+    var remainderMonths = monthsToGoal % 12;
+    var balanceAtGoal = 0;
+    var totalContributedT = initial;
+    var interestT = 0;
+    if (reachable) {
+      balanceAtGoal = fvCore(initial, monthlyContribution, i, monthsToGoal);
+      totalContributedT = initial + monthlyContribution * monthsToGoal;
+      interestT = balanceAtGoal - totalContributedT;
+    }
+
+    return {
+      solve: solve, goal: goal, initial: initial, rate: rate, compKey: compKey, compPerYear: compPerYear,
+      periodicRatePct: i * 100, apyPct: apyPct, years: years, months: n,
+      alreadyCovered: alreadyCovered, requiredMonthly: requiredMonthly, monthlyRounded: monthlyRounded,
+      annualEquivalent: monthlyRounded * 12, projectedBalance: projectedBalance,
+      totalContributedContrib: totalContributedC, interestContrib: interestC,
+      monthlyContribution: monthlyContribution, alreadyReached: alreadyReached, reachable: reachable,
+      exactMonths: exactMonths, monthsToGoal: monthsToGoal, yearsToGoal: yearsToGoal, remainderMonths: remainderMonths,
+      balanceAtGoal: balanceAtGoal, totalContributedTime: totalContributedT, interestTime: interestT
+    };
+  }
+
+  function calcAll(cfg){
+    cfg = cfg || {};
+    var cur = String(cfg.currency == null ? '' : cfg.currency).toUpperCase();
+    if (!CURRENCIES[cur]) cur = 'USD';
+    return { currency: cur, symbol: symFor(cur), a: calcA(cfg.a || {}), b: calcB(cfg.b || {}) };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.GBL_CI_CALC = calcAll;
+    window.GBL_CI_CURRENCIES = CURRENCIES;
+  }
+  if (typeof document === 'undefined') return;
+  var root = document.getElementById('gbl-ci');
+  if (!root) return;
+
+  function $(id){ return document.getElementById(id); }
+  function setText(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+  function setHTML(id, html){ var el = $(id); if (el) el.innerHTML = html; }
+  function setVal(id, v){ var el = $(id); if (el) el.value = v; }
+  function valOf(id){ var el = $(id); if (!el) return ''; return String(el.value == null ? '' : el.value); }
+  function showEl(id, on){ var el = $(id); if (el) el.style.display = on ? '' : 'none'; }
+
+  var DEFAULTS = {
+    tab: 'a', currency: 'USD',
+    a: { initial: '10,000', contrib: '500', freq: 'monthly', rate: '5', comp: 'monthly', years: '10', inflation: '2.5', tax: '15' },
+    b: { solve: 'contrib', goal: '50,000', initial: '5,000', rate: '5', comp: 'monthly', years: '10', contrib: '500' }
+  };
+  var activeTab = 'a';
+
+  function strOr(v, d){
+    if (v === undefined || v === null) return d;
+    return String(v);
+  }
+
+  function getCfg(){
+    return {
+      currency: valOf('ci-currency'),
+      a: {
+        initial: valOf('ci-a-initial'), contrib: valOf('ci-a-contrib'), freq: valOf('ci-a-freq'),
+        rate: valOf('ci-a-rate'), comp: valOf('ci-a-comp'), years: valOf('ci-a-years'),
+        inflation: valOf('ci-a-inflation'), tax: valOf('ci-a-tax')
+      },
+      b: {
+        solve: valOf('ci-b-solve'), goal: valOf('ci-b-goal'), initial: valOf('ci-b-initial'),
+        rate: valOf('ci-b-rate'), comp: valOf('ci-b-comp'), years: valOf('ci-b-years'),
+        contrib: valOf('ci-b-contrib')
+      }
+    };
+  }
+
+  function formatTypedInput(el, maxDec){
+    if (!el) return;
+    var raw = el.value;
+    var s = String(raw == null ? '' : raw).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var intPart = (parts[0] || '').replace(/^0+(?=\d)/, '');
+    var hasDot = false;
+    if (maxDec > 0) {
+      if (parts.length > 1) hasDot = true;
+    }
+    var decPart = '';
+    if (hasDot) decPart = parts.slice(1).join('').slice(0, maxDec);
+    var out = '';
+    if (intPart !== '') out += groupDigits(intPart);
+    else if (hasDot) out += '0';
+    if (hasDot) out += '.' + decPart;
+    if (raw !== out) el.value = out;
+  }
+
+  function storageSet(key, value){
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  function storageGet(key){
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+  function storageRemove(key){
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setTab(tab){
+    var t = tab === 'b' ? 'b' : 'a';
+    activeTab = t;
+    showEl('ci-panel-a', t === 'a');
+    showEl('ci-panel-b', t === 'b');
+    var ta = $('ci-tab-a');
+    var tb = $('ci-tab-b');
+    if (ta) {
+      ta.classList.toggle('is-active', t === 'a');
+      ta.setAttribute('aria-selected', t === 'a' ? 'true' : 'false');
+    }
+    if (tb) {
+      tb.classList.toggle('is-active', t === 'b');
+      tb.setAttribute('aria-selected', t === 'b' ? 'true' : 'false');
+    }
+  }
+
+  function applyDefaults(){
+    setVal('ci-currency', DEFAULTS.currency);
+    setVal('ci-a-initial', DEFAULTS.a.initial);
+    setVal('ci-a-contrib', DEFAULTS.a.contrib);
+    setVal('ci-a-freq', DEFAULTS.a.freq);
+    setVal('ci-a-rate', DEFAULTS.a.rate);
+    setVal('ci-a-comp', DEFAULTS.a.comp);
+    setVal('ci-a-years', DEFAULTS.a.years);
+    setVal('ci-a-inflation', DEFAULTS.a.inflation);
+    setVal('ci-a-tax', DEFAULTS.a.tax);
+    setVal('ci-b-solve', DEFAULTS.b.solve);
+    setVal('ci-b-goal', DEFAULTS.b.goal);
+    setVal('ci-b-initial', DEFAULTS.b.initial);
+    setVal('ci-b-rate', DEFAULTS.b.rate);
+    setVal('ci-b-comp', DEFAULTS.b.comp);
+    setVal('ci-b-years', DEFAULTS.b.years);
+    setVal('ci-b-contrib', DEFAULTS.b.contrib);
+  }
+
+  function loadSaved(){
+    var raw = storageGet(STORAGE_KEY);
+    if (!raw) return false;
+    var data = null;
+    try {
+      data = JSON.parse(raw);
+    } catch (err) {
+      data = null;
+    }
+    if (!data) return false;
+    if (typeof data !== 'object') return false;
+    var a = data.a || {};
+    var b = data.b || {};
+    var cur = String(data.currency || '').toUpperCase();
+    setVal('ci-currency', CURRENCIES[cur] ? cur : DEFAULTS.currency);
+    setVal('ci-a-initial', strOr(a.initial, DEFAULTS.a.initial));
+    setVal('ci-a-contrib', strOr(a.contrib, DEFAULTS.a.contrib));
+    setVal('ci-a-freq', FREQ[a.freq] ? a.freq : DEFAULTS.a.freq);
+    setVal('ci-a-rate', strOr(a.rate, DEFAULTS.a.rate));
+    setVal('ci-a-comp', COMP[a.comp] ? a.comp : DEFAULTS.a.comp);
+    setVal('ci-a-years', strOr(a.years, DEFAULTS.a.years));
+    setVal('ci-a-inflation', strOr(a.inflation, DEFAULTS.a.inflation));
+    setVal('ci-a-tax', strOr(a.tax, DEFAULTS.a.tax));
+    setVal('ci-b-solve', (b.solve === 'time' || b.solve === 'contrib') ? b.solve : DEFAULTS.b.solve);
+    setVal('ci-b-goal', strOr(b.goal, DEFAULTS.b.goal));
+    setVal('ci-b-initial', strOr(b.initial, DEFAULTS.b.initial));
+    setVal('ci-b-rate', strOr(b.rate, DEFAULTS.b.rate));
+    setVal('ci-b-comp', COMP[b.comp] ? b.comp : DEFAULTS.b.comp);
+    setVal('ci-b-years', strOr(b.years, DEFAULTS.b.years));
+    setVal('ci-b-contrib', strOr(b.contrib, DEFAULTS.b.contrib));
+    setTab(data.tab === 'b' ? 'b' : 'a');
+    return true;
+  }
+
+  function saveAll(){
+    var data = {
+      version: 1, tab: activeTab, currency: valOf('ci-currency'),
+      a: {
+        initial: valOf('ci-a-initial'), contrib: valOf('ci-a-contrib'), freq: valOf('ci-a-freq'),
+        rate: valOf('ci-a-rate'), comp: valOf('ci-a-comp'), years: valOf('ci-a-years'),
+        inflation: valOf('ci-a-inflation'), tax: valOf('ci-a-tax')
+      },
+      b: {
+        solve: valOf('ci-b-solve'), goal: valOf('ci-b-goal'), initial: valOf('ci-b-initial'),
+        rate: valOf('ci-b-rate'), comp: valOf('ci-b-comp'), years: valOf('ci-b-years'),
+        contrib: valOf('ci-b-contrib')
+      }
+    };
+    var ok = storageSet(STORAGE_KEY, JSON.stringify(data));
+    if (ok) setText('ci-save-status', 'Saved in this browser (localStorage) on this device only.');
+    else setText('ci-save-status', 'Browser storage is blocked — inputs stay in this page only until you close it.');
+  }
+
+  // ---------- rendering: Mode A ----------
+  function renderA(r){
+    var cur = r.currency;
+    var a = r.a;
+    var sym = r.symbol;
+    setText('ci-a-sym-initial', sym);
+    setText('ci-a-sym-contrib', sym);
+    setText('ci-a-result', fmtMoney(a.finalBalance, cur, 2));
+    setText('ci-a-result-sub', 'After ' + a.years + (a.years === 1 ? ' year' : ' years') + ' · ' + fmtPct(a.rate, 2) + ' ' + COMP_WORD[a.compKey] + ' · ' + fmtMoney(a.totalContributed, cur, 2) + ' contributed · APY ' + fmtPct(a.apyPct, 2));
+
+    setText('ci-a-kpi-contrib', fmtMoney(a.totalContributed, cur, 2));
+    setText('ci-a-kpi-contrib-sub', 'Initial ' + fmtMoney(a.initial, cur, 2) + ' + ' + a.nPeriods + ' ' + FREQ_WORD[a.freqKey] + ' contributions of ' + fmtMoney(a.contrib, cur, 2));
+    setText('ci-a-kpi-interest', fmtMoney(a.totalInterest, cur, 2));
+    setText('ci-a-kpi-interest-sub', 'Interest on interest is the compounding effect');
+    setText('ci-a-kpi-ratio', fmtPct(a.earningsRatioPct, 2));
+    setText('ci-a-kpi-ratio-sub', 'Total interest ÷ total contributed');
+    setText('ci-a-kpi-aftertax', fmtMoney(a.afterTaxBalance, cur, 2));
+    setText('ci-a-kpi-aftertax-sub', 'Tax drag ' + fmtPct(a.tax, 2) + ' on each period\'s interest · after-tax APY ' + fmtPct(a.afterTaxApyPct, 2));
+    setText('ci-a-kpi-tax', fmtMoney(a.taxCost, cur, 2));
+    setText('ci-a-kpi-tax-sub', 'Nominal balance minus after-tax balance');
+    setText('ci-a-kpi-real', fmtMoney(a.realValue, cur, 2));
+    setText('ci-a-kpi-real-sub', 'Inflation ' + fmtPct(a.inflation, 2) + ' — nominal balance in today\'s money');
+    setText('ci-a-kpi-apy', fmtPct(a.apyPct, 2));
+    setText('ci-a-kpi-apy-sub', 'Nominal ' + fmtPct(a.rate, 2) + ' ' + COMP_WORD[a.compKey] + ' (' + a.compPerYear + ' per year)');
+    setText('ci-a-kpi-multiple', fmtNumFixed(a.growthMultiple, 2) + '×');
+    setText('ci-a-kpi-multiple-sub', 'Final balance ÷ total contributed');
+
+    var principalShare = 0;
+    var interestShare = 0;
+    if (a.finalBalance > 0) {
+      principalShare = a.totalContributed / a.finalBalance * 100;
+      if (principalShare < 0) principalShare = 0;
+      if (principalShare > 100) principalShare = 100;
+      interestShare = 100 - principalShare;
+    }
+    var pm = $('ci-mix-principal');
+    if (pm) pm.style.width = fmtNumFixed(principalShare, 1) + '%';
+    var im = $('ci-mix-interest');
+    if (im) im.style.width = fmtNumFixed(interestShare, 1) + '%';
+    setText('ci-mix-principal-pct', fmtPct(principalShare, 1));
+    setText('ci-mix-interest-pct', fmtPct(interestShare, 1));
+
+    renderSchedule(r);
+    renderScenarios(r);
+  }
+
+  function renderSchedule(r){
+    var cur = r.currency;
+    var a = r.a;
+    var h = '';
+    var totalContribYearly = 0;
+    for (var i = 0; i < a.schedule.length; i++) {
+      var row = a.schedule[i];
+      totalContribYearly += row.contributions;
+      h += '<tr>'
+        + '<td>' + row.year + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.opening, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.contributions, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.interest, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.ending, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.realValue, cur, 2) + '</td>'
+        + '</tr>';
+    }
+    if (a.schedule.length > 0) {
+      var last = a.schedule[a.schedule.length - 1];
+      h += '<tr class="ci-total-row">'
+        + '<td>Total</td>'
+        + '<td class="gbl-num">—</td>'
+        + '<td class="gbl-num">' + fmtMoney(totalContribYearly, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(a.totalInterest, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(last.ending, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(last.realValue, cur, 2) + '</td>'
+        + '</tr>';
+    }
+    setHTML('ci-year-body', h);
+    setText('ci-year-note', a.years + (a.years === 1 ? ' year' : ' years') + ' · ' + a.nPeriods + ' ' + FREQ_WORD[a.freqKey] + ' periods');
+    setHTML('ci-chart', buildChart(r));
+  }
+
+  function buildChart(r){
+    var a = r.a;
+    var sch = a.schedule;
+    var W = 480;
+    var H = 264;
+    var L = 50;
+    var R = 10;
+    var T = 14;
+    var B = 30;
+    var plotW = W - L - R;
+    var plotH = H - T - B;
+    var maxV = 0;
+    var i;
+    for (i = 0; i < sch.length; i++) {
+      if (sch[i].ending > maxV) maxV = sch[i].ending;
+    }
+    if (maxV <= 0) {
+      return '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">Enter a deposit or contribution to see the chart.</text>';
+    }
+    var raw = maxV / 4;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var mult = 10;
+    if (norm <= 1) mult = 1;
+    else if (norm <= 2) mult = 2;
+    else if (norm <= 2.5) mult = 2.5;
+    else if (norm <= 5) mult = 5;
+    var axisMax = mag * mult * 4;
+    if (axisMax < maxV) axisMax = maxV * 1.05;
+    var h = '';
+    var k;
+    for (k = 0; k <= 4; k++) {
+      var v = axisMax * k / 4;
+      var gy = T + plotH - plotH * k / 4;
+      h += '<line class="ci-grid" x1="' + L + '" y1="' + gy.toFixed(2) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(2) + '"/>';
+      h += '<text x="' + (L - 6) + '" y="' + (gy + 4).toFixed(2) + '" text-anchor="end">' + esc(fmtCompact(v, r.currency)) + '</text>';
+    }
+    var n = sch.length;
+    var slot = plotW / n;
+    var bw = slot * 0.64;
+    if (bw > 40) bw = 40;
+    if (bw < 2) bw = 2;
+    var labelStep = Math.max(1, Math.ceil(n / 8));
+    var principal = a.initial;
+    var baseY = T + plotH;
+    for (i = 0; i < n; i++) {
+      principal += sch[i].contributions;
+      var interest = sch[i].ending - principal;
+      if (interest < 0) interest = 0;
+      var x = L + slot * i + (slot - bw) / 2;
+      var yP = baseY - principal / axisMax * plotH;
+      var yE = baseY - sch[i].ending / axisMax * plotH;
+      var hp = baseY - yP;
+      var hi = yP - yE;
+      if (hp > 0) h += '<rect x="' + x.toFixed(2) + '" y="' + yP.toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + hp.toFixed(2) + '" fill="#0e7c6f"/>';
+      if (hi > 0) h += '<rect x="' + x.toFixed(2) + '" y="' + yE.toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + hi.toFixed(2) + '" fill="#d99a1e"/>';
+      if (i === 0 || (i + 1) % labelStep === 0 || i === n - 1) {
+        h += '<text x="' + (x + bw / 2).toFixed(2) + '" y="' + (baseY + 18) + '" text-anchor="middle">' + (i + 1) + '</text>';
+      }
+    }
+    h += '<line class="ci-axis" x1="' + L + '" y1="' + baseY + '" x2="' + (W - R) + '" y2="' + baseY + '"/>';
+    return h;
+  }
+
+  function renderScenarios(r){
+    var cur = r.currency;
+    var a = r.a;
+    var h = '';
+    for (var i = 0; i < a.scenarios.length; i++) {
+      var sc = a.scenarios[i];
+      var cls = '';
+      var lbl = '0 pp (current)';
+      if (sc.shiftPp > 0) lbl = '+' + sc.shiftPp + ' pp';
+      else if (sc.shiftPp < 0) lbl = '\u2212' + Math.abs(sc.shiftPp) + ' pp';
+      if (sc.shiftPp === 0) cls = ' class="is-current"';
+      h += '<tr' + cls + '>'
+        + '<td>' + lbl + '</td>'
+        + '<td class="gbl-num">' + fmtPct(sc.rate, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtPct(sc.apyPct, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(sc.finalBalance, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(sc.totalInterest, cur, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtSignedMoney(sc.difference, cur, 2) + '</td>'
+        + '</tr>';
+    }
+    setHTML('ci-scenario-body', h);
+    setText('ci-scenario-note', 'Mode A plan · current rate ' + fmtPct(a.rate, 2) + ' · shifts of \u22122 to +2 percentage points');
+  }
+
+  // ---------- rendering: Mode B ----------
+  function renderB(r){
+    var cur = r.currency;
+    var sym = r.symbol;
+    var b = r.b;
+    setText('ci-b-sym-goal', sym);
+    setText('ci-b-sym-initial', sym);
+    setText('ci-b-sym-contrib', sym);
+
+    var isTime = b.solve === 'time';
+    showEl('ci-b-years-field', !isTime);
+    showEl('ci-b-contrib-field', isTime);
+    showEl('ci-b-kpis-contrib', !isTime);
+    showEl('ci-b-kpis-time', isTime);
+    setText('ci-b-solve-hint', isTime ? 'Reverse solve: find the time needed' : 'Reverse solve: find the monthly contribution');
+    setText('ci-b-solve-desc', isTime ? 'Enter a goal, a monthly amount and a rate — the calculator works out how many months it takes.' : 'Enter a goal, a time frame and a rate — the calculator works out the monthly amount.');
+
+    // contribution KPIs (rendered in every mode so switching is instant)
+    setText('ci-b-c-annual', fmtMoney(b.annualEquivalent, cur, 2));
+    setText('ci-b-c-annual-sub', '12 × ' + fmtMoney(b.monthlyRounded, cur, 2) + ' monthly');
+    setText('ci-b-c-total', fmtMoney(b.totalContributedContrib, cur, 2));
+    setText('ci-b-c-total-sub', 'Initial ' + fmtMoney(b.initial, cur, 2) + ' + ' + b.months + ' monthly deposits');
+    setText('ci-b-c-interest', fmtMoney(b.interestContrib, cur, 2));
+    setText('ci-b-c-interest-sub', 'Projected balance minus total contributed');
+    setText('ci-b-c-projected', fmtMoney(b.projectedBalance, cur, 2));
+    setText('ci-b-c-projected-sub', 'Balance at the end of month ' + b.months);
+    setText('ci-b-c-apy', fmtPct(b.apyPct, 2));
+    setText('ci-b-c-apy-sub', 'Nominal ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey]);
+    setText('ci-b-c-months', b.months + ' months');
+    setText('ci-b-c-months-sub', b.years + (b.years === 1 ? ' year' : ' years'));
+
+    // time KPIs
+    var monthsText = '\u2014';
+    var totalText = '\u2014';
+    var interestText = '\u2014';
+    var balanceText = '\u2014';
+    var monthsSub = 'Goal not reached at this contribution';
+    if (b.alreadyReached) {
+      monthsText = '0 months';
+      totalText = fmtMoney(b.initial, cur, 2);
+      interestText = fmtMoney(0, cur, 2);
+      balanceText = fmtMoney(b.initial, cur, 2);
+      monthsSub = 'Already covered by your initial funds';
+    } else if (b.reachable) {
+      monthsText = b.monthsToGoal + (b.monthsToGoal === 1 ? ' month' : ' months');
+      totalText = fmtMoney(b.totalContributedTime, cur, 2);
+      interestText = fmtMoney(b.interestTime, cur, 2);
+      balanceText = fmtMoney(b.balanceAtGoal, cur, 2);
+      monthsSub = fmtDuration(b.monthsToGoal);
+    }
+    setText('ci-b-t-months', monthsText);
+    setText('ci-b-t-months-sub', monthsSub);
+    setText('ci-b-t-total', totalText);
+    setText('ci-b-t-total-sub', 'Initial ' + fmtMoney(b.initial, cur, 2) + ' + ' + b.monthsToGoal + ' monthly deposits of ' + fmtMoney(b.monthlyContribution, cur, 2));
+    setText('ci-b-t-interest', interestText);
+    setText('ci-b-t-interest-sub', 'Balance when goal is reached minus total contributed');
+    setText('ci-b-t-balance', balanceText);
+    setText('ci-b-t-balance-sub', 'Target goal ' + fmtMoney(b.goal, cur, 2));
+    setText('ci-b-t-apy', fmtPct(b.apyPct, 2));
+    setText('ci-b-t-apy-sub', 'Nominal ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey]);
+    setText('ci-b-t-contrib', fmtMoney(b.monthlyContribution, cur, 2) + ' / month');
+    setText('ci-b-t-contrib-sub', 'Annual ' + fmtMoney(b.monthlyContribution * 12, cur, 2));
+
+    if (!isTime) {
+      setText('ci-b-result-tag', 'Required monthly contribution');
+      if (b.alreadyCovered) {
+        setText('ci-b-result', fmtMoney(0, cur, 2) + ' / month');
+        setText('ci-b-result-sub', 'Your initial funds of ' + fmtMoney(b.initial, cur, 2) + ' already cover the ' + fmtMoney(b.goal, cur, 2) + ' goal — no monthly contribution is needed.');
+        setText('ci-b-status', 'Goal already covered by your initial funds. Enter a larger goal or smaller initial funds to see a monthly amount.');
+      } else {
+        setText('ci-b-result', fmtMoney(b.monthlyRounded, cur, 2) + ' / month');
+        setText('ci-b-result-sub', 'To reach ' + fmtMoney(b.goal, cur, 2) + ' in ' + b.years + (b.years === 1 ? ' year' : ' years') + ' at ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey] + ' · rounded up to the nearest cent');
+        setText('ci-b-status', 'With ' + b.months + ' monthly deposits of ' + fmtMoney(b.monthlyRounded, cur, 2) + ' at ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey] + ', the projected balance is ' + fmtMoney(b.projectedBalance, cur, 2) + '.');
+      }
+    } else {
+      setText('ci-b-result-tag', 'Time to reach your goal');
+      if (b.alreadyReached) {
+        setText('ci-b-result', '0 months');
+        setText('ci-b-result-sub', 'Your initial funds of ' + fmtMoney(b.initial, cur, 2) + ' already cover the ' + fmtMoney(b.goal, cur, 2) + ' goal.');
+        setText('ci-b-status', 'Goal already reached with your initial funds — no monthly contribution is needed.');
+      } else if (!b.reachable) {
+        setText('ci-b-result', 'Not reachable');
+        setText('ci-b-result-sub', 'A ' + fmtMoney(b.monthlyContribution, cur, 2) + ' monthly contribution at ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey] + ' does not reach the ' + fmtMoney(b.goal, cur, 2) + ' goal.');
+        setText('ci-b-status', 'Enter a monthly contribution above 0, or an interest rate above 0, to see when the goal is reached.');
+      } else {
+        setText('ci-b-result', fmtDuration(b.monthsToGoal));
+        setText('ci-b-result-sub', 'About ' + fmtNumFixed(b.exactMonths, 1) + ' months at ' + fmtPct(b.rate, 2) + ' ' + COMP_WORD[b.compKey] + ', rounded up to ' + b.monthsToGoal + (b.monthsToGoal === 1 ? ' month' : ' months'));
+        setText('ci-b-status', fmtMoney(b.monthlyContribution, cur, 2) + ' at the end of each month reaches ' + fmtMoney(b.goal, cur, 2) + ' at month ' + b.monthsToGoal + ' with a balance of ' + fmtMoney(b.balanceAtGoal, cur, 2) + '.');
+      }
+    }
+  }
+
+  function renderAll(){
+    var cfg = getCfg();
+    var r = calcAll(cfg);
+    renderA(r);
+    renderB(r);
+    return r;
+  }
+
+  // ---------- CSV export ----------
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+  function csvLine(cells){
+    var out = [];
+    for (var i = 0; i < cells.length; i++) out.push(csvCell(cells[i]));
+    return out.join(',');
+  }
+
+  function buildCsv(r){
+    var cur = r.currency;
+    var a = r.a;
+    var b = r.b;
+    var L = [];
+    var i;
+    L.push(csvLine(['Compound Interest and Savings Goal Calculator export']));
+    L.push(csvLine(['Currency', cur]));
+    L.push('');
+    L.push(csvLine(['MODE A \u2014 FUTURE VALUE (COMPOUND GROWTH)']));
+    L.push(csvLine(['Input', 'Value']));
+    L.push(csvLine(['Initial deposit', numPlain(a.initial)]));
+    L.push(csvLine(['Recurring contribution', numPlain(a.contrib)]));
+    L.push(csvLine(['Contribution frequency', a.freqKey]));
+    L.push(csvLine(['Annual interest rate (%)', numPlain(a.rate)]));
+    L.push(csvLine(['Compounding frequency', a.compKey]));
+    L.push(csvLine(['Years', a.years]));
+    L.push(csvLine(['Inflation (%)', numPlain(a.inflation)]));
+    L.push(csvLine(['Tax drag (%)', numPlain(a.tax)]));
+    L.push('');
+    L.push(csvLine(['Result', 'Value']));
+    L.push(csvLine(['Final balance (nominal)', numPlain(round2(a.finalBalance))]));
+    L.push(csvLine(['Total contributed', numPlain(round2(a.totalContributed))]));
+    L.push(csvLine(['Total compound interest', numPlain(round2(a.totalInterest))]));
+    L.push(csvLine(['Earnings ratio (%)', numPlain(round2(a.earningsRatioPct))]));
+    L.push(csvLine(['After-tax balance', numPlain(round2(a.afterTaxBalance))]));
+    L.push(csvLine(['Tax cost', numPlain(round2(a.taxCost))]));
+    L.push(csvLine(['Real value (today\'s money)', numPlain(round2(a.realValue))]));
+    L.push(csvLine(['APY / EAR (%)', numPlain(round2(a.apyPct))]));
+    L.push(csvLine(['Growth multiple', numPlain(round4(a.growthMultiple))]));
+    L.push('');
+    L.push(csvLine(['YEAR-BY-YEAR SCHEDULE']));
+    L.push(csvLine(['Year', 'Opening Balance', 'Contributions', 'Interest Earned', 'Ending Balance', 'Real Value']));
+    for (i = 0; i < a.schedule.length; i++) {
+      var row = a.schedule[i];
+      L.push(csvLine([row.year, numPlain(round2(row.opening)), numPlain(round2(row.contributions)), numPlain(round2(row.interest)), numPlain(round2(row.ending)), numPlain(round2(row.realValue))]));
+    }
+    L.push('');
+    L.push(csvLine(['RATE COMPARISON (percentage point shifts)']));
+    L.push(csvLine(['Rate shift', 'Annual rate (%)', 'APY / EAR (%)', 'Final balance', 'Total interest', 'Difference vs current']));
+    for (i = 0; i < a.scenarios.length; i++) {
+      var sc = a.scenarios[i];
+      var shiftLabel = 'current';
+      if (sc.shiftPp > 0) shiftLabel = 'plus ' + sc.shiftPp + ' pp';
+      else if (sc.shiftPp < 0) shiftLabel = 'minus ' + Math.abs(sc.shiftPp) + ' pp';
+      L.push(csvLine([shiftLabel, numPlain(round2(sc.rate)), numPlain(round2(sc.apyPct)), numPlain(round2(sc.finalBalance)), numPlain(round2(sc.totalInterest)), numPlain(round2(sc.difference))]));
+    }
+    L.push('');
+    L.push(csvLine(['MODE B \u2014 SAVINGS GOAL PLANNER']));
+    L.push(csvLine(['Input', 'Value']));
+    L.push(csvLine(['Solve for', b.solve === 'time' ? 'Time needed for a set monthly contribution' : 'Monthly contribution needed for a set time frame']));
+    L.push(csvLine(['Target goal', numPlain(b.goal)]));
+    L.push(csvLine(['Initial funds', numPlain(b.initial)]));
+    L.push(csvLine(['Annual interest rate (%)', numPlain(b.rate)]));
+    L.push(csvLine(['Compounding frequency', b.compKey]));
+    L.push('');
+    L.push(csvLine(['Result', 'Value']));
+    L.push(csvLine(['APY / EAR (%)', numPlain(round2(b.apyPct))]));
+    if (b.solve === 'time') {
+      L.push(csvLine(['Reachable', b.reachable ? 'yes' : 'no']));
+      L.push(csvLine(['Months to goal', b.monthsToGoal]));
+      L.push(csvLine(['Time to goal', fmtDuration(b.monthsToGoal)]));
+      L.push(csvLine(['Total contributed', numPlain(round2(b.totalContributedTime))]));
+      L.push(csvLine(['Interest earned', numPlain(round2(b.interestTime))]));
+      L.push(csvLine(['Balance when goal is reached', numPlain(round2(b.balanceAtGoal))]));
+      L.push(csvLine(['Monthly contribution', numPlain(b.monthlyContribution)]));
+    } else {
+      L.push(csvLine(['Years available', b.years]));
+      L.push(csvLine(['Goal already covered', b.alreadyCovered ? 'yes' : 'no']));
+      L.push(csvLine(['Required monthly contribution', numPlain(round2(b.monthlyRounded))]));
+      L.push(csvLine(['Annual contribution', numPlain(round2(b.annualEquivalent))]));
+      L.push(csvLine(['Total contributed', numPlain(round2(b.totalContributedContrib))]));
+      L.push(csvLine(['Interest earned', numPlain(round2(b.interestContrib))]));
+      L.push(csvLine(['Projected balance at target date', numPlain(round2(b.projectedBalance))]));
+    }
+    return L.join('\n');
+  }
+
+  function downloadText(filename, mime, text){
+    try {
+      if (typeof Blob === 'undefined') return false;
+      if (typeof URL === 'undefined') return false;
+      if (typeof URL.createObjectURL !== 'function') return false;
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      if (!a) return false;
+      a.href = url;
+      a.download = filename;
+      if (typeof a.click === 'function') a.click();
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function exportCsv(){
+    var r = calcAll(getCfg());
+    var csv = buildCsv(r);
+    setVal('ci-export-out', csv);
+    var dl = downloadText('compound-interest-export.csv', 'text/csv', csv);
+    var msg = 'CSV export generated for ' + r.currency + ': summary, ' + r.a.schedule.length + ' years and ' + r.a.scenarios.length + ' rate scenarios. ';
+    if (dl) msg += 'Download started; the text is also in the box below.';
+    else msg += 'Copy it from the box below or press Copy CSV.';
+    setText('ci-export-status', msg);
+  }
+
+  function fallbackCopy(){
+    var box = $('ci-export-out');
+    var ok = false;
+    if (box) {
+      try {
+        if (typeof box.focus === 'function') box.focus();
+        if (typeof box.select === 'function') box.select();
+        if (typeof box.setSelectionRange === 'function') box.setSelectionRange(0, String(box.value).length);
+        if (typeof document.execCommand === 'function') ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+    }
+    if (ok) setText('ci-export-status', 'CSV copied to clipboard.');
+    else setText('ci-export-status', 'Automatic copy is not available here — the box is selected; press Ctrl+C (Cmd+C on Mac) to copy.');
+  }
+
+  function copyCsv(){
+    var r = calcAll(getCfg());
+    var csv = buildCsv(r);
+    setVal('ci-export-out', csv);
+    var clip = null;
+    if (typeof navigator !== 'undefined') {
+      if (navigator.clipboard) {
+        if (typeof navigator.clipboard.writeText === 'function') clip = navigator.clipboard;
+      }
+    }
+    if (clip) {
+      try {
+        clip.writeText(csv).then(function(){ setText('ci-export-status', 'CSV copied to clipboard.'); }, function(){ fallbackCopy(); });
+        setText('ci-export-status', 'CSV copied to clipboard.');
+        return;
+      } catch (err) {
+        fallbackCopy();
+        return;
+      }
+    }
+    fallbackCopy();
+  }
+
+  function resetAll(){
+    storageRemove(STORAGE_KEY);
+    applyDefaults();
+    setTab('a');
+    renderAll();
+    setVal('ci-export-out', '');
+    setText('ci-export-status', 'CSV exports appear in the box below when you press Export CSV or Copy CSV.');
+    setText('ci-save-status', 'Cleared the saved data in this browser and restored the example values.');
+  }
+
+  // ---------- initial state ----------
+  var restored = loadSaved();
+  if (!restored) {
+    applyDefaults();
+    setTab('a');
+  }
+  renderAll();
+  if (restored) setText('ci-save-status', 'Restored your saved inputs from this browser (localStorage).');
+  else saveAll();
+
+  // ---------- listeners ----------
+  function bindNum(id, maxDec){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(){
+      formatTypedInput(el, maxDec);
+      renderAll();
+      saveAll();
+    });
+  }
+  function bindChange(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('change', function(){
+      renderAll();
+      saveAll();
+    });
+  }
+  function bindClick(id, fn){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('click', fn);
+  }
+
+  bindChange('ci-currency');
+  bindNum('ci-a-initial', 2);
+  bindNum('ci-a-contrib', 2);
+  bindNum('ci-a-rate', 2);
+  bindNum('ci-a-years', 2);
+  bindNum('ci-a-inflation', 2);
+  bindNum('ci-a-tax', 2);
+  bindChange('ci-a-freq');
+  bindChange('ci-a-comp');
+  bindNum('ci-b-goal', 2);
+  bindNum('ci-b-initial', 2);
+  bindNum('ci-b-rate', 2);
+  bindNum('ci-b-years', 2);
+  bindNum('ci-b-contrib', 2);
+  bindChange('ci-b-solve');
+  bindChange('ci-b-comp');
+
+  bindClick('ci-tab-a', function(){ setTab('a'); saveAll(); });
+  bindClick('ci-tab-b', function(){ setTab('b'); saveAll(); });
+  bindClick('ci-export-csv', exportCsv);
+  bindClick('ci-copy-csv', copyCsv);
+  bindClick('ci-reset-all', resetAll);
+})();
+</script>
+</body>
+</html>
