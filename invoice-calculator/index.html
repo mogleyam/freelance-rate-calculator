@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate and Invoice Calculator (Free Printable)</title>
+<meta name="description" content="Free freelance hourly rate calculator and invoice generator. Turn your take-home goal into a target rate, then build a printable invoice with tax and fees.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freelance Rate Calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Freelance Hourly Rate and Invoice Calculator">
+<meta property="og:description" content="Turn your take-home goal into a minimum and target hourly rate, then build a printable freelance invoice with line items, tax and payment fees.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Freelance Hourly Rate and Invoice Calculator">
+<meta name="twitter:description" content="Turn your take-home goal into a minimum and target hourly rate, then build a printable freelance invoice with line items, tax and payment fees.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#0f2f52">
+<link rel="canonical" href="https://mogleyam.github.io/freelance-rate-calculator/invoice-calculator/">
+<meta property="og:url" content="https://mogleyam.github.io/freelance-rate-calculator/invoice-calculator/">
+</head>
+<body style="margin:0;background:#f4f8fc">
+<div class="gbl-inv" id="gbl-inv">
+<style>
+.gbl-inv{
+  --gbl-navy:#0f2f52; --gbl-navy2:#1a4d80; --gbl-teal:#0e7c6f; --gbl-teal-soft:#e3f4f1;
+  --gbl-amber:#9a5209; --gbl-amber-soft:#fdf2d9; --gbl-red:#b42318; --gbl-red-soft:#fde8e6;
+  --gbl-blue:#1d5fa8; --gbl-blue-soft:#e8f0fa; --gbl-gold:#a16207; --gbl-gold-soft:#fdf3d8;
+  --gbl-ink:#1c2a37; --gbl-muted:#586a7c; --gbl-line:#d9e3ee; --gbl-bg:#f4f8fc; --gbl-card:#ffffff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.66; color:var(--gbl-ink); letter-spacing:-.005em; text-align:left;
+  -webkit-text-size-adjust:100%; max-width:940px; margin:0 auto; padding:18px 14px 28px; word-break:normal;
+}
+.gbl-inv *,.gbl-inv *::before,.gbl-inv *::after{box-sizing:border-box}
+.gbl-inv h1,.gbl-inv h2,.gbl-inv h3,.gbl-inv h4{margin:0;padding:0;border:0;background:none;color:var(--gbl-navy);font-family:inherit;font-weight:800;line-height:1.3;letter-spacing:-.015em;text-transform:none;text-shadow:none}
+.gbl-inv h1{font-size:1.62rem}
+.gbl-inv h2{font-size:1.35rem}
+.gbl-inv h3{font-size:1.12rem;margin:0 0 10px}
+.gbl-inv h4{font-size:1.02rem;margin:20px 0 8px}
+.gbl-inv p{margin:0 0 10px}
+.gbl-inv ul,.gbl-inv ol{margin:0 0 12px;padding-left:1.25em}
+.gbl-inv li{margin:0 0 6px}
+.gbl-inv a{color:var(--gbl-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.gbl-inv a:hover{color:var(--gbl-navy)}
+.gbl-inv table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:.9em;background:#fff}
+.gbl-inv th,.gbl-inv td{border:1px solid var(--gbl-line);padding:8px 9px;text-align:left;vertical-align:top}
+.gbl-inv th{background:#edf4fb;font-weight:700;color:var(--gbl-navy);white-space:nowrap}
+.gbl-inv td.gbl-num,.gbl-inv th.gbl-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbl-inv button{font-family:inherit;cursor:pointer}
+.gbl-inv .gbl-hero{background:linear-gradient(135deg,#0f2f52 0%,#1a4d80 62%,#0e7c6f 135%);color:#fff;border-radius:20px;padding:26px 24px 24px;margin:0 0 16px;position:relative;overflow:hidden}
+.gbl-inv .gbl-hero::after{content:"";position:absolute;right:-46px;top:-56px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.gbl-inv .gbl-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.16);color:#fff;padding:4px 11px;border-radius:999px;margin:0 0 11px}
+.gbl-inv .gbl-hero h1{color:#fff;margin:0 0 8px}
+.gbl-inv .gbl-hero-lead{margin:0;color:#e3eefb;font-size:.98rem;max-width:740px}
+.gbl-inv .gbl-hero-lead strong{color:#fff}
+.gbl-inv .gbl-card{background:var(--gbl-card);border:1px solid var(--gbl-line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px;box-shadow:0 6px 18px rgba(15,47,82,.05)}
+.gbl-inv .gbl-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.gbl-inv .gbl-card-head h2,.gbl-inv .gbl-card-head h3{margin:0}
+.gbl-inv .gbl-btn{border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.86rem;font-weight:700;padding:9px 14px;border-radius:10px;line-height:1.25;min-height:40px}
+.gbl-inv .gbl-btn:hover{background:#eef4fa}
+.gbl-inv .gbl-btn.is-primary{background:var(--gbl-teal);border-color:var(--gbl-teal);color:#fff}
+.gbl-inv .gbl-btn.is-primary:hover{background:#0b6a5f}
+.gbl-inv .gbl-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.gbl-inv .gbl-btn-row.is-tight{margin:0}
+.gbl-inv .gbl-status{font-size:.8rem;color:var(--gbl-muted);font-weight:600;line-height:1.45}
+.gbl-inv .gbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 16px;margin:0 0 6px}
+.gbl-inv .gbl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.gbl-inv .gbl-field.is-wide{grid-column:1/-1}
+.gbl-inv .gbl-label{font-size:.85rem;font-weight:700;color:var(--gbl-navy);line-height:1.4}
+.gbl-inv .gbl-input{width:100%;padding:11px 12px;border:1px solid var(--gbl-line);border-radius:10px;background:#fff;color:var(--gbl-ink);font-size:16px;font-weight:600;line-height:1.4;box-shadow:none;margin:0;min-height:44px}
+.gbl-inv .gbl-input:focus{outline:none;border-color:var(--gbl-teal);box-shadow:0 0 0 3px rgba(14,124,111,.18)}
+.gbl-inv select.gbl-input{appearance:auto;-webkit-appearance:auto;padding-right:30px}
+.gbl-inv textarea.gbl-input{min-height:86px;resize:vertical;line-height:1.5;font-weight:500;font-size:15px}
+.gbl-inv .gbl-hint{font-size:.79rem;color:var(--gbl-muted);line-height:1.55}
+.gbl-inv .gbl-input-wrap{position:relative;display:flex;align-items:stretch}
+.gbl-inv .gbl-unit-addon{display:flex;align-items:center;justify-content:center;min-width:38px;padding:0 8px;flex:0 0 auto;background:#eef4fa;border:1px solid var(--gbl-line);border-right:0;border-radius:10px 0 0 10px;color:var(--gbl-muted);font-weight:700;font-size:.95rem}
+.gbl-inv .gbl-input-wrap .gbl-input{border-radius:0 10px 10px 0;flex:1 1 auto;min-width:0}
+.gbl-inv .gbl-result-head{display:flex;flex-direction:column;gap:6px;background:var(--gbl-teal-soft);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.gbl-inv .gbl-result-tag{align-self:flex-start;font-size:.76rem;font-weight:800;color:#fff;background:var(--gbl-teal);padding:3px 9px;border-radius:999px}
+.gbl-inv .gbl-result-label{display:block;font-size:.86rem;font-weight:700;color:#0b5a51}
+.gbl-inv .gbl-result-value{display:block;font-size:2.05rem;font-weight:900;color:var(--gbl-navy);letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-inv .gbl-result-sub{display:block;font-size:.85rem;color:#28535a;line-height:1.55}
+.gbl-inv .gbl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gbl-inv .gbl-kpi{border:1px solid var(--gbl-line);border-radius:12px;padding:12px 13px;background:#fbfdff;min-width:0}
+.gbl-inv .gbl-kpi-label{display:block;font-size:.77rem;font-weight:700;color:var(--gbl-muted);line-height:1.4}
+.gbl-inv .gbl-kpi-value{display:block;font-size:1.16rem;font-weight:800;color:var(--gbl-navy);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-inv .gbl-kpi-sub{display:block;font-size:.76rem;color:var(--gbl-muted);line-height:1.45;margin-top:2px}
+.gbl-inv .gbl-kpi.is-gold{background:var(--gbl-gold-soft);border-color:#ecd698}
+.gbl-inv .gbl-kpi.is-good{background:#f2fbf7;border-color:#bfe6d8}
+.gbl-inv .gbl-kpi.is-warn{background:#fffaf0;border-color:#f1dcb0}
+.gbl-inv .gbl-bars{margin:0 0 14px;padding:13px 14px;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff}
+.gbl-inv .gbl-bar-row{margin:0 0 12px}
+.gbl-inv .gbl-bar-row:last-child{margin-bottom:0}
+.gbl-inv .gbl-bar-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem;margin:0 0 5px;color:var(--gbl-navy)}
+.gbl-inv .gbl-bar-head b{font-weight:800}
+.gbl-inv .gbl-bar-head span{font-weight:600;color:var(--gbl-muted)}
+.gbl-inv .gbl-bar{height:13px;border-radius:999px;background:#e6edf5;overflow:hidden}
+.gbl-inv .gbl-bar-fill{display:block;height:100%;width:0%;border-radius:999px;transition:width .25s ease}
+.gbl-inv .gbl-bar-fill.is-fee{background:linear-gradient(90deg,#b45309,#e08a2b)}
+.gbl-inv .gbl-bar-fill.is-exp{background:linear-gradient(90deg,#1a4d80,#3f7fbe)}
+.gbl-inv .gbl-bar-fill.is-tax{background:linear-gradient(90deg,#b42318,#d9574d)}
+.gbl-inv .gbl-bar-fill.is-net{background:linear-gradient(90deg,#0e7c6f,#2aa394)}
+.gbl-inv .gbl-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:10px}
+.gbl-inv .gbl-table-wrap table{margin:0;min-width:620px}
+.gbl-inv .gbl-table-wrap tr.is-current td{background:#eef6f4;font-weight:800;color:var(--gbl-navy)}
+.gbl-inv .gbl-note{background:var(--gbl-amber-soft);border:1px solid #efd9a6;color:#5b3b08;border-radius:12px;padding:13px 15px;font-size:.84rem;line-height:1.65;margin:0 0 14px}
+.gbl-inv .gbl-note strong{color:#4a2f05}
+.gbl-inv .gbl-article h2{margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--gbl-teal)}
+.gbl-inv .gbl-article h2:first-child{margin-top:0}
+.gbl-inv .gbl-article h3{margin:20px 0 8px}
+.gbl-inv .gbl-article table{font-size:.89em}
+.gbl-inv .gbl-article .gbl-table-wrap table{min-width:520px}
+.gbl-inv .gbl-check{list-style:none;padding-left:0}
+.gbl-inv .gbl-check li{position:relative;padding-left:22px}
+.gbl-inv .gbl-check li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--gbl-teal)}
+.gbl-inv .gbl-faq{margin:4px 0 0}
+.gbl-inv .gbl-faq details{border:1px solid var(--gbl-line);border-radius:12px;padding:0;margin:0 0 9px;background:#fbfdff;overflow:hidden}
+.gbl-inv .gbl-faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:800;font-size:.94rem;color:var(--gbl-navy);position:relative;line-height:1.45}
+.gbl-inv .gbl-faq summary::-webkit-details-marker{display:none}
+.gbl-inv .gbl-faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:700;color:var(--gbl-teal);line-height:1}
+.gbl-inv .gbl-faq details[open] summary::after{content:"-"}
+.gbl-inv .gbl-faq .gbl-faq-a{padding:0 14px 13px;font-size:.9rem;color:#33465a;line-height:1.7}
+.gbl-inv .gbl-faq .gbl-faq-a p:last-child{margin-bottom:0}
+.gbl-inv .gbl-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--gbl-line);font-size:.78rem;color:var(--gbl-muted);line-height:1.6}
+.gbl-inv noscript{display:block;background:var(--gbl-red-soft);color:var(--gbl-red);padding:10px 12px;border-radius:8px;font-size:.86rem;margin:0 0 12px}
+.gbl-inv .gbl-subhead{margin:18px 0 10px;font-size:.98rem;color:var(--gbl-navy)}
+.gbl-inv .gbl-subhead:first-child{margin-top:0}
+.gbl-inv .inv-items-wrap table{min-width:680px}
+.gbl-inv .inv-items-wrap th,.gbl-inv .inv-items-wrap td{padding:6px;vertical-align:middle}
+.gbl-inv .inv-items-wrap .gbl-input{padding:8px 9px;min-height:40px;font-size:15px}
+.gbl-inv .inv-col-desc{min-width:230px;width:42%}
+.gbl-inv .inv-col-qty{min-width:88px;width:14%}
+.gbl-inv .inv-col-rate{min-width:116px;width:17%}
+.gbl-inv .inv-col-amt{min-width:108px;width:17%}
+.gbl-inv .inv-col-del{min-width:82px;width:10%}
+.gbl-inv .inv-amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gbl-navy)}
+.gbl-inv .inv-del-btn{border:1px solid #efc4bf;background:var(--gbl-red-soft);color:var(--gbl-red);font-weight:800;font-size:.78rem;padding:6px 9px;border-radius:8px;min-height:36px;line-height:1.2}
+.gbl-inv .inv-del-btn:hover{background:#fbd5d1}
+.gbl-inv .inv-live-totals{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff}
+.gbl-inv .inv-live-row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:.9rem;flex-wrap:wrap}
+.gbl-inv .inv-live-row span:first-child{color:var(--gbl-muted);font-weight:600}
+.gbl-inv .inv-live-row b{font-variant-numeric:tabular-nums;color:var(--gbl-navy)}
+.gbl-inv .inv-live-row.is-total{border-top:2px solid var(--gbl-navy);margin-top:4px;padding-top:8px;font-size:1.05rem;font-weight:900}
+.gbl-inv .inv-live-row.is-net b{color:#0b5a51}
+.gbl-inv .inv-sheet{border:1px solid var(--gbl-line);border-radius:12px;padding:22px 22px 20px;background:#fff;color:var(--gbl-ink);font-size:.9rem;line-height:1.55;word-break:break-word}
+.gbl-inv .inv-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--gbl-navy);padding-bottom:14px;margin-bottom:16px}
+.gbl-inv .inv-sheet-title{margin:0;font-size:1.7rem;font-weight:900;color:var(--gbl-navy);letter-spacing:.04em;line-height:1.15}
+.gbl-inv .inv-sheet-currency{margin-top:4px;font-size:.8rem;color:var(--gbl-muted);font-weight:600}
+.gbl-inv .inv-meta{margin:0;font-size:.82rem;color:#33465a;text-align:right;line-height:1.65}
+.gbl-inv .inv-meta b{color:var(--gbl-navy)}
+.gbl-inv .inv-parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px;margin:0 0 16px}
+.gbl-inv .inv-party{border:1px solid var(--gbl-line);border-radius:10px;padding:11px 13px;background:#fbfdff;min-width:0}
+.gbl-inv .inv-party-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gbl-muted);margin:0 0 4px}
+.gbl-inv .inv-party-name{font-weight:800;color:var(--gbl-navy);font-size:.95rem}
+.gbl-inv .inv-party-line{font-size:.84rem;color:#33465a}
+.gbl-inv .inv-pre{white-space:pre-line;word-break:break-word}
+.gbl-inv .inv-sheet-table-wrap table{min-width:520px;font-size:.86rem}
+.gbl-inv .inv-totals-box{margin:12px 0 0 auto;max-width:340px;width:100%}
+.gbl-inv .inv-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;border-bottom:1px dashed var(--gbl-line);font-size:.88rem}
+.gbl-inv .inv-total-row span:first-child{color:var(--gbl-muted);font-weight:600}
+.gbl-inv .inv-total-row b{font-variant-numeric:tabular-nums;color:var(--gbl-navy)}
+.gbl-inv .inv-total-row.is-grand{border-bottom:0;border-top:2px solid var(--gbl-navy);margin-top:4px;padding-top:8px;font-size:1.05rem;font-weight:900}
+.gbl-inv .inv-total-row.is-grand span:first-child{color:var(--gbl-navy);font-weight:900}
+.gbl-inv .inv-ref{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--gbl-teal-soft);color:#28535a;font-size:.8rem;line-height:1.55}
+.gbl-inv .inv-terms{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--gbl-line);font-size:.82rem;color:#33465a}
+.gbl-inv .inv-thanks{margin:12px 0 0;font-size:.82rem;color:var(--gbl-muted)}
+.gbl-inv .gbl-plain{margin:14px 0 0;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff;padding:0;overflow:hidden}
+.gbl-inv .gbl-plain-label{display:block;padding:11px 14px 8px;font-weight:800;font-size:.88rem;color:var(--gbl-navy)}
+.gbl-inv .gbl-plain textarea{width:100%;min-height:170px;border:0;border-top:1px solid var(--gbl-line);border-radius:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:500;line-height:1.5;padding:11px 13px;resize:vertical;background:#fff;color:var(--gbl-ink);display:block}
+@media (max-width:640px){
+  .gbl-inv{font-size:15.5px;padding:12px 10px 22px}
+  .gbl-inv h1{font-size:1.34rem}
+  .gbl-inv .gbl-hero{padding:20px 18px 18px;border-radius:16px}
+  .gbl-inv .gbl-card{padding:16px 15px 14px;border-radius:15px}
+  .gbl-inv .gbl-result-value{font-size:1.7rem}
+  .gbl-inv .gbl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gbl-inv .gbl-kpi-value{font-size:1.02rem}
+  .gbl-inv th,.gbl-inv td{padding:7px 8px}
+  .gbl-inv .inv-sheet{padding:16px 14px 15px}
+  .gbl-inv .inv-sheet-title{font-size:1.45rem}
+  .gbl-inv .inv-meta{text-align:left}
+}
+@page{size:A4;margin:14mm}
+@media print{
+  .gbl-inv{max-width:none;margin:0;padding:0;font-size:12px;background:#fff}
+  .gbl-inv .gbl-no-print{display:none !important}
+  .gbl-inv .gbl-card{border:0;box-shadow:none;border-radius:0;padding:0;margin:0;background:#fff}
+  .gbl-inv .gbl-sheet-card{padding:0;margin:0}
+  .gbl-inv .inv-sheet{border:0;border-radius:0;padding:0;font-size:12px;line-height:1.5}
+  .gbl-inv .inv-sheet-table-wrap{overflow:visible}
+  .gbl-inv .inv-sheet-table-wrap table{min-width:0}
+  .gbl-inv .inv-ref{display:none}
+  .gbl-inv .inv-party{background:#fff}
+  .gbl-inv .inv-total-row.is-grand{font-size:13px}
+}
+</style>
+
+<header class="gbl-hero gbl-no-print">
+  <span class="gbl-badge">Free freelance pricing and invoicing tool · Updated December 2026 · Educational estimator</span>
+  <h1>Freelance Hourly Rate and Invoice Calculator</h1>
+  <p class="gbl-hero-lead">Work backwards from the take-home pay you actually want. Enter your <strong>target net income, annual business expenses, tax reserve, billable hours and payment fees</strong> to get your <strong>minimum hourly rate, recommended target rate, day rate and monthly billing target</strong> — then send a <strong>printable invoice</strong> at that rate in the same page. <strong>Free, no sign-up, and everything runs in your browser.</strong></p>
+</header>
+
+<noscript class="gbl-no-print">This calculator and invoice generator need JavaScript. Please allow JavaScript in your browser to use them.</noscript>
+
+<div class="gbl-note gbl-no-print">
+  <strong>Please read first — this tool provides an informational estimate only, not tax, accounting, or legal advice.</strong><br>
+  It is a simple math model based only on the numbers you type. It does not know your tax jurisdiction, deductions, VAT or GST registration, or local invoicing rules. Tax rules and payment fees change; confirm your own figures with your tax authority or a qualified accountant before quoting or invoicing. Looking for profit margin and take-home tax breakdowns instead? Open the companion <a href="../">Freelance Margin and Tax Calculator</a>.
+</div>
+
+<section class="gbl-card gbl-no-print" aria-label="Hourly rate calculator inputs">
+  <div class="gbl-card-head">
+    <h2>1. Your rate inputs</h2>
+    <span class="gbl-hint">Example values are filled in — replace them with your own</span>
+  </div>
+
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-currency">Currency (symbol only — the math is the same)</label>
+      <select class="gbl-input" id="hr-currency">
+        <option value="USD" selected>USD — US dollar ($)</option>
+        <option value="GBP">GBP — British pound (£)</option>
+        <option value="CAD">CAD — Canadian dollar (C$)</option>
+        <option value="AUD">AUD — Australian dollar (A$)</option>
+        <option value="EUR">EUR — Euro (€)</option>
+      </select>
+      <span class="gbl-hint">Changes the symbol in the rate results and on the invoice. No exchange-rate conversion is done.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-target">Target annual net income (take-home pay)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="hr-sym-target">$</span>
+        <input class="gbl-input" id="hr-target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="75,000">
+      </div>
+      <span class="gbl-hint">The money you want to keep in a year, after business costs, tax and payment fees.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-expenses">Annual business expenses</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="hr-sym-expenses">$</span>
+        <input class="gbl-input" id="hr-expenses" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="6,000">
+      </div>
+      <span class="gbl-hint">Software, insurance, accounting, equipment, internet, coworking and ads for a full year (monthly cost × 12).</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-tax">Estimated effective tax rate (Tax Reserve %)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="hr-tax" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25">
+      </div>
+      <span class="gbl-hint">Combined income tax plus self-employment or social contributions as a share of profit. 20–35% is a common planning range.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-hours">Billable hours per week</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">h</span>
+        <input class="gbl-input" id="hr-hours" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25">
+      </div>
+      <span class="gbl-hint">Hours you plan to sell in a working week — not admin, proposals, marketing or learning. 20–30 is typical for solo freelancers.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-weeks-off">Non-billable weeks per year (vacation and time off)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">wk</span>
+        <input class="gbl-input" id="hr-weeks-off" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="6">
+      </div>
+      <span class="gbl-hint">Holidays, sick days and unpaid time off. Working weeks = 52 minus this number (6 gives 46 working weeks).</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-fee">Payment and platform fees (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="hr-fee" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3">
+      </div>
+      <span class="gbl-hint">Card processing, PayPal, invoicing tools or marketplace commissions, as a share of gross billing.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="hr-util">Planned billable utilization (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="hr-util" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="75">
+      </div>
+      <span class="gbl-hint">Share of your planned hours you realistically expect to sell. 75% adds a gap-between-projects buffer to the floor rate.</span>
+    </div>
+  </div>
+
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="hr-reset">Reset rate example values</button>
+    <span class="gbl-status" id="hr-status" role="status">Results update as you type.</span>
+  </div>
+</section>
+
+<section class="gbl-card gbl-no-print" aria-label="Hourly rate results" aria-live="polite">
+  <div class="gbl-result-head">
+    <span class="gbl-result-tag">Recommended target rate · educational estimate</span>
+    <span class="gbl-result-label">Target hourly rate (recommended quoting rate)</span>
+    <strong class="gbl-result-value" id="hr-out-rate">–</strong>
+    <span class="gbl-result-sub" id="hr-out-sub">–</span>
+  </div>
+
+  <div class="gbl-kpis">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Minimum hourly rate (floor)</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-floor">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-floor-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Day rate</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-day">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-day-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Monthly target billing</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-monthly">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-monthly-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Gross annual billing</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-gross">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-gross-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Tax reserve</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-tax">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-tax-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Payment and platform fees</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-fee">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-fee-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Annual business expenses</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-exp">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-exp-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Billable hours per year</span>
+      <strong class="gbl-kpi-value" id="hr-kpi-hours">–</strong>
+      <span class="gbl-kpi-sub" id="hr-kpi-hours-sub">–</span>
+    </div>
+  </div>
+
+  <h3>How every dollar of gross billing is split</h3>
+  <div class="gbl-bars">
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Payment and platform fees</b><span id="hr-bar-fee-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-fee" id="hr-bar-fee"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Business expenses</b><span id="hr-bar-exp-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-exp" id="hr-bar-exp"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Tax reserve</b><span id="hr-bar-tax-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-tax" id="hr-bar-tax"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Your take-home pay</b><span id="hr-bar-net-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-net" id="hr-bar-net"></span></div>
+    </div>
+  </div>
+  <p class="gbl-hint" id="hr-summary" style="margin-bottom:0">–</p>
+</section>
+
+<section class="gbl-card gbl-no-print" aria-label="Utilization rate comparison">
+  <h3>Rate check: what if only part of your hours turn out to be billable?</h3>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Billable utilization</th>
+          <th class="gbl-num">Billable hours per year</th>
+          <th class="gbl-num">Hourly rate needed</th>
+          <th class="gbl-num">Day rate needed</th>
+        </tr>
+      </thead>
+      <tbody id="hr-util-rows"></tbody>
+    </table>
+  </div>
+  <p class="gbl-hint" style="margin-bottom:0">Each row keeps your net income target, expenses, tax reserve, working weeks, weekly billable hours and payment fee the same. A 75% utilization row is a common planning assumption; the row matching your planned utilization is highlighted.</p>
+</section>
+
+<section class="gbl-card gbl-no-print" aria-label="Invoice generator inputs">
+  <div class="gbl-card-head">
+    <h2>2. Build your invoice</h2>
+    <span class="gbl-hint">Example details only — replace every placeholder before sending</span>
+  </div>
+
+  <h3 class="gbl-subhead">Your details (From)</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-from-name">Your name</label>
+      <input class="gbl-input" id="inv-from-name" type="text" autocomplete="off" spellcheck="false" value="Your Name">
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-from-company">Business or studio name</label>
+      <input class="gbl-input" id="inv-from-company" type="text" autocomplete="off" spellcheck="false" value="Your Studio Name">
+    </div>
+    <div class="gbl-field is-wide">
+      <label class="gbl-label" for="inv-from-address">Business address</label>
+      <textarea class="gbl-input" id="inv-from-address" autocomplete="off" spellcheck="false" rows="2">123 Example Street
+City, State 00000
+Country</textarea>
+    </div>
+  </div>
+
+  <h3 class="gbl-subhead">Bill to (Client)</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-to-name">Client contact name</label>
+      <input class="gbl-input" id="inv-to-name" type="text" autocomplete="off" spellcheck="false" value="Client Name">
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-to-company">Client company</label>
+      <input class="gbl-input" id="inv-to-company" type="text" autocomplete="off" spellcheck="false" value="Client Company">
+    </div>
+    <div class="gbl-field is-wide">
+      <label class="gbl-label" for="inv-to-address">Client address</label>
+      <textarea class="gbl-input" id="inv-to-address" autocomplete="off" spellcheck="false" rows="2">456 Sample Avenue
+Client City 00000
+Country</textarea>
+    </div>
+  </div>
+
+  <h3 class="gbl-subhead">Invoice details</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-number">Invoice number</label>
+      <input class="gbl-input" id="inv-number" type="text" autocomplete="off" spellcheck="false" value="INV-2026-001">
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-issue-date">Issue date</label>
+      <input class="gbl-input" id="inv-issue-date" type="date" value="2026-12-30">
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-due-date">Due date</label>
+      <input class="gbl-input" id="inv-due-date" type="date" value="2027-01-13">
+    </div>
+    <div class="gbl-field is-wide">
+      <label class="gbl-label" for="inv-terms">Payment terms and bank or wire note (placeholders only)</label>
+      <textarea class="gbl-input" id="inv-terms" autocomplete="off" spellcheck="false" rows="3">Payment due within 14 days of the invoice date. Please pay by bank transfer to: [Account name], [Bank name], [Account number], [SWIFT or IBAN]. Use the invoice number as the payment reference. Late payments may be subject to a [X]% monthly late fee where permitted by law.</textarea>
+      <span class="gbl-hint">Replace the bracketed placeholders with your real payment details before sending the invoice.</span>
+    </div>
+  </div>
+
+  <h3 class="gbl-subhead">Line items</h3>
+  <div class="gbl-table-wrap inv-items-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th class="gbl-num">Qty or Hours</th>
+          <th class="gbl-num">Unit Rate</th>
+          <th class="gbl-num">Amount</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody id="inv-items-body"></tbody>
+    </table>
+  </div>
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="inv-add-item">Add line item</button>
+    <button type="button" class="gbl-btn is-primary" id="inv-apply-rate">Use Calculated Rate</button>
+    <span class="gbl-status" id="inv-apply-status" role="status">–</span>
+  </div>
+
+  <h3 class="gbl-subhead">Discount, tax and payment fee</h3>
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-disc-pct">Discount (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="inv-disc-pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0">
+      </div>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-disc-fixed">Fixed discount amount</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="inv-sym-disc">$</span>
+        <input class="gbl-input" id="inv-disc-fixed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="0">
+      </div>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-tax-pct">VAT or sales tax (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="inv-tax-pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0">
+      </div>
+      <span class="gbl-hint">Add VAT, GST or sales tax only if it applies to you. Leave at 0 if not registered.</span>
+    </div>
+    <div class="gbl-field">
+      <label class="gbl-label" for="inv-fee-pct">Expected payment fee (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="inv-fee-pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3">
+      </div>
+      <span class="gbl-hint">Used only for the reference estimate of fees and net received — it is not added to the client total.</span>
+    </div>
+  </div>
+
+  <div class="inv-live-totals" aria-live="polite">
+    <div class="inv-live-row"><span>Subtotal</span><b id="inv-subtotal">–</b></div>
+    <div class="inv-live-row"><span>Discount</span><b id="inv-discount">–</b></div>
+    <div class="inv-live-row"><span>Taxable amount</span><b id="inv-taxable">–</b></div>
+    <div class="inv-live-row"><span>Tax</span><b id="inv-tax">–</b></div>
+    <div class="inv-live-row is-total"><span>Total due</span><b id="inv-total">–</b></div>
+    <div class="inv-live-row"><span>Estimated payment fee</span><b id="inv-fee">–</b></div>
+    <div class="inv-live-row is-net"><span>Estimated net received</span><b id="inv-net">–</b></div>
+  </div>
+
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="inv-save">Save draft</button>
+    <button type="button" class="gbl-btn" id="inv-load">Load draft</button>
+    <button type="button" class="gbl-btn" id="inv-reset">Reset all and clear saved draft</button>
+    <span class="gbl-status" id="inv-save-status" role="status">Not saved yet — press Save draft to keep this invoice in this browser.</span>
+  </div>
+</section>
+
+<section class="gbl-card gbl-sheet-card" aria-label="Invoice preview">
+  <div class="gbl-card-head gbl-no-print">
+    <h3>Invoice preview — this is what prints</h3>
+    <div class="gbl-btn-row is-tight">
+      <button type="button" class="gbl-btn is-primary" id="inv-print">Print / Save as PDF</button>
+      <button type="button" class="gbl-btn" id="inv-copy">Copy invoice summary</button>
+    </div>
+  </div>
+  <p class="gbl-status gbl-no-print" id="inv-copy-status" role="status" style="margin:0 0 10px">Copies the invoice summary as plain text.</p>
+  <div class="inv-sheet" id="inv-sheet"></div>
+  <div class="gbl-plain gbl-no-print">
+    <label class="gbl-plain-label" for="inv-summary-text">Plain-text invoice summary (for email or chat)</label>
+    <textarea class="gbl-input" id="inv-summary-text" readonly spellcheck="false"></textarea>
+  </div>
+</section>
+
+<section class="gbl-card gbl-article gbl-no-print">
+  <h2>How to calculate your freelance hourly rate</h2>
+  <p>Most freelance pricing advice starts with the salary you used to earn and divides it by 2,000 hours. That shortcut misses the three things that decide whether a rate actually works: the hours you can bill (not the hours you sit at a desk), the money your business spends before you pay yourself, and the slice that tax and payment processing take. This page takes the opposite approach: start from the take-home pay you want, add everything your work has to cover, and work backwards to an hourly rate you can defend in a quote.</p>
+  <p>Both tools on this page share one simple model. The hourly rate calculator turns your annual net income goal into a minimum floor rate, a recommended target rate, a day rate and a monthly billing target. The invoice generator then carries that rate into a printable invoice, with line items, discount, tax, payment terms and an estimate of payment fees and net received. Everything runs locally in your browser: no account, no upload and no server.</p>
+
+  <h3>The eight-step formula</h3>
+  <ol>
+    <li><b>Target annual net income</b>: the take-home pay you want to keep after business costs, tax and payment fees.</li>
+    <li><b>Pre-tax profit needed</b> = target net income ÷ (1 − effective tax rate). This grosses up your after-tax goal into the profit you need before income tax and self-employment contributions.</li>
+    <li><b>Gross annual billing</b> = (pre-tax profit needed + annual business expenses) ÷ (1 − payment fee rate). Expenses are added before the fee gross-up because payment processors charge on the whole invoice.</li>
+    <li><b>Working weeks</b> = 52 − non-billable weeks (vacation, holidays, sick days and other unpaid time off).</li>
+    <li><b>Billable hours per year</b> = billable hours per week × working weeks.</li>
+    <li><b>Minimum hourly rate (floor)</b> = gross annual billing ÷ billable hours per year. This assumes every planned billable hour is sold (100% utilization).</li>
+    <li><b>Recommended target hourly rate</b> = minimum hourly rate ÷ planned utilization. At 75% utilization, the target rate is the floor divided by 0.75, which leaves room for gaps between projects, scope creep and slow months.</li>
+    <li><b>Day rate</b> = target hourly rate × (billable hours per week ÷ 5 working days). <b>Monthly target billing</b> = gross annual billing ÷ 12.</li>
+  </ol>
+  <p>None of these steps needs a spreadsheet. Change any input on this page and the rate, the percentage bars, the utilization table and the invoice preview all update at once.</p>
+
+  <h3>Worked example with the default numbers</h3>
+  <p>The calculator opens with a $75,000 annual net income target, $6,000 of annual business expenses, a 25% effective tax rate, 3% payment fees, 25 billable hours per week, 6 non-billable weeks and 75% planned utilization. Here is the full arithmetic:</p>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Line</th><th class="gbl-num">Amount</th><th>How it is calculated</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Target annual net income</td><td class="gbl-num">$75,000.00</td><td>Your after-tax goal</td></tr>
+        <tr><td>Annual business expenses</td><td class="gbl-num">$6,000.00</td><td>Software, insurance, accounting, equipment</td></tr>
+        <tr><td>Pre-tax profit needed</td><td class="gbl-num">$100,000.00</td><td>$75,000 ÷ (1 − 0.25)</td></tr>
+        <tr><td><b>Gross annual billing</b></td><td class="gbl-num"><b>$109,278.35</b></td><td>($100,000 + $6,000) ÷ (1 − 0.03)</td></tr>
+        <tr><td>Payment and platform fees (3%)</td><td class="gbl-num">$3,278.35</td><td>3% of gross billing</td></tr>
+        <tr><td>Tax reserve (25%)</td><td class="gbl-num">$25,000.00</td><td>25% of pre-tax profit</td></tr>
+        <tr><td>Working weeks</td><td class="gbl-num">46</td><td>52 − 6 non-billable weeks</td></tr>
+        <tr><td>Billable hours per year</td><td class="gbl-num">1,150</td><td>25 hours × 46 weeks</td></tr>
+        <tr><td>Minimum hourly rate (floor)</td><td class="gbl-num">$95.02</td><td>$109,278.35 ÷ 1,150</td></tr>
+        <tr><td><b>Recommended target hourly rate</b></td><td class="gbl-num"><b>$126.70</b></td><td>$95.02 ÷ 0.75 planned utilization</td></tr>
+        <tr><td>Day rate</td><td class="gbl-num">$633.50</td><td>$126.70 × 5 billable hours a day</td></tr>
+        <tr><td>Monthly target billing</td><td class="gbl-num">$9,106.53</td><td>$109,278.35 ÷ 12 months</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two numbers in that table tell the whole story. You invoice at about $126.70 an hour, but the absolute floor that still hits your goal is $95.02 — and only if every planned hour sells. The gap between the two numbers is your protection against the real world: a quiet month, a proposal that does not close, or a project that needs a few extra revisions.</p>
+
+  <h2>Minimum hourly rate vs. recommended target hourly rate</h2>
+  <p>The <b>minimum hourly rate</b> is a hard floor. Below it, a full year of planned billable hours still leaves you short of your take-home goal, even before any unbilled time. The <b>recommended target hourly rate</b> divides that floor by your planned billable utilization. If you expect to sell 75% of the hours you plan, a rate of floor ÷ 0.75 produces the same annual income while billing only 862.5 of your 1,150 planned hours.</p>
+  <p>The utilization comparison table on this page shows how much the required rate moves as utilization changes. With the default numbers, a 50% utilization needs $190.05 an hour, 60% needs $158.37, 75% needs $126.70 and 85% needs $111.79. That is why two freelancers with the same income goal can quote very different rates and both be right: one sells more of their week than the other.</p>
+  <p>You also have two levers when income is short. Raising hours from 25 to 30 billable hours a week lowers the recommended rate to $105.58 at the same 75% utilization. Losing four more working weeks (10 non-billable weeks instead of 6) raises the recommended rate to $138.77. Selling five more hours a week is sometimes easier than raising prices — and raising prices is sometimes easier than finding five more billable hours. Run both changes through the calculator before you choose.</p>
+
+  <h2>Billable vs. non-billable hours</h2>
+  <p><b>Billable hours</b> are the hours a client agrees to pay for: design, writing, development, consulting, editing, or any other deliverable you can put on an invoice with a quantity and a rate. <b>Non-billable hours</b> are everything else that a small business still needs: proposals and sales calls, answering email, invoicing and chasing payments, bookkeeping, marketing, learning new tools, and the admin around a project. They are real work, but you cannot put them on a client invoice, so they have to be paid for by the hours that are billable.</p>
+  <p>This is the most common pricing mistake. If you bill 25 hours in a 40-hour week, your billable utilization is about 62%, and the rate calculator has to spread your income goal across those 25 hours — not across 40. Entering 40 billable hours when you can really sell 25 makes the suggested rate roughly 37.5% too low. A solo freelancer who bills 20 to 30 hours a week is normal. A consultant with steady retainer clients may reach 30 to 35; someone building a studio, launching a product or learning a new skill may bill fewer than 20 for a while.</p>
+  <p><b>Non-billable weeks</b> work the same way at the yearly level. A year has 52 weeks, but nobody bills all of them. Public holidays, vacation, sick days, a slow week between contracts and a few days for admin usually take 4 to 8 weeks. Planning on 46 working weeks instead of 52 is not pessimism; it is the difference between a rate that survives December and one that looks fine in a spreadsheet. If you want to be more precise, track your time for four weeks: note every hour you spend on client work that could be invoiced, and every hour you spend on everything else. Divide the first number by the total to get your real utilization, then enter that number in the planned utilization field.</p>
+
+  <h2>How to create a freelance invoice that gets paid on time</h2>
+  <p>An invoice is not just a receipt. It is a short, clear request for money, and the details you put on it decide how quickly you get paid. These invoice payment terms tips apply whether you invoice through this generator or through accounting software.</p>
+  <ul>
+    <li><b>Give every invoice a number and a date.</b> Sequential numbers such as INV-2026-001 make bookkeeping, tax filing and payment matching much easier for both sides. Put the issue date and a specific due date on the invoice itself — not just “due on receipt”.</li>
+    <li><b>State your payment terms in plain words.</b> “Net 14” means the payment is due 14 days after the invoice date. Pick terms that fit the client and your cash flow, and write them in the payment terms box. New clients often accept Net 7 or Net 14 for a first project; larger companies may need Net 30.</li>
+    <li><b>Ask for a deposit on larger projects.</b> A 30% to 50% upfront deposit protects you against a client who disappears halfway through and makes the final invoice smaller and easier to pay.</li>
+    <li><b>List each line item with hours and a rate.</b> “Website design — homepage, 12 hours at $125.00” is far easier to approve than a single lump sum. If the client asks how the hours were spent, you can point to the line items and your timesheet.</li>
+    <li><b>Show discounts and tax as separate lines.</b> A discount should be visible and clearly labeled. If you are registered for VAT, GST or sales tax, show the rate and the amount on the invoice and remit it separately; tax you collect is not your income, so keep it out of your take-home plan.</li>
+    <li><b>Tell the client exactly how to pay.</b> Put the bank name, account name, account number and SWIFT or IBAN (or your payment link) in the payment terms box, and ask the client to use the invoice number as the payment reference. Replace the bracketed placeholders in this tool before you send anything.</li>
+    <li><b>Add a late payment clause where it is allowed.</b> Many freelancers charge a small monthly late fee or pause work on overdue accounts. Check what your local law permits and keep the wording simple and fair.</li>
+    <li><b>Send a clean PDF and follow up politely.</b> Print or save the invoice as a PDF from the preview, attach it to an email, and send a short reminder a few days before the due date. A polite reminder on the due date is normal business practice, not rudeness.</li>
+  </ul>
+
+  <h3>Common invoice payment terms at a glance</h3>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Payment term</th><th>Due date</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Due on receipt</td><td>Same day as the invoice date</td><td>Small one-off jobs and repeat clients who pay immediately</td></tr>
+        <tr><td>Net 7</td><td>7 days after the invoice date</td><td>Small business clients and short projects</td></tr>
+        <tr><td>Net 14</td><td>14 days after the invoice date</td><td>The most common default for freelance projects</td></tr>
+        <tr><td>Net 30</td><td>30 days after the invoice date</td><td>Larger companies with established accounts payable processes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Whatever term you choose, write it down before the project starts. Agreeing the rate and the due date in the proposal or the contract prevents the awkward conversation later, and a clear invoice makes the payment an administrative step instead of a negotiation.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="gbl-faq">
+    <details>
+      <summary>Q1. How do I calculate my hourly rate as a freelancer?</summary>
+      <div class="gbl-faq-a">
+        <p>Start with the take-home pay you want for the year, divide it by (1 − your effective tax rate) to get the pre-tax profit you need, add your annual business expenses, and divide the total by (1 − your payment fee rate). That is the gross amount you have to bill. Then divide it by your billable hours per year (billable hours per week × working weeks). The result is your minimum hourly rate. Divide it by your planned utilization — 75% is a common buffer — to get the recommended target rate you actually quote.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q2. What utilization rate should I use?</summary>
+      <div class="gbl-faq-a">
+        <p>Utilization is the share of your planned billable hours that you realistically expect to sell. Solo freelancers often land between 50% and 85%. If you are fully booked on retainer clients, 85% may be realistic. If you are building a client base, taking breaks between projects or spending time on marketing, 60% to 75% is safer. The comparison table on this page shows the hourly rate needed at 50%, 60%, 75% and 85% so you can see the cost of a cautious assumption.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q3. Should I add VAT or sales tax to my invoice?</summary>
+      <div class="gbl-faq-a">
+        <p>Only if you are registered for VAT, GST or sales tax and the work is taxable in your jurisdiction. The tax you charge is collected on behalf of the tax authority and is not your revenue, so keep it out of your net income target. Enter the rate in the tax field to see it on the invoice total, then remit it on your normal schedule. When in doubt, ask a qualified accountant who knows your country’s rules.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q4. What payment terms should a freelance invoice include?</summary>
+      <div class="gbl-faq-a">
+        <p>At minimum: an invoice number, issue date, due date, a clear description of the work, hours and rate for each line item, the total due, and how to pay. Add your payment terms in words (for example, Net 14), bank or wire details, and any late fee clause that is allowed where you live. For larger projects, a deposit requirement and a note that work may pause on overdue invoices are also common.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q5. Is this invoice generator legally binding or tax advice?</summary>
+      <div class="gbl-faq-a">
+        <p>No. It is a free template that helps you produce a clear, professional invoice and an estimate of your fees. Whether an invoice is legally binding, what it must include and how tax applies depend on your local law and your contract with the client. This page provides an informational estimate only, not tax, accounting, or legal advice. Review the wording and the numbers before you send an invoice to a client.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2>What this calculator does not include</h2>
+  <ul>
+    <li>Tax brackets, personal allowances, deductions, credits, VAT or GST registration rules or pension contributions.</li>
+    <li>Currency conversion, exchange-rate spreads, bank transfer fees or chargebacks.</li>
+    <li>One-off costs such as a new laptop, training, insurance deductibles or unpaid invoices.</li>
+    <li>Legal requirements for invoices in your country, late payment interest rules or contract terms.</li>
+  </ul>
+  <p>This tool provides an informational estimate only, not tax, accounting, or legal advice. Tax rules, VAT or GST thresholds and payment fees vary by country and change over time; confirm your figures with your tax authority or a qualified accountant before you rely on them.</p>
+
+  <p class="gbl-footer">Updated December 2026 · Free educational estimator and invoice template — informational estimate only, not tax, accounting, or legal advice. Every calculation runs locally in your browser; no data is sent anywhere. Companion tool: <a href="../">Freelance Margin and Tax Calculator</a> · <a href="../privacy.html">Privacy Policy</a></p>
+</section>
+
+<!-- POST-APPROVAL: paste your ad unit or affiliate banner here after approval -->
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var SYMBOLS = { USD: '$', GBP: '\u00a3', CAD: 'C$', AUD: 'A$', EUR: '\u20ac' };
+  var UTIL_STEPS = [50, 60, 75, 85];
+  var STORAGE_KEY = 'gbl_invoice_v1';
+
+  function parseNum(v){
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var neg = s.charAt(0) === '-';
+    s = s.replace(/-/g, '');
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    return neg ? -n : n;
+  }
+  function clampNum(n, lo, hi){
+    if (!isFinite(n)) return lo;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function round2(n){
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 100 + 1e-7) / 100;
+  }
+  function groupDigits(intStr){
+    return String(intStr).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtNumFixed(n, dec){
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var p = Math.pow(10, dec);
+    var r = Math.round(a * p + 1e-7) / p;
+    if (r === 0) neg = false;
+    var parts = r.toFixed(dec).split('.');
+    parts[0] = groupDigits(parts[0]);
+    return (neg ? '-' : '') + parts.join('.');
+  }
+  function fmtMoney(n, sym, dec){
+    return sym + fmtNumFixed(n, dec);
+  }
+  function fmtPct(p, dec){
+    if (!isFinite(p)) p = 0;
+    return fmtNumFixed(p, dec) + '%';
+  }
+  function fmtQty(n){
+    var s = fmtNumFixed(n, 2);
+    s = s.replace(/\.00$/, '');
+    s = s.replace(/(\.\d)0$/, '$1');
+    return s;
+  }
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/\x26/g, '\x26amp;')
+      .replace(/</g, '\x26lt;')
+      .replace(/>/g, '\x26gt;')
+      .replace(/"/g, '\x26quot;')
+      .replace(/'/g, '\x26#39;');
+  }
+  function fallbackText(v, fb){
+    var s = String(v == null ? '' : v).trim();
+    return s === '' ? fb : s;
+  }
+
+  function calcRate(cfg){
+    cfg = cfg || {};
+    var cur = SYMBOLS[cfg.currency] ? cfg.currency : 'USD';
+    var sym = SYMBOLS[cur];
+    var targetNet = Math.max(0, parseNum(cfg.targetNet));
+    var annualExpenses = Math.max(0, parseNum(cfg.annualExpenses));
+    var taxRate = clampNum(parseNum(cfg.taxRate), 0, 90);
+    var hoursPerWeek = clampNum(parseNum(cfg.hoursPerWeek), 0, 84);
+    var nonBillableWeeks = clampNum(parseNum(cfg.nonBillableWeeks), 0, 52);
+    var feeRate = clampNum(parseNum(cfg.feeRate), 0, 50);
+    var utilization = clampNum(parseNum(cfg.utilization), 0, 100);
+
+    var t = taxRate / 100;
+    var f = feeRate / 100;
+    var workingWeeks = 52 - nonBillableWeeks;
+    if (workingWeeks < 0) workingWeeks = 0;
+    var capacityHours = hoursPerWeek * workingWeeks;
+    var gross = (targetNet / (1 - t) + annualExpenses) / (1 - f);
+    if (!isFinite(gross) || gross < 0) gross = 0;
+    var platformFees = gross * f;
+    var preTaxProfit = gross - platformFees - annualExpenses;
+    if (preTaxProfit < 0) preTaxProfit = 0;
+    var taxReserve = preTaxProfit * t;
+    var takeHome = preTaxProfit - taxReserve;
+    var floorHourly = capacityHours > 0 ? gross / capacityHours : 0;
+    var utilizationRate = utilization / 100;
+    var targetHourly = utilizationRate > 0 ? floorHourly / utilizationRate : 0;
+    var dayHours = hoursPerWeek / 5;
+    var dayRate = targetHourly * dayHours;
+    var monthlyTarget = gross / 12;
+    if (!isFinite(floorHourly)) floorHourly = 0;
+    if (!isFinite(targetHourly)) targetHourly = 0;
+    if (!isFinite(dayRate)) dayRate = 0;
+    if (!isFinite(monthlyTarget)) monthlyTarget = 0;
+    var feeSharePct = gross > 0 ? (platformFees / gross) * 100 : 0;
+    var expSharePct = gross > 0 ? (annualExpenses / gross) * 100 : 0;
+    var taxSharePct = gross > 0 ? (taxReserve / gross) * 100 : 0;
+    var netSharePct = gross > 0 ? (takeHome / gross) * 100 : 0;
+
+    return {
+      currency: cur, symbol: sym, targetNet: targetNet, annualExpenses: annualExpenses,
+      taxRate: taxRate, hoursPerWeek: hoursPerWeek, nonBillableWeeks: nonBillableWeeks,
+      workingWeeks: workingWeeks, capacityHours: capacityHours, feeRate: feeRate,
+      utilization: utilization, gross: gross, platformFees: platformFees,
+      preTaxProfit: preTaxProfit, taxReserve: taxReserve, takeHome: takeHome,
+      floorHourly: floorHourly, targetHourly: targetHourly, dayHours: dayHours,
+      dayRate: dayRate, monthlyTarget: monthlyTarget, feeSharePct: feeSharePct,
+      expSharePct: expSharePct, taxSharePct: taxSharePct, netSharePct: netSharePct
+    };
+  }
+
+  function calcInvoice(d){
+    d = d || {};
+    var cur = SYMBOLS[d.currency] ? d.currency : 'USD';
+    var sym = SYMBOLS[cur];
+    var items = d.items || [];
+    var rows = [];
+    var subtotal = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var qty = Math.max(0, parseNum(it.qty));
+      var rate = Math.max(0, parseNum(it.rate));
+      var amount = round2(qty * rate);
+      rows.push({ desc: String(it.desc == null ? '' : it.desc), qty: qty, rate: rate, amount: amount });
+      subtotal += amount;
+    }
+    subtotal = round2(subtotal);
+    var discountPct = clampNum(parseNum(d.discountPct), 0, 100);
+    var discountFixed = Math.max(0, parseNum(d.discountFixed));
+    var rawDiscount = round2(subtotal * discountPct / 100 + discountFixed);
+    var discount = Math.min(subtotal, rawDiscount);
+    if (discount < 0) discount = 0;
+    var taxable = round2(subtotal - discount);
+    var taxPct = clampNum(parseNum(d.taxPct), 0, 100);
+    var tax = round2(taxable * taxPct / 100);
+    var total = round2(taxable + tax);
+    var feePct = clampNum(parseNum(d.feePct), 0, 100);
+    var fee = round2(total * feePct / 100);
+    var net = round2(total - fee);
+    return {
+      currency: cur, symbol: sym, rows: rows, subtotal: subtotal,
+      discountPct: discountPct, discountFixed: discountFixed, discount: discount,
+      taxable: taxable, taxPct: taxPct, tax: tax, total: total,
+      feePct: feePct, fee: fee, net: net
+    };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.GBL_RATE_CALC = calcRate;
+    window.GBL_INV_CALC = calcInvoice;
+  }
+  if (typeof document === 'undefined') return;
+  var root = document.getElementById('gbl-inv');
+  if (!root) return;
+
+  function $(id){ return document.getElementById(id); }
+  function setText(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+  function setHTML(id, html){ var el = $(id); if (el) el.innerHTML = html; }
+  function setVal(id, v){ var el = $(id); if (el) el.value = v; }
+  function valOf(id){ var el = $(id); return el ? String(el.value == null ? '' : el.value) : ''; }
+
+  var DEFAULTS_RATE = {
+    currency: 'USD', target: '75,000', expenses: '6,000', tax: '25',
+    hours: '25', weeksOff: '6', fee: '3', util: '75'
+  };
+  var DEFAULTS_INV = {
+    fromName: 'Your Name', fromCompany: 'Your Studio Name',
+    fromAddress: '123 Example Street\nCity, State 00000\nCountry',
+    toName: 'Client Name', toCompany: 'Client Company',
+    toAddress: '456 Sample Avenue\nClient City 00000\nCountry',
+    number: 'INV-2026-001', issueDate: '2026-12-30', dueDate: '2027-01-13',
+    terms: 'Payment due within 14 days of the invoice date. Please pay by bank transfer to: [Account name], [Bank name], [Account number], [SWIFT or IBAN]. Use the invoice number as the payment reference. Late payments may be subject to a [X]% monthly late fee where permitted by law.',
+    discountPct: '0', discountFixed: '0', taxPct: '0', feePct: '3'
+  };
+  var DEFAULT_ITEMS = [
+    { desc: 'Website design — homepage (hours)', qty: '12', rate: '125.00' },
+    { desc: 'Front-end development — responsive build (hours)', qty: '18', rate: '125.00' }
+  ];
+
+  var items = [];
+  function copyItems(src){
+    var out = [];
+    if (!src) return out;
+    for (var i = 0; i < src.length; i++) {
+      var it = src[i] || {};
+      out.push({
+        desc: String(it.desc == null ? '' : it.desc),
+        qty: String(it.qty == null ? '' : it.qty),
+        rate: String(it.rate == null ? '' : it.rate)
+      });
+    }
+    return out;
+  }
+
+  function formatTypedInput(el, maxDec){
+    if (!el) return;
+    var raw = el.value;
+    var s = raw.replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var intPart = (parts[0] || '').replace(/^0+(?=\d)/, '');
+    var hasDot = maxDec > 0 ? parts.length > 1 : false;
+    var decPart = hasDot ? parts.slice(1).join('').slice(0, maxDec) : '';
+    var out = '';
+    if (intPart) out += groupDigits(intPart);
+    else if (hasDot) out += '0';
+    if (hasDot) out += '.' + decPart;
+    if (raw !== out) el.value = out;
+  }
+
+  function currencySymbol(){
+    var cur = valOf('hr-currency') || 'USD';
+    if (SYMBOLS[cur]) return SYMBOLS[cur];
+    return '$';
+  }
+
+  function getRateCfg(){
+    return {
+      currency: valOf('hr-currency') || 'USD',
+      targetNet: valOf('hr-target'),
+      annualExpenses: valOf('hr-expenses'),
+      taxRate: valOf('hr-tax'),
+      hoursPerWeek: valOf('hr-hours'),
+      nonBillableWeeks: valOf('hr-weeks-off'),
+      feeRate: valOf('hr-fee'),
+      utilization: valOf('hr-util')
+    };
+  }
+
+  function getInvMeta(){
+    return {
+      fromName: valOf('inv-from-name'),
+      fromCompany: valOf('inv-from-company'),
+      fromAddress: valOf('inv-from-address'),
+      toName: valOf('inv-to-name'),
+      toCompany: valOf('inv-to-company'),
+      toAddress: valOf('inv-to-address'),
+      number: valOf('inv-number'),
+      issueDate: valOf('inv-issue-date'),
+      dueDate: valOf('inv-due-date'),
+      terms: valOf('inv-terms'),
+      discountPct: valOf('inv-disc-pct'),
+      discountFixed: valOf('inv-disc-fixed'),
+      taxPct: valOf('inv-tax-pct'),
+      feePct: valOf('inv-fee-pct')
+    };
+  }
+
+  function getInvoiceState(){
+    var meta = getInvMeta();
+    meta.currency = valOf('hr-currency') || 'USD';
+    meta.items = items;
+    return meta;
+  }
+
+  function barWidth(pct){
+    if (!isFinite(pct) || pct < 0) return '0%';
+    return Math.min(100, pct).toFixed(1) + '%';
+  }
+
+  function renderRate(){
+    var r = calcRate(getRateCfg());
+    var sym = r.symbol;
+
+    setText('hr-sym-target', sym);
+    setText('hr-sym-expenses', sym);
+    setText('inv-sym-disc', sym);
+
+    setText('hr-out-rate', fmtMoney(r.targetHourly, sym, 2) + ' / hr');
+    setText('hr-out-sub', 'Recommended target rate at ' + fmtPct(r.utilization, 0) + ' utilization: it still reaches ' + fmtMoney(r.targetNet, sym, 0) + ' take-home after a ' + fmtPct(r.taxRate, 0) + ' tax reserve, ' + fmtMoney(r.annualExpenses, sym, 0) + ' of annual expenses and ' + fmtPct(r.feeRate, 1) + ' in payment fees, billing ' + fmtQty(r.capacityHours * r.utilization / 100) + ' of your ' + fmtQty(r.capacityHours) + ' planned hours a year.');
+
+    setText('hr-kpi-floor', fmtMoney(r.floorHourly, sym, 2));
+    setText('hr-kpi-floor-sub', 'Floor if 100% of your ' + fmtQty(r.capacityHours) + ' planned hours are billed');
+
+    setText('hr-kpi-day', fmtMoney(r.dayRate, sym, 2));
+    setText('hr-kpi-day-sub', fmtQty(r.dayHours) + '-hour billable day (' + fmtQty(r.hoursPerWeek) + ' hrs/week over 5 days)');
+
+    setText('hr-kpi-monthly', fmtMoney(r.monthlyTarget, sym, 2));
+    setText('hr-kpi-monthly-sub', 'Gross billing needed per month');
+
+    setText('hr-kpi-gross', fmtMoney(r.gross, sym, 2));
+    setText('hr-kpi-gross-sub', 'Annual gross billing before fees, expenses and tax');
+
+    setText('hr-kpi-tax', fmtMoney(r.taxReserve, sym, 2));
+    setText('hr-kpi-tax-sub', fmtPct(r.taxRate, 1) + ' of pre-tax profit');
+
+    setText('hr-kpi-fee', fmtMoney(r.platformFees, sym, 2));
+    setText('hr-kpi-fee-sub', fmtPct(r.feeRate, 1) + ' of gross billing');
+
+    setText('hr-kpi-exp', fmtMoney(r.annualExpenses, sym, 2));
+    setText('hr-kpi-exp-sub', 'Entered annual business expenses');
+
+    setText('hr-kpi-hours', fmtQty(r.capacityHours));
+    setText('hr-kpi-hours-sub', fmtQty(r.hoursPerWeek) + ' hrs/week x ' + fmtQty(r.workingWeeks) + ' working weeks');
+
+    setText('hr-bar-fee-text', fmtMoney(r.platformFees, sym, 2) + ' · ' + fmtPct(r.feeSharePct, 1) + ' of gross');
+    setText('hr-bar-exp-text', fmtMoney(r.annualExpenses, sym, 2) + ' · ' + fmtPct(r.expSharePct, 1) + ' of gross');
+    setText('hr-bar-tax-text', fmtMoney(r.taxReserve, sym, 2) + ' · ' + fmtPct(r.taxSharePct, 1) + ' of gross');
+    setText('hr-bar-net-text', fmtMoney(r.takeHome, sym, 2) + ' · ' + fmtPct(r.netSharePct, 1) + ' of gross');
+    var barIds = ['hr-bar-fee', 'hr-bar-exp', 'hr-bar-tax', 'hr-bar-net'];
+    var barVals = [r.feeSharePct, r.expSharePct, r.taxSharePct, r.netSharePct];
+    for (var i = 0; i < barIds.length; i++) {
+      var el = $(barIds[i]);
+      if (el) el.style.width = barWidth(barVals[i]);
+    }
+
+    var utilRows = '';
+    for (var a = 0; a < UTIL_STEPS.length; a++) {
+      var us = UTIL_STEPS[a];
+      var uRate = us / 100;
+      var uHours = r.capacityHours * uRate;
+      var uHourly = uHours > 0 ? r.gross / uHours : 0;
+      var uDay = uHourly * r.dayHours;
+      var cls = Math.abs(us - r.utilization) < 0.005 ? ' class="is-current"' : '';
+      utilRows += '<tr' + cls + '>'
+        + '<td>' + us + '%</td>'
+        + '<td class="gbl-num">' + fmtQty(uHours) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(uHourly, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(uDay, sym, 2) + '</td>'
+        + '</tr>';
+    }
+    setHTML('hr-util-rows', utilRows);
+
+    var sumTxt;
+    if (r.gross <= 0) {
+      sumTxt = 'Enter your take-home target and costs to see the hourly rate, day rate and billing target you need. This tool provides an informational estimate only, not tax, accounting, or legal advice.';
+    } else if (r.capacityHours <= 0) {
+      sumTxt = 'Enter billable hours per week and check your non-billable weeks to turn the gross billing of ' + fmtMoney(r.gross, sym, 2) + ' into an hourly rate.';
+    } else if (r.targetHourly <= 0) {
+      sumTxt = 'Enter a planned utilization above 0% to see your recommended target rate. Your minimum floor rate is ' + fmtMoney(r.floorHourly, sym, 2) + ' per billable hour.';
+    } else {
+      sumTxt = 'To keep ' + fmtMoney(r.targetNet, sym, 0) + ' after tax you need to bill about ' + fmtMoney(r.gross, sym, 2)
+        + ' a year (' + fmtMoney(r.monthlyTarget, sym, 2) + ' a month). That is a floor of ' + fmtMoney(r.floorHourly, sym, 2)
+        + ' per billable hour at 100% utilization, or a recommended target rate of ' + fmtMoney(r.targetHourly, sym, 2)
+        + ' per hour at ' + fmtPct(r.utilization, 0) + ' utilization. Your day rate is ' + fmtMoney(r.dayRate, sym, 2)
+        + ' and your tax reserve is about ' + fmtMoney(r.taxReserve, sym, 2) + '.';
+    }
+    setText('hr-summary', sumTxt);
+    setText('inv-apply-status', 'Calculated rate: ' + fmtMoney(r.targetHourly, sym, 2) + ' / hr. Press Use Calculated Rate to apply it to every line item.');
+  }
+
+  function lineAmount(it){
+    if (!it) return 0;
+    var qty = Math.max(0, parseNum(it.qty));
+    var rate = Math.max(0, parseNum(it.rate));
+    return round2(qty * rate);
+  }
+
+  function itemsHTML(){
+    var sym = currencySymbol();
+    var h = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var amt = lineAmount(it);
+      h += '<tr>'
+        + '<td class="inv-col-desc"><input class="gbl-input" type="text" id="inv-desc-' + i + '" data-idx="' + i + '" data-field="desc" value="' + esc(it.desc) + '" placeholder="Service or task description" aria-label="Line item description" autocomplete="off" spellcheck="false"></td>'
+        + '<td class="inv-col-qty"><input class="gbl-input gbl-num" type="text" inputmode="decimal" id="inv-qty-' + i + '" data-idx="' + i + '" data-field="qty" value="' + esc(it.qty) + '" aria-label="Quantity or hours" autocomplete="off" spellcheck="false"></td>'
+        + '<td class="inv-col-rate"><input class="gbl-input gbl-num" type="text" inputmode="decimal" id="inv-rate-' + i + '" data-idx="' + i + '" data-field="rate" value="' + esc(it.rate) + '" aria-label="Unit rate" autocomplete="off" spellcheck="false"></td>'
+        + '<td class="gbl-num inv-col-amt"><span class="inv-amt" id="inv-amt-' + i + '">' + fmtMoney(amt, sym, 2) + '</span></td>'
+        + '<td class="inv-col-del"><button type="button" class="inv-del-btn" data-del="' + i + '" aria-label="Remove line item ' + (i + 1) + '">Remove</button></td>'
+        + '</tr>';
+    }
+    return h;
+  }
+
+  function renderItemRows(){
+    setHTML('inv-items-body', itemsHTML());
+  }
+
+  function partyHTML(label, name, company, address){
+    var nm = String(name == null ? '' : name).trim();
+    var co = String(company == null ? '' : company).trim();
+    var ad = String(address == null ? '' : address);
+    var lines = '';
+    if (nm !== '') lines += '<div class="inv-party-name">' + esc(nm) + '</div>';
+    if (co !== '') lines += '<div class="inv-party-line"><b>' + esc(co) + '</b></div>';
+    if (ad.trim() !== '') lines += '<div class="inv-party-line inv-pre">' + esc(ad) + '</div>';
+    if (lines === '') lines = '<div class="inv-party-line">—</div>';
+    return '<div class="inv-party"><div class="inv-party-label">' + esc(label) + '</div>' + lines + '</div>';
+  }
+
+  function totalRowHTML(label, value, grand){
+    var cls = grand ? ' is-grand' : '';
+    return '<div class="inv-total-row' + cls + '"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>';
+  }
+
+  function sheetHTML(r, s){
+    var sym = r.symbol;
+    var h = '';
+    h += '<div class="inv-sheet-head">';
+    h += '<div><h2 class="inv-sheet-title">INVOICE</h2><div class="inv-sheet-currency">Currency: ' + esc(r.currency) + ' (' + esc(sym) + ')</div></div>';
+    h += '<div class="inv-meta">';
+    h += '<div><b>Invoice number:</b> ' + esc(fallbackText(s.number, '(not set)')) + '</div>';
+    h += '<div><b>Issue date:</b> ' + esc(fallbackText(s.issueDate, '(not set)')) + '</div>';
+    h += '<div><b>Due date:</b> ' + esc(fallbackText(s.dueDate, '(not set)')) + '</div>';
+    h += '</div></div>';
+
+    h += '<div class="inv-parties">';
+    h += partyHTML('From', s.fromName, s.fromCompany, s.fromAddress);
+    h += partyHTML('Bill to', s.toName, s.toCompany, s.toAddress);
+    h += '</div>';
+
+    h += '<div class="gbl-table-wrap inv-sheet-table-wrap"><table>';
+    h += '<thead><tr><th>Description</th><th class="gbl-num">Qty / Hours</th><th class="gbl-num">Unit Rate</th><th class="gbl-num">Amount</th></tr></thead><tbody>';
+    for (var i = 0; i < r.rows.length; i++) {
+      var row = r.rows[i];
+      h += '<tr><td>' + esc(fallbackText(row.desc, '—')) + '</td>'
+        + '<td class="gbl-num">' + fmtQty(row.qty) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.rate, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(row.amount, sym, 2) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+
+    h += '<div class="inv-totals-box">';
+    h += totalRowHTML('Subtotal', fmtMoney(r.subtotal, sym, 2), false);
+    if (r.discount > 0) h += totalRowHTML('Discount', '-' + fmtMoney(r.discount, sym, 2), false);
+    h += totalRowHTML('Tax (' + fmtPct(r.taxPct, 1) + ')', fmtMoney(r.tax, sym, 2), false);
+    h += totalRowHTML('Total due', fmtMoney(r.total, sym, 2), true);
+    h += '</div>';
+
+    if (String(s.terms == null ? '' : s.terms).trim() !== '') {
+      h += '<div class="inv-terms"><div class="inv-party-label">Payment terms and notes</div><div class="inv-pre">' + esc(s.terms) + '</div></div>';
+    }
+
+    h += '<div class="inv-ref"><b>Internal reference (hidden when printed):</b> Estimated payment fee (' + fmtPct(r.feePct, 1) + '): ' + fmtMoney(r.fee, sym, 2) + ' · Estimated net received: ' + fmtMoney(r.net, sym, 2) + '</div>';
+    h += '<div class="inv-thanks">Thank you for your business.</div>';
+    return h;
+  }
+
+  function joinNonEmpty(arr, sep){
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var s = String(arr[i] == null ? '' : arr[i]).trim();
+      if (s !== '') out.push(s);
+    }
+    return out.join(sep);
+  }
+  function textLines(v){
+    var s = String(v == null ? '' : v).trim();
+    if (s === '') return '(not set)';
+    return s.replace(/\n/g, ', ');
+  }
+
+  function summaryText(r, s){
+    var sym = r.symbol;
+    var lines = [];
+    lines.push('INVOICE ' + fallbackText(s.number, '(no number)'));
+    lines.push('Issue date: ' + fallbackText(s.issueDate, '(not set)'));
+    lines.push('Due date: ' + fallbackText(s.dueDate, '(not set)'));
+    lines.push('Currency: ' + r.currency + ' (' + sym + ')');
+    lines.push('');
+    lines.push('From: ' + fallbackText(joinNonEmpty([s.fromName, s.fromCompany], ', '), '(not set)'));
+    lines.push('Address: ' + textLines(s.fromAddress));
+    lines.push('');
+    lines.push('Bill to: ' + fallbackText(joinNonEmpty([s.toName, s.toCompany], ', '), '(not set)'));
+    lines.push('Address: ' + textLines(s.toAddress));
+    lines.push('');
+    lines.push('Line items:');
+    for (var i = 0; i < r.rows.length; i++) {
+      var row = r.rows[i];
+      lines.push('- ' + fallbackText(row.desc, '(no description)') + ': ' + fmtQty(row.qty) + ' x ' + fmtMoney(row.rate, sym, 2) + ' = ' + fmtMoney(row.amount, sym, 2));
+    }
+    lines.push('');
+    lines.push('Subtotal: ' + fmtMoney(r.subtotal, sym, 2));
+    if (r.discount > 0) lines.push('Discount: -' + fmtMoney(r.discount, sym, 2));
+    lines.push('Tax (' + fmtPct(r.taxPct, 1) + '): ' + fmtMoney(r.tax, sym, 2));
+    lines.push('Total due: ' + fmtMoney(r.total, sym, 2));
+    lines.push('Estimated payment fee (' + fmtPct(r.feePct, 1) + '): ' + fmtMoney(r.fee, sym, 2));
+    lines.push('Estimated net received: ' + fmtMoney(r.net, sym, 2));
+    if (String(s.terms == null ? '' : s.terms).trim() !== '') {
+      lines.push('');
+      lines.push('Payment terms and notes:');
+      lines.push(String(s.terms).trim());
+    }
+    return lines.join('\n');
+  }
+
+  function renderInvoice(){
+    var st = getInvoiceState();
+    var r = calcInvoice(st);
+    var sym = r.symbol;
+    setText('inv-subtotal', fmtMoney(r.subtotal, sym, 2));
+    setText('inv-discount', r.discount > 0 ? '-' + fmtMoney(r.discount, sym, 2) : fmtMoney(0, sym, 2));
+    setText('inv-taxable', fmtMoney(r.taxable, sym, 2));
+    setText('inv-tax', fmtMoney(r.tax, sym, 2));
+    setText('inv-total', fmtMoney(r.total, sym, 2));
+    setText('inv-fee', fmtMoney(r.fee, sym, 2));
+    setText('inv-net', fmtMoney(r.net, sym, 2));
+    setHTML('inv-sheet', sheetHTML(r, st));
+    setVal('inv-summary-text', summaryText(r, st));
+  }
+
+  function applyRateToItems(){
+    var r = calcRate(getRateCfg());
+    if (r.targetHourly <= 0) {
+      setText('inv-apply-status', 'Enter your rate inputs first so there is a calculated rate to apply.');
+      return;
+    }
+    var rateStr = r.targetHourly.toFixed(2);
+    for (var i = 0; i < items.length; i++) items[i].rate = rateStr;
+    renderItemRows();
+    renderInvoice();
+    setText('inv-apply-status', 'Applied ' + fmtMoney(r.targetHourly, r.symbol, 2) + ' / hr to all ' + items.length + ' line item(s).');
+  }
+
+  function addItem(){
+    items.push({ desc: '', qty: '1', rate: '' });
+    renderItemRows();
+    renderInvoice();
+    setText('inv-apply-status', 'Added a line item. Enter a description, quantity or hours, and unit rate.');
+  }
+
+  function onItemsInput(e){
+    if (!e) return;
+    var t = e.target;
+    if (!t) return;
+    if (typeof t.getAttribute !== 'function') return;
+    var idx = parseInt(t.getAttribute('data-idx'), 10);
+    var field = t.getAttribute('data-field');
+    if (!isFinite(idx)) return;
+    if (idx < 0) return;
+    if (idx >= items.length) return;
+    var val = String(t.value == null ? '' : t.value);
+    if (field === 'desc') {
+      items[idx].desc = val;
+    } else if (field === 'qty') {
+      items[idx].qty = val;
+    } else if (field === 'rate') {
+      items[idx].rate = val;
+    } else {
+      return;
+    }
+    var amtEl = $('inv-amt-' + idx);
+    if (amtEl) amtEl.textContent = fmtMoney(lineAmount(items[idx]), currencySymbol(), 2);
+    renderInvoice();
+  }
+
+  function onItemsClick(e){
+    if (!e) return;
+    var t = e.target;
+    if (!t) return;
+    if (typeof t.getAttribute !== 'function') return;
+    var del = t.getAttribute('data-del');
+    if (del === null || del === '') return;
+    var idx = parseInt(del, 10);
+    if (!isFinite(idx)) return;
+    if (idx < 0) return;
+    if (idx >= items.length) return;
+    if (items.length === 1) {
+      items[0] = { desc: '', qty: '', rate: '' };
+      renderItemRows();
+      renderInvoice();
+      setText('inv-apply-status', 'Line item cleared. Enter new details or add another item.');
+      return;
+    }
+    items.splice(idx, 1);
+    renderItemRows();
+    renderInvoice();
+    setText('inv-apply-status', 'Removed line item.');
+  }
+
+  function fallbackCopy(text){
+    var box = $('inv-summary-text');
+    var ok = false;
+    if (box) {
+      try {
+        if (typeof box.focus === 'function') box.focus();
+        if (typeof box.select === 'function') box.select();
+        if (typeof box.setSelectionRange === 'function') box.setSelectionRange(0, String(box.value).length);
+        if (typeof document.execCommand === 'function') ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setText('inv-copy-status', 'Copied invoice summary to clipboard.');
+    } else {
+      setText('inv-copy-status', 'Automatic copy is not available here — the summary box is selected; press Ctrl+C (Cmd+C on Mac) to copy.');
+    }
+  }
+
+  function copyInvoice(){
+    var st = getInvoiceState();
+    var r = calcInvoice(st);
+    var text = summaryText(r, st);
+    setVal('inv-summary-text', text);
+    var clip = null;
+    if (typeof navigator !== 'undefined') {
+      if (navigator.clipboard) {
+        if (typeof navigator.clipboard.writeText === 'function') clip = navigator.clipboard;
+      }
+    }
+    if (clip) {
+      try {
+        clip.writeText(text).then(function(){
+          setText('inv-copy-status', 'Copied invoice summary to clipboard.');
+        }, function(){
+          fallbackCopy(text);
+        });
+        setText('inv-copy-status', 'Copied invoice summary to clipboard.');
+        return;
+      } catch (err) {
+        fallbackCopy(text);
+        return;
+      }
+    }
+    fallbackCopy(text);
+  }
+
+  function printInvoice(){
+    if (typeof window !== 'undefined') {
+      if (typeof window.print === 'function') {
+        window.print();
+        setText('inv-copy-status', 'Print dialog opened — choose Print or Save as PDF.');
+        return;
+      }
+    }
+    setText('inv-copy-status', 'Printing is not available in this preview.');
+  }
+
+  function storageSet(key, value){
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  function storageGet(key){
+    try {
+      return localStorage.getItem(key);
+    } catch (err) {
+      return null;
+    }
+  }
+  function storageRemove(key){
+    try {
+      localStorage.removeItem(key);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function saveDraft(){
+    var data = { version: 1, rate: getRateCfg(), invoice: getInvMeta(), items: copyItems(items) };
+    var ok = storageSet(STORAGE_KEY, JSON.stringify(data));
+    if (ok) setText('inv-save-status', 'Saved in this browser (localStorage). It stays on this device only.');
+    else setText('inv-save-status', 'Could not save: browser storage is unavailable in this window.');
+  }
+
+  function pickField(src, keyA, keyB, fb){
+    if (src) {
+      if (src[keyA] !== undefined) {
+        if (src[keyA] !== null) return src[keyA];
+      }
+      if (src[keyB] !== undefined) {
+        if (src[keyB] !== null) return src[keyB];
+      }
+    }
+    return fb;
+  }
+
+  function applyRateFields(src){
+    src = src || {};
+    setVal('hr-currency', SYMBOLS[src.currency] ? src.currency : DEFAULTS_RATE.currency);
+    setVal('hr-target', pickField(src, 'targetNet', 'target', DEFAULTS_RATE.target));
+    setVal('hr-expenses', pickField(src, 'annualExpenses', 'expenses', DEFAULTS_RATE.expenses));
+    setVal('hr-tax', pickField(src, 'taxRate', 'tax', DEFAULTS_RATE.tax));
+    setVal('hr-hours', pickField(src, 'hoursPerWeek', 'hours', DEFAULTS_RATE.hours));
+    setVal('hr-weeks-off', pickField(src, 'nonBillableWeeks', 'weeksOff', DEFAULTS_RATE.weeksOff));
+    setVal('hr-fee', pickField(src, 'feeRate', 'fee', DEFAULTS_RATE.fee));
+    setVal('hr-util', pickField(src, 'utilization', 'util', DEFAULTS_RATE.util));
+  }
+
+  function applyInvFields(src){
+    src = src || {};
+    setVal('inv-from-name', src.fromName == null ? DEFAULTS_INV.fromName : src.fromName);
+    setVal('inv-from-company', src.fromCompany == null ? DEFAULTS_INV.fromCompany : src.fromCompany);
+    setVal('inv-from-address', src.fromAddress == null ? DEFAULTS_INV.fromAddress : src.fromAddress);
+    setVal('inv-to-name', src.toName == null ? DEFAULTS_INV.toName : src.toName);
+    setVal('inv-to-company', src.toCompany == null ? DEFAULTS_INV.toCompany : src.toCompany);
+    setVal('inv-to-address', src.toAddress == null ? DEFAULTS_INV.toAddress : src.toAddress);
+    setVal('inv-number', src.number == null ? DEFAULTS_INV.number : src.number);
+    setVal('inv-issue-date', src.issueDate == null ? DEFAULTS_INV.issueDate : src.issueDate);
+    setVal('inv-due-date', src.dueDate == null ? DEFAULTS_INV.dueDate : src.dueDate);
+    setVal('inv-terms', src.terms == null ? DEFAULTS_INV.terms : src.terms);
+    setVal('inv-disc-pct', src.discountPct == null ? DEFAULTS_INV.discountPct : src.discountPct);
+    setVal('inv-disc-fixed', src.discountFixed == null ? DEFAULTS_INV.discountFixed : src.discountFixed);
+    setVal('inv-tax-pct', src.taxPct == null ? DEFAULTS_INV.taxPct : src.taxPct);
+    setVal('inv-fee-pct', src.feePct == null ? DEFAULTS_INV.feePct : src.feePct);
+  }
+
+  function loadDraft(){
+    var raw = storageGet(STORAGE_KEY);
+    if (!raw) {
+      setText('inv-save-status', 'No saved draft found in this browser.');
+      return false;
+    }
+    var data = null;
+    try {
+      data = JSON.parse(raw);
+    } catch (err) {
+      data = null;
+    }
+    if (!data) {
+      setText('inv-save-status', 'Saved draft could not be read.');
+      return false;
+    }
+    applyRateFields(data.rate);
+    applyInvFields(data.invoice);
+    if (data.items) {
+      if (data.items.length > 0) items = copyItems(data.items);
+      else items = copyItems(DEFAULT_ITEMS);
+    } else {
+      items = copyItems(DEFAULT_ITEMS);
+    }
+    renderItemRows();
+    renderRate();
+    renderInvoice();
+    setText('inv-save-status', 'Loaded the saved draft from this browser.');
+    return true;
+  }
+
+  function resetAll(){
+    storageRemove(STORAGE_KEY);
+    applyRateFields(DEFAULTS_RATE);
+    applyInvFields(DEFAULTS_INV);
+    items = copyItems(DEFAULT_ITEMS);
+    renderItemRows();
+    renderRate();
+    renderInvoice();
+    setText('hr-status', 'Example values restored.');
+    setText('inv-save-status', 'Cleared the saved draft and restored example values.');
+    setText('inv-copy-status', 'Copies the invoice summary as plain text.');
+  }
+
+  function onRateInput(){
+    renderRate();
+    renderInvoice();
+  }
+
+  function resetRateOnly(){
+    setVal('hr-currency', DEFAULTS_RATE.currency);
+    setVal('hr-target', DEFAULTS_RATE.target);
+    setVal('hr-expenses', DEFAULTS_RATE.expenses);
+    setVal('hr-tax', DEFAULTS_RATE.tax);
+    setVal('hr-hours', DEFAULTS_RATE.hours);
+    setVal('hr-weeks-off', DEFAULTS_RATE.weeksOff);
+    setVal('hr-fee', DEFAULTS_RATE.fee);
+    setVal('hr-util', DEFAULTS_RATE.util);
+    setText('hr-status', 'Example values restored.');
+    renderRate();
+    renderItemRows();
+    renderInvoice();
+  }
+
+  // Initial state and listeners
+  items = copyItems(DEFAULT_ITEMS);
+  applyRateFields(DEFAULTS_RATE);
+  applyInvFields(DEFAULTS_INV);
+  renderItemRows();
+  renderRate();
+  renderInvoice();
+
+  var rateAmountIds = ['hr-target', 'hr-expenses'];
+  rateAmountIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 0); onRateInput(); });
+  });
+  var rateDecIds = ['hr-tax', 'hr-fee', 'hr-hours'];
+  rateDecIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 2); onRateInput(); });
+  });
+  var rateIntIds = ['hr-weeks-off', 'hr-util'];
+  rateIntIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 0); onRateInput(); });
+  });
+  var curEl = $('hr-currency');
+  if (curEl) curEl.addEventListener('change', function(){ renderRate(); renderItemRows(); renderInvoice(); });
+
+  var rateResetBtn = $('hr-reset');
+  if (rateResetBtn) rateResetBtn.addEventListener('click', resetRateOnly);
+
+  var itemsBody = $('inv-items-body');
+  if (itemsBody) {
+    itemsBody.addEventListener('input', onItemsInput);
+    itemsBody.addEventListener('click', onItemsClick);
+  }
+  var addBtn = $('inv-add-item');
+  if (addBtn) addBtn.addEventListener('click', addItem);
+  var applyBtn = $('inv-apply-rate');
+  if (applyBtn) applyBtn.addEventListener('click', applyRateToItems);
+
+  var invFieldIds = ['inv-from-name', 'inv-from-company', 'inv-from-address', 'inv-to-name', 'inv-to-company', 'inv-to-address', 'inv-number', 'inv-issue-date', 'inv-due-date', 'inv-terms', 'inv-disc-pct', 'inv-disc-fixed', 'inv-tax-pct', 'inv-fee-pct'];
+  invFieldIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', renderInvoice);
+  });
+
+  var saveBtn = $('inv-save');
+  if (saveBtn) saveBtn.addEventListener('click', saveDraft);
+  var loadBtn = $('inv-load');
+  if (loadBtn) loadBtn.addEventListener('click', loadDraft);
+  var resetBtn = $('inv-reset');
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+  var printBtn = $('inv-print');
+  if (printBtn) printBtn.addEventListener('click', printInvoice);
+  var copyBtn = $('inv-copy');
+  if (copyBtn) copyBtn.addEventListener('click', copyInvoice);
+})();
+</script>
+</body>
+</html>
