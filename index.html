@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate, Profit Margin &amp; Take-Home Tax Calculator (Free)</title>
+<meta name="description" content="Free freelance hourly rate calculator: enter your take-home pay, billable hours, expenses, tax rate and fees to get your minimum hourly rate and day rate.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freelance Rate Calculator">
+<meta property="og:title" content="Freelance Hourly Rate, Profit Margin &amp; Take-Home Tax Calculator">
+<meta property="og:description" content="Free freelance hourly rate calculator: enter your take-home pay, billable hours, expenses, tax rate and fees to get your minimum hourly rate and day rate.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Freelance Hourly Rate, Profit Margin &amp; Take-Home Tax Calculator">
+<meta name="twitter:description" content="Free freelance hourly rate calculator: enter your take-home pay, billable hours, expenses, tax rate and fees to get your minimum hourly rate and day rate.">
+<meta name="theme-color" content="#0f2f52">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://mogleyam.github.io/freelance-rate-calculator/">
+<meta property="og:url" content="https://mogleyam.github.io/freelance-rate-calculator/">
+</head>
+<body style="margin:0;background:#f4f8fc">
+<div class="gbl-fmt" id="gbl-fmt">
+<style>
+.gbl-fmt{
+  --gbl-navy:#0f2f52; --gbl-navy2:#1a4d80; --gbl-teal:#0e7c6f; --gbl-teal-soft:#e3f4f1;
+  --gbl-amber:#9a5209; --gbl-amber-soft:#fdf2d9; --gbl-red:#b42318; --gbl-red-soft:#fde8e6;
+  --gbl-blue:#1d5fa8; --gbl-blue-soft:#e8f0fa; --gbl-gold:#a16207; --gbl-gold-soft:#fdf3d8;
+  --gbl-ink:#1c2a37; --gbl-muted:#586a7c; --gbl-line:#d9e3ee; --gbl-bg:#f4f8fc; --gbl-card:#ffffff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.66; color:var(--gbl-ink); letter-spacing:-.005em; text-align:left;
+  -webkit-text-size-adjust:100%; max-width:940px; margin:0 auto; padding:18px 14px 28px; word-break:normal;
+}
+.gbl-fmt *,.gbl-fmt *::before,.gbl-fmt *::after{box-sizing:border-box}
+.gbl-fmt h1,.gbl-fmt h2,.gbl-fmt h3,.gbl-fmt h4{margin:0;padding:0;border:0;background:none;color:var(--gbl-navy);font-family:inherit;font-weight:800;line-height:1.3;letter-spacing:-.015em;text-transform:none;text-shadow:none}
+.gbl-fmt h1{font-size:1.62rem}
+.gbl-fmt h2{font-size:1.35rem}
+.gbl-fmt h3{font-size:1.12rem;margin:0 0 10px}
+.gbl-fmt h4{font-size:1.02rem;margin:20px 0 8px}
+.gbl-fmt p{margin:0 0 10px}
+.gbl-fmt ul,.gbl-fmt ol{margin:0 0 12px;padding-left:1.25em}
+.gbl-fmt li{margin:0 0 6px}
+.gbl-fmt table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:.9em;background:#fff}
+.gbl-fmt th,.gbl-fmt td{border:1px solid var(--gbl-line);padding:8px 9px;text-align:left;vertical-align:top}
+.gbl-fmt th{background:#edf4fb;font-weight:700;color:var(--gbl-navy);white-space:nowrap}
+.gbl-fmt td.gbl-num,.gbl-fmt th.gbl-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbl-fmt button{font-family:inherit;cursor:pointer}
+.gbl-fmt a{color:var(--gbl-blue);text-decoration:underline;text-underline-offset:2px}
+.gbl-fmt a:hover{color:var(--gbl-navy)}
+.gbl-fmt .gbl-hero{background:linear-gradient(135deg,#0f2f52 0%,#1a4d80 62%,#0e7c6f 135%);color:#fff;border-radius:20px;padding:26px 24px 24px;margin:0 0 16px;position:relative;overflow:hidden}
+.gbl-fmt .gbl-hero::after{content:"";position:absolute;right:-46px;top:-56px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.gbl-fmt .gbl-badge{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;background:rgba(255,255,255,.16);color:#fff;padding:4px 11px;border-radius:999px;margin:0 0 11px}
+.gbl-fmt .gbl-hero h1{color:#fff;margin:0 0 8px}
+.gbl-fmt .gbl-hero-lead{margin:0;color:#e3eefb;font-size:.98rem;max-width:740px}
+.gbl-fmt .gbl-hero-lead strong{color:#fff}
+.gbl-fmt .gbl-card{background:var(--gbl-card);border:1px solid var(--gbl-line);border-radius:18px;padding:20px 20px 18px;margin:0 0 16px;box-shadow:0 6px 18px rgba(15,47,82,.05)}
+.gbl-fmt .gbl-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.gbl-fmt .gbl-card-head h2,.gbl-fmt .gbl-card-head h3{margin:0}
+.gbl-fmt .gbl-btn{border:1px solid var(--gbl-line);background:#f7fafd;color:var(--gbl-navy);font-size:.86rem;font-weight:700;padding:9px 14px;border-radius:10px;line-height:1.25;min-height:40px}
+.gbl-fmt .gbl-btn:hover{background:#eef4fa}
+.gbl-fmt .gbl-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.gbl-fmt .gbl-status{font-size:.8rem;color:var(--gbl-muted);font-weight:600;line-height:1.45}
+.gbl-fmt .gbl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 16px;margin:0 0 6px}
+.gbl-fmt .gbl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.gbl-fmt .gbl-label{font-size:.85rem;font-weight:700;color:var(--gbl-navy);line-height:1.4}
+.gbl-fmt .gbl-input{width:100%;padding:11px 12px;border:1px solid var(--gbl-line);border-radius:10px;background:#fff;color:var(--gbl-ink);font-size:16px;font-weight:600;line-height:1.4;box-shadow:none;margin:0;min-height:44px}
+.gbl-fmt .gbl-input:focus{outline:none;border-color:var(--gbl-teal);box-shadow:0 0 0 3px rgba(14,124,111,.18)}
+.gbl-fmt select.gbl-input{appearance:auto;-webkit-appearance:auto;padding-right:30px}
+.gbl-fmt .gbl-hint{font-size:.79rem;color:var(--gbl-muted);line-height:1.55}
+.gbl-fmt .gbl-input-wrap{position:relative;display:flex;align-items:stretch}
+.gbl-fmt .gbl-unit-addon{display:flex;align-items:center;justify-content:center;min-width:38px;padding:0 8px;flex:0 0 auto;background:#eef4fa;border:1px solid var(--gbl-line);border-right:0;border-radius:10px 0 0 10px;color:var(--gbl-muted);font-weight:700;font-size:.95rem}
+.gbl-fmt .gbl-input-wrap .gbl-input{border-radius:0 10px 10px 0;flex:1 1 auto;min-width:0}
+.gbl-fmt .gbl-result-head{display:flex;flex-direction:column;gap:6px;background:var(--gbl-teal-soft);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.gbl-fmt .gbl-result-tag{align-self:flex-start;font-size:.76rem;font-weight:800;color:#fff;background:var(--gbl-teal);padding:3px 9px;border-radius:999px}
+.gbl-fmt .gbl-result-label{display:block;font-size:.86rem;font-weight:700;color:#0b5a51}
+.gbl-fmt .gbl-result-value{display:block;font-size:2.05rem;font-weight:900;color:var(--gbl-navy);letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-fmt .gbl-result-sub{display:block;font-size:.85rem;color:#28535a;line-height:1.55}
+.gbl-fmt .gbl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:0 0 16px}
+.gbl-fmt .gbl-kpi{border:1px solid var(--gbl-line);border-radius:12px;padding:12px 13px;background:#fbfdff;min-width:0}
+.gbl-fmt .gbl-kpi-label{display:block;font-size:.77rem;font-weight:700;color:var(--gbl-muted);line-height:1.4}
+.gbl-fmt .gbl-kpi-value{display:block;font-size:1.16rem;font-weight:800;color:var(--gbl-navy);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.gbl-fmt .gbl-kpi-sub{display:block;font-size:.76rem;color:var(--gbl-muted);line-height:1.45;margin-top:2px}
+.gbl-fmt .gbl-kpi.is-gold{background:var(--gbl-gold-soft);border-color:#ecd698}
+.gbl-fmt .gbl-kpi.is-good{background:#f2fbf7;border-color:#bfe6d8}
+.gbl-fmt .gbl-kpi.is-warn{background:#fffaf0;border-color:#f1dcb0}
+.gbl-fmt .gbl-bars{margin:0 0 14px;padding:13px 14px;border:1px solid var(--gbl-line);border-radius:12px;background:#fbfdff}
+.gbl-fmt .gbl-bar-row{margin:0 0 12px}
+.gbl-fmt .gbl-bar-row:last-child{margin-bottom:0}
+.gbl-fmt .gbl-bar-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.83rem;margin:0 0 5px;color:var(--gbl-navy)}
+.gbl-fmt .gbl-bar-head b{font-weight:800}
+.gbl-fmt .gbl-bar-head span{font-weight:600;color:var(--gbl-muted)}
+.gbl-fmt .gbl-bar{height:13px;border-radius:999px;background:#e6edf5;overflow:hidden}
+.gbl-fmt .gbl-bar-fill{display:block;height:100%;width:0%;border-radius:999px;transition:width .25s ease}
+.gbl-fmt .gbl-bar-fill.is-fee{background:linear-gradient(90deg,#b45309,#e08a2b)}
+.gbl-fmt .gbl-bar-fill.is-exp{background:linear-gradient(90deg,#1a4d80,#3f7fbe)}
+.gbl-fmt .gbl-bar-fill.is-tax{background:linear-gradient(90deg,#b42318,#d9574d)}
+.gbl-fmt .gbl-bar-fill.is-take{background:linear-gradient(90deg,#0e7c6f,#2aa394)}
+.gbl-fmt .gbl-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:10px}
+.gbl-fmt .gbl-table-wrap table{margin:0;min-width:620px}
+.gbl-fmt .gbl-table-wrap tr.is-current td{background:#eef6f4;font-weight:800;color:var(--gbl-navy)}
+.gbl-fmt .gbl-note{background:var(--gbl-amber-soft);border:1px solid #efd9a6;color:#5b3b08;border-radius:12px;padding:13px 15px;font-size:.84rem;line-height:1.65;margin:0 0 14px}
+.gbl-fmt .gbl-note strong{color:#4a2f05}
+.gbl-fmt .gbl-article h2{margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--gbl-teal)}
+.gbl-fmt .gbl-article h2:first-child{margin-top:0}
+.gbl-fmt .gbl-article h3{margin:20px 0 8px}
+.gbl-fmt .gbl-article table{font-size:.89em}
+.gbl-fmt .gbl-article .gbl-table-wrap table{min-width:520px}
+.gbl-fmt .gbl-check{list-style:none;padding-left:0}
+.gbl-fmt .gbl-check li{position:relative;padding-left:22px}
+.gbl-fmt .gbl-check li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--gbl-teal)}
+.gbl-fmt .gbl-faq{margin:4px 0 0}
+.gbl-fmt .gbl-faq details{border:1px solid var(--gbl-line);border-radius:12px;padding:0;margin:0 0 9px;background:#fbfdff;overflow:hidden}
+.gbl-fmt .gbl-faq summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:800;font-size:.94rem;color:var(--gbl-navy);position:relative;line-height:1.45}
+.gbl-fmt .gbl-faq summary::-webkit-details-marker{display:none}
+.gbl-fmt .gbl-faq summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:700;color:var(--gbl-teal);line-height:1}
+.gbl-fmt .gbl-faq details[open] summary::after{content:"-"}
+.gbl-fmt .gbl-faq .gbl-faq-a{padding:0 14px 13px;font-size:.9rem;color:#33465a;line-height:1.7}
+.gbl-fmt .gbl-faq .gbl-faq-a p:last-child{margin-bottom:0}
+.gbl-fmt .gbl-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--gbl-line);font-size:.78rem;color:var(--gbl-muted);line-height:1.6}
+.gbl-fmt noscript{display:block;background:var(--gbl-red-soft);color:var(--gbl-red);padding:10px 12px;border-radius:8px;font-size:.86rem;margin:0 0 12px}
+@media (max-width:640px){
+  .gbl-fmt{font-size:15.5px;padding:12px 10px 22px}
+  .gbl-fmt h1{font-size:1.34rem}
+  .gbl-fmt .gbl-hero{padding:20px 18px 18px;border-radius:16px}
+  .gbl-fmt .gbl-card{padding:16px 15px 14px;border-radius:15px}
+  .gbl-fmt .gbl-result-value{font-size:1.7rem}
+  .gbl-fmt .gbl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gbl-fmt .gbl-kpi-value{font-size:1.02rem}
+  .gbl-fmt th,.gbl-fmt td{padding:7px 8px}
+}
+</style>
+
+<header class="gbl-hero">
+  <span class="gbl-badge">Free freelance pricing calculator · Updated December 2026 · Educational estimator</span>
+  <h1>Freelance Hourly Rate, Profit Margin &amp; Take-Home Tax Calculator</h1>
+  <p class="gbl-hero-lead">Work backwards from the take-home pay you actually want. Enter your <strong>target annual net income, billable hours, business expenses, effective tax rate and payment fees</strong> to get the <strong>minimum hourly rate, day rate and monthly retainer</strong> that cover everything — plus your profit margin, tax reserve and a breakdown of every dollar you invoice. <strong>Free, no sign-up, and everything runs in your browser.</strong></p>
+</header>
+
+<noscript>This calculator needs JavaScript. Please allow JavaScript in your browser to use it.</noscript>
+
+<div class="gbl-note">
+  <strong>Please read first — educational estimator, not tax or financial advice.</strong><br>
+  This tool is a simple math model based only on the numbers you enter. It does not know your tax jurisdiction, deductions, VAT/GST registration or local rules, and it is not tax, legal, accounting or financial advice. Tax rules and payment fees change; confirm your own figures with your tax authority or a qualified accountant before setting your prices.
+</div>
+
+<section class="gbl-card" aria-label="Calculator inputs">
+  <div class="gbl-card-head">
+    <h2>1. Your income target and costs</h2>
+    <span class="gbl-hint">Example values are filled in — replace them with your own</span>
+  </div>
+
+  <div class="gbl-grid">
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-currency">Currency (symbol only — the math is the same)</label>
+      <select class="gbl-input" id="g1-currency">
+        <option value="USD" selected>USD — US dollar ($)</option>
+        <option value="GBP">GBP — British pound (£)</option>
+        <option value="CAD">CAD — Canadian dollar (C$)</option>
+        <option value="AUD">AUD — Australian dollar (A$)</option>
+        <option value="EUR">EUR — Euro (€)</option>
+      </select>
+      <span class="gbl-hint">Changes the symbol in the results. No exchange-rate conversion is done.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-target">Target annual take-home pay (after tax)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="g1-sym-target">$</span>
+        <input class="gbl-input" id="g1-target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="75,000">
+      </div>
+      <span class="gbl-hint">The money you want to keep for yourself in a year, after tax and business costs.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-hours">Billable hours per week</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">h</span>
+        <input class="gbl-input" id="g1-hours" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="25">
+      </div>
+      <span class="gbl-hint">Only hours you can actually bill — not admin, marketing, learning or holidays. 20–30 is typical for solo freelancers.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-weeks">Working weeks per year</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">wk</span>
+        <input class="gbl-input" id="g1-weeks" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="46">
+      </div>
+      <span class="gbl-hint">52 minus holidays, sick days and time off. 46–48 is a common planning number.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-expenses">Monthly business expenses</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon" id="g1-sym-exp">$</span>
+        <input class="gbl-input" id="g1-expenses" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="450">
+      </div>
+      <span class="gbl-hint">Software, insurance, accounting, equipment, internet, coworking, ads — averaged per month.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-tax">Estimated effective tax rate (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="g1-tax" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25">
+      </div>
+      <span class="gbl-hint">Your combined income tax plus self-employment contributions, as a share of profit. 20–35% is a common planning range.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-fee">Platform and payment fees (%)</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">%</span>
+        <input class="gbl-input" id="g1-fee" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3">
+      </div>
+      <span class="gbl-hint">Card processing, PayPal, invoicing tools or marketplace commissions, as a share of gross revenue.</span>
+    </div>
+
+    <div class="gbl-field">
+      <label class="gbl-label" for="g1-dayhours">Billable hours in a day</label>
+      <div class="gbl-input-wrap">
+        <span class="gbl-unit-addon">h</span>
+        <input class="gbl-input" id="g1-dayhours" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="8">
+      </div>
+      <span class="gbl-hint">Used only to calculate the day rate. 8 is standard; use 6 if you bill fewer focused hours.</span>
+    </div>
+  </div>
+
+  <div class="gbl-btn-row">
+    <button type="button" class="gbl-btn" id="g1-reset">Reset to example values</button>
+    <span class="gbl-status" id="g1-status" role="status">Results update as you type.</span>
+  </div>
+</section>
+
+<section class="gbl-card" aria-label="Calculator results" aria-live="polite">
+  <div class="gbl-result-head">
+    <span class="gbl-result-tag">Your minimum rate · educational estimate</span>
+    <span class="gbl-result-label">Minimum hourly rate to hit your take-home target</span>
+    <strong class="gbl-result-value" id="g1-out-hourly">–</strong>
+    <span class="gbl-result-sub" id="g1-out-sub">–</span>
+  </div>
+
+  <div class="gbl-kpis">
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Day rate</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-day">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-day-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Monthly retainer</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-retainer">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-retainer-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Required gross revenue</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-gross">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-gross-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-good">
+      <span class="gbl-kpi-label">Profit margin (pre-tax)</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-margin">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-margin-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Tax reserve</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-tax">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-tax-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-warn">
+      <span class="gbl-kpi-label">Platform and payment fees</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-fee">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-fee-sub">–</span>
+    </div>
+    <div class="gbl-kpi is-gold">
+      <span class="gbl-kpi-label">Take-home per billable hour</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-nethour">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-nethour-sub">–</span>
+    </div>
+    <div class="gbl-kpi">
+      <span class="gbl-kpi-label">Billable hours per year</span>
+      <strong class="gbl-kpi-value" id="g1-kpi-hours">–</strong>
+      <span class="gbl-kpi-sub" id="g1-kpi-hours-sub">–</span>
+    </div>
+  </div>
+
+  <h3>How every dollar of gross revenue is split</h3>
+  <div class="gbl-bars">
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Platform and payment fees</b><span id="g1-bar-fee-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-fee" id="g1-bar-fee"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Business expenses</b><span id="g1-bar-exp-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-exp" id="g1-bar-exp"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Tax reserve</b><span id="g1-bar-tax-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-tax" id="g1-bar-tax"></span></div>
+    </div>
+    <div class="gbl-bar-row">
+      <div class="gbl-bar-head"><b>Your take-home pay</b><span id="g1-bar-take-text">–</span></div>
+      <div class="gbl-bar"><span class="gbl-bar-fill is-take" id="g1-bar-take"></span></div>
+    </div>
+  </div>
+  <p class="gbl-hint" id="g1-summary" style="margin-bottom:0">–</p>
+</section>
+
+<section class="gbl-card" aria-label="Rate comparison tables">
+  <h3>Rate check: what if your effective tax rate changes?</h3>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Effective tax rate</th>
+          <th class="gbl-num">Gross revenue needed</th>
+          <th class="gbl-num">Minimum hourly rate</th>
+          <th class="gbl-num">Day rate</th>
+          <th class="gbl-num">Monthly retainer</th>
+          <th class="gbl-num">Take-home pay</th>
+        </tr>
+      </thead>
+      <tbody id="g1-tax-rows"></tbody>
+    </table>
+  </div>
+  <p class="gbl-hint">Each row keeps your target take-home, billable hours, expenses and payment fee the same, and only changes the effective tax rate.</p>
+
+  <h3 style="margin-top:18px">Rate check: what if you bill more (or fewer) hours?</h3>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Billable hours per week</th>
+          <th class="gbl-num">Billable hours per year</th>
+          <th class="gbl-num">Minimum hourly rate</th>
+          <th class="gbl-num">Day rate</th>
+          <th class="gbl-num">Monthly retainer</th>
+          <th class="gbl-num">Take-home pay</th>
+        </tr>
+      </thead>
+      <tbody id="g1-hours-rows"></tbody>
+    </table>
+  </div>
+  <p class="gbl-hint" style="margin-bottom:0">Each row keeps your target take-home, working weeks, expenses, tax rate and payment fee the same, and only changes the billable hours you expect to sell.</p>
+</section>
+
+<section class="gbl-card gbl-article">
+  <h2>Why most freelance rate calculators give you a rate that is too low</h2>
+  <p>The usual advice — “take the salary you want and divide it by the hours you bill” — quietly assumes that you work every week of the year, never pay for software, and keep 100% of what clients pay you. Real freelance life has three leaks in every invoice: <b>platform and payment fees</b> (card processing, PayPal, invoicing tools or marketplace commissions typically take 1–4%), <b>business expenses</b> (software, insurance, accounting, equipment and internet add up quickly, often $300–$600 a month), and <b>income tax plus self-employment contributions</b>. A calculator that ignores those leaks produces a rate that looks comfortable on paper and leaves you short at the end of the year.</p>
+  <p>This calculator works backwards instead. You name the take-home pay you want to keep, and it calculates the gross revenue and the <b>minimum hourly rate</b> that actually deliver it — after fees, expenses and tax. The word “minimum” matters: it is the floor, not the ceiling. Your quoting rate should sit at or above it, because you will never bill 100% of your working time.</p>
+
+  <h2>The formula this calculator uses</h2>
+  <p>Every result on this page comes from nine short steps. Nothing is hidden, and you can reproduce each number with a pocket calculator:</p>
+  <ol>
+    <li><b>Billable hours per year</b> = billable hours per week × working weeks per year.</li>
+    <li><b>Annual business expenses</b> = monthly business expenses × 12.</li>
+    <li><b>Required gross revenue</b> = (target annual take-home ÷ (1 − effective tax rate) + annual business expenses) ÷ (1 − platform fee rate).</li>
+    <li><b>Minimum hourly rate</b> = required gross revenue ÷ billable hours per year.</li>
+    <li><b>Day rate</b> = minimum hourly rate × billable hours in a day.</li>
+    <li><b>Monthly retainer</b> = required gross revenue ÷ 12.</li>
+    <li><b>Tax reserve</b> = (required gross revenue − platform fees − annual business expenses) × effective tax rate.</li>
+    <li><b>Profit margin (pre-tax)</b> = (gross revenue − fees − expenses) ÷ gross revenue.</li>
+    <li><b>Net margin</b> = target take-home ÷ gross revenue.</li>
+  </ol>
+  <p>Step 3 is the heart of the model. Dividing your target take-home by (1 − tax rate) “grosses up” the after-tax number into the pre-tax profit you need. Adding annual expenses covers your costs, and dividing by (1 − fee rate) grosses up for the slice that payment platforms keep. If your tax rate is 25% and your payment fee is 3%, every $1 you want to keep requires about $1.37 of invoiced revenue before expenses are added.</p>
+
+  <h2>Gross revenue vs. profit margin: price from the right number</h2>
+  <p>Freelancers often quote a “profit margin” that is really just revenue minus a few receipts. In this calculator, <b>profit margin (pre-tax)</b> is what is left of gross revenue after payment fees and business expenses, before income tax. <b>Net margin</b> is what you actually keep after tax. With the example values below, the pre-tax margin is 92.03% and the net margin is 69.02% — both look high because a solo freelancer’s main cost is their own time, not inventory. That is exactly why an hourly rate built on “cost plus a small margin” is the wrong tool: your real constraint is the number of billable hours you can sell, not a markup percentage.</p>
+  <p>The margin figure is still useful as a sanity check. If your pre-tax margin drops below roughly 70% once expenses and fees are counted, either your expenses are heavy for your revenue level or your rate is being eaten by processing costs. Look at the breakdown bar above: payment fees and expenses are small slices, the tax reserve is medium, and take-home is the rest.</p>
+
+  <h2>The 30% tax reserve rule — and when 25% is not enough</h2>
+  <p>Many freelancers and solo business owners set aside 25–30% of every payment they receive in a separate tax account. The logic is simple: tax is charged on profit, not on the money that passes through your hands for software or fees, so reserving a fixed share of each invoice keeps you from spending money that is already owed. In the United States, for example, self-employment tax of 15.3% applies on top of federal income tax; in the United Kingdom, Class 4 National Insurance and income tax apply to self-employed profits. Both push a mid-income freelancer’s combined effective rate into the 20–35% range.</p>
+  <p>Three situations call for a higher reserve than the default 25%:</p>
+  <ul class="gbl-check">
+    <li><b>You had a strong year.</b> Progressive tax brackets mean the effective rate on extra profit is higher than your average rate last year.</li>
+    <li><b>You also have salary or other income.</b> Extra freelance profit stacks on top of it and may be taxed at a higher marginal rate.</li>
+    <li><b>You are registered for VAT or GST.</b> Sales tax you collect is held in trust and is not your revenue; leave it out of your income plan entirely and remit it on schedule.</li>
+  </ul>
+  <p>Use the tax-rate comparison table above to see how much your minimum hourly rate moves when your effective rate changes. In the example, going from a 25% to a 30% effective rate raises the required hourly rate from $94.49 to $100.89 — a 6.8% increase — without changing your take-home target at all.</p>
+
+  <h2>How to set day rates and monthly retainers</h2>
+  <p>Clients who prefer fixed prices think in days and months, not hours. Both are derived directly from the minimum hourly rate: a day rate is the hourly rate multiplied by the billable hours you can realistically deliver in a day (8 in the example, though 6 is more honest if you protect focus time), and a monthly retainer is the annual gross revenue divided by 12.</p>
+  <p>Notice what that retainer does: it spreads 46 working weeks across all 12 months, so part of every monthly payment covers your holidays and slow weeks. At 25 billable hours a week, a year has 1,150 billable hours — an average of 95.8 billable hours per month, even though a full working month at 25 hours a week would be closer to 108. If a client asks for a retainer of exactly your minimum hourly rate times the hours they expect, you are working for free during your time off. Use the monthly retainer figure as the floor for full-time availability.</p>
+
+  <h2>Worked example with the default numbers</h2>
+  <p>The calculator opens with: target take-home $75,000, 25 billable hours per week, 46 working weeks, $450 of monthly business expenses, a 25% effective tax rate, 3% payment fees and an 8-hour billable day. Here is the full breakdown:</p>
+  <div class="gbl-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Line</th><th class="gbl-num">Amount</th><th>How it is calculated</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Billable hours per year</td><td class="gbl-num">1,150</td><td>25 hours × 46 weeks</td></tr>
+        <tr><td>Annual business expenses</td><td class="gbl-num">$5,400.00</td><td>$450 × 12 months</td></tr>
+        <tr><td>Required gross revenue</td><td class="gbl-num">$108,659.79</td><td>($75,000 ÷ 0.75 + $5,400) ÷ 0.97</td></tr>
+        <tr><td>Platform and payment fees</td><td class="gbl-num">$3,259.79</td><td>3% of gross revenue</td></tr>
+        <tr><td>Pre-tax profit</td><td class="gbl-num">$100,000.00</td><td>Gross − fees − expenses</td></tr>
+        <tr><td>Tax reserve (25%)</td><td class="gbl-num">$25,000.00</td><td>25% of pre-tax profit</td></tr>
+        <tr><td>Take-home pay</td><td class="gbl-num">$75,000.00</td><td>Target reached</td></tr>
+        <tr><td><b>Minimum hourly rate</b></td><td class="gbl-num"><b>$94.49</b></td><td>$108,659.79 ÷ 1,150 hours</td></tr>
+        <tr><td>Day rate (8 hours)</td><td class="gbl-num">$755.89</td><td>$94.49 × 8</td></tr>
+        <tr><td>Monthly retainer</td><td class="gbl-num">$9,054.98</td><td>$108,659.79 ÷ 12</td></tr>
+        <tr><td>Profit margin (pre-tax)</td><td class="gbl-num">92.03%</td><td>$100,000 ÷ $108,659.79</td></tr>
+        <tr><td>Net margin</td><td class="gbl-num">69.02%</td><td>$75,000 ÷ $108,659.79</td></tr>
+        <tr><td>Take-home per billable hour</td><td class="gbl-num">$65.22</td><td>$75,000 ÷ 1,150 hours</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two numbers in that table tell the whole story. You invoice at $94.49 an hour but keep $65.22 of it; the gap is fees, expenses and tax. And if you could sell 30 billable hours a week instead of 25, the same take-home would need only $78.74 an hour — which is why selling more of your available time is often easier than raising prices, and why raising prices is often easier than finding five more billable hours.</p>
+
+  <h2>Five pricing mistakes that quietly cost freelancers money</h2>
+  <ol>
+    <li><b>Pricing from gross revenue instead of take-home.</b> “I want to earn $100,000, so I’ll bill $100,000” ignores tax, fees and expenses. At the same 25% tax rate, 3% fees and $5,400 of expenses, keeping $100,000 would take about $143,024 of gross revenue.</li>
+    <li><b>Counting 40 hours a week as billable.</b> Admin, proposals, invoicing, marketing and learning are real work but rarely billable. Planning on 20–30 billable hours exposes the true hourly rate.</li>
+    <li><b>Forgetting payment fees.</b> At 3% of $108,660, fees take $3,260 a year. Higher-fee marketplaces or currency conversion can easily double that.</li>
+    <li><b>Treating business expenses as an afterthought.</b> A $450 monthly bill is $5,400 a year that your rates have to cover before any tax is calculated.</li>
+    <li><b>Never revisiting the rate when costs or tax change.</b> The comparison tables show how thin the margin for error is: a 5-point rise in your effective tax rate adds almost 7% to the rate you need.</li>
+  </ol>
+
+  <h2>Frequently asked questions</h2>
+  <div class="gbl-faq">
+    <details>
+      <summary>Q1. Is this calculator tax advice?</summary>
+      <div class="gbl-faq-a">
+        <p>No. It is an educational estimator that applies a single effective tax rate to your profit. Real tax systems use brackets, allowances, deductions, credits and separate self-employment contributions, and they differ between the US, UK, Canada, Australia, the EU and every other country. Use the result as a planning floor, then confirm your actual rate with your tax authority or a qualified accountant.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q2. What effective tax rate should I enter?</summary>
+      <div class="gbl-faq-a">
+        <p>Take your total expected tax (income tax plus self-employment or social contributions) and divide it by your expected pre-tax profit. Many freelancers land between 20% and 35%. If you are unsure, start at 30% and compare it with 25% in the rate table above — the difference in the hourly rate you need is the size of your uncertainty.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q3. Should non-billable hours be included in the billable hours field?</summary>
+      <div class="gbl-faq-a">
+        <p>No. Enter only the hours you can actually invoice a client for. Non-billable work — admin, sales, bookkeeping, learning — is already accounted for because it lowers the number of billable hours per week, which pushes your minimum hourly rate up. If you enter 40 billable hours a week when you can really sell 25, the calculator will show a rate that is roughly 38% too low.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q4. Can I use this for UK, Canadian, Australian or EU freelance rates?</summary>
+      <div class="gbl-faq-a">
+        <p>Yes. The math is currency-neutral: pick your currency symbol and enter an effective tax rate that reflects your own country’s income tax and social contributions. One local difference to keep in mind is VAT/GST: if you are registered, the tax you charge clients is collected on top of your fee and remitted to the tax authority, so it should not be counted as revenue in this model.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Q5. Why is my profit margin so high?</summary>
+      <div class="gbl-faq-a">
+        <p>Because a solo freelancer’s main cost is their own time, which is not a cash expense in this model. The pre-tax margin shows what share of gross revenue becomes profit before income tax; the net margin shows what share you keep after tax. Both are measuring how efficiently your invoiced revenue turns into money you control, not whether your business is healthy.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2>What this calculator does not include</h2>
+  <ul>
+    <li>Tax brackets, personal allowances, deductions, credits, VAT/GST or pension contributions.</li>
+    <li>Late payments, bad debt, unpaid invoices, or the real-world gap between hours sold and hours worked.</li>
+    <li>Currency conversion, exchange-rate spreads, bank transfer fees or chargebacks.</li>
+    <li>One-off costs such as equipment, training or a new laptop.</li>
+  </ul>
+
+  <p class="gbl-footer">Updated December 2026 · Free educational estimator — not tax, legal or financial advice. Every calculation runs locally in your browser; no data is sent anywhere. All results depend only on the numbers you enter.<br><a href="privacy.html">Privacy policy, terms &amp; about this site</a></p>
+</section>
+
+<!-- POST-APPROVAL: paste your ad unit or affiliate banner here after approval -->
+</div>
+<script>
+(function(){
+  'use strict';
+
+  var SYMBOLS = { USD: '$', GBP: '\u00a3', CAD: 'C$', AUD: 'A$', EUR: '\u20ac' };
+  var TAX_STEPS = [15, 20, 25, 30, 35, 40];
+  var HOUR_STEPS = [15, 20, 25, 30, 35, 40];
+
+  function parseNum(v){
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var neg = s.charAt(0) === '-';
+    s = s.replace(/-/g, '');
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    return neg ? -n : n;
+  }
+  function clampNum(n, lo, hi){
+    if (!isFinite(n)) return lo;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function groupDigits(intStr){
+    return String(intStr).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtNumFixed(n, dec){
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var p = Math.pow(10, dec);
+    var r = Math.round(a * p + 1e-7) / p;
+    if (r === 0) neg = false;
+    var parts = r.toFixed(dec).split('.');
+    parts[0] = groupDigits(parts[0]);
+    return (neg ? '-' : '') + parts.join('.');
+  }
+  function fmtMoney(n, sym, dec){
+    return sym + fmtNumFixed(n, dec);
+  }
+  function fmtSignedMoney(n, sym, dec){
+    if (!isFinite(n)) n = 0;
+    var p = Math.pow(10, dec);
+    var r = Math.round(Math.abs(n) * p + 1e-7) / p;
+    if (r === 0) return sym + fmtNumFixed(0, dec);
+    return (n < 0 ? '-' : '+') + sym + fmtNumFixed(r, dec);
+  }
+  function fmtPct(p, dec){
+    if (!isFinite(p)) p = 0;
+    return fmtNumFixed(p, dec) + '%';
+  }
+
+  function calcFmt(cfg){
+    cfg = cfg || {};
+    var cur = SYMBOLS[cfg.currency] ? cfg.currency : 'USD';
+    var sym = SYMBOLS[cur];
+    var target = Math.max(0, parseNum(cfg.targetNet));
+    var hours = clampNum(parseNum(cfg.hoursPerWeek), 0, 168);
+    var weeks = clampNum(parseNum(cfg.weeksPerYear), 0, 52);
+    var expMonth = Math.max(0, parseNum(cfg.monthlyExpenses));
+    var taxRate = clampNum(parseNum(cfg.taxRate), 0, 90);
+    var feeRate = clampNum(parseNum(cfg.feeRate), 0, 50);
+    var dayHours = clampNum(parseNum(cfg.dayHours), 1, 24);
+
+    var t = taxRate / 100;
+    var f = feeRate / 100;
+    var billableHours = hours * weeks;
+    var annualExpenses = expMonth * 12;
+    var gross = (target / (1 - t) + annualExpenses) / (1 - f);
+    if (!isFinite(gross) || gross < 0) gross = 0;
+    var platformFees = gross * f;
+    var preTaxProfit = gross - platformFees - annualExpenses;
+    if (preTaxProfit < 0) preTaxProfit = 0;
+    var taxReserve = preTaxProfit * t;
+    var takeHome = preTaxProfit - taxReserve;
+    var hourly = billableHours > 0 ? gross / billableHours : 0;
+    var dayRate = hourly * dayHours;
+    var monthlyRetainer = gross / 12;
+    var grossMarginPct = gross > 0 ? (preTaxProfit / gross) * 100 : 0;
+    var netMarginPct = gross > 0 ? (takeHome / gross) * 100 : 0;
+    var netPerHour = billableHours > 0 ? takeHome / billableHours : 0;
+    var feeSharePct = gross > 0 ? (platformFees / gross) * 100 : 0;
+    var expSharePct = gross > 0 ? (annualExpenses / gross) * 100 : 0;
+    var taxSharePct = gross > 0 ? (taxReserve / gross) * 100 : 0;
+    var takeSharePct = gross > 0 ? (takeHome / gross) * 100 : 0;
+
+    return {
+      currency: cur, symbol: sym, targetNet: target, hoursPerWeek: hours, weeksPerYear: weeks,
+      monthlyExpenses: expMonth, annualExpenses: annualExpenses, taxRate: taxRate, feeRate: feeRate,
+      dayHours: dayHours, billableHours: billableHours, gross: gross, platformFees: platformFees,
+      preTaxProfit: preTaxProfit, taxReserve: taxReserve, takeHome: takeHome, hourly: hourly,
+      dayRate: dayRate, monthlyRetainer: monthlyRetainer, grossMarginPct: grossMarginPct,
+      netMarginPct: netMarginPct, netPerHour: netPerHour, feeSharePct: feeSharePct,
+      expSharePct: expSharePct, taxSharePct: taxSharePct, takeSharePct: takeSharePct
+    };
+  }
+
+  if (typeof window !== 'undefined') {
+    window.GBL_FMT_CALC = calcFmt;
+  }
+  if (typeof document === 'undefined') return;
+  var root = document.getElementById('gbl-fmt');
+  if (!root || !document.getElementById('g1-target')) return;
+
+  function $(id){ return document.getElementById(id); }
+  function setText(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+  function setHTML(id, html){ var el = $(id); if (el) el.innerHTML = html; }
+
+  var DEFAULTS = {
+    currency: 'USD', target: '75,000', hours: '25', weeks: '46', expenses: '450',
+    tax: '25', fee: '3', dayhours: '8'
+  };
+
+  function formatTypedInput(el, maxDec){
+    if (!el) return;
+    var raw = el.value;
+    var s = raw.replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var intPart = (parts[0] || '').replace(/^0+(?=\d)/, '');
+    var hasDot = maxDec > 0 ? parts.length > 1 : false;
+    var decPart = hasDot ? parts.slice(1).join('').slice(0, maxDec) : '';
+    var out = '';
+    if (intPart) out += groupDigits(intPart);
+    else if (hasDot) out += '0';
+    if (hasDot) out += '.' + decPart;
+    if (raw !== out) el.value = out;
+  }
+
+  function getCfg(){
+    return {
+      currency: $('g1-currency') ? $('g1-currency').value : 'USD',
+      targetNet: $('g1-target') ? $('g1-target').value : '0',
+      hoursPerWeek: $('g1-hours') ? $('g1-hours').value : '0',
+      weeksPerYear: $('g1-weeks') ? $('g1-weeks').value : '0',
+      monthlyExpenses: $('g1-expenses') ? $('g1-expenses').value : '0',
+      taxRate: $('g1-tax') ? $('g1-tax').value : '0',
+      feeRate: $('g1-fee') ? $('g1-fee').value : '0',
+      dayHours: $('g1-dayhours') ? $('g1-dayhours').value : '8'
+    };
+  }
+
+  function barWidth(pct){
+    if (!isFinite(pct) || pct < 0) return '0%';
+    return Math.min(100, pct).toFixed(1) + '%';
+  }
+
+  function render(){
+    var cfg = getCfg();
+    var r = calcFmt(cfg);
+    var sym = r.symbol;
+
+    setText('g1-sym-target', sym);
+    setText('g1-sym-exp', sym);
+
+    setText('g1-out-hourly', fmtMoney(r.hourly, sym, 2) + ' / hr');
+    setText('g1-out-sub', 'To take home ' + fmtMoney(r.targetNet, sym, 0) + ' per year after a ' + fmtPct(r.taxRate, 1)
+      + ' effective tax rate, ' + fmtMoney(r.annualExpenses, sym, 0) + ' of annual expenses and '
+      + fmtPct(r.feeRate, 1) + ' in payment fees — across ' + fmtNumFixed(r.billableHours, 0) + ' billable hours a year.');
+
+    setText('g1-kpi-day', fmtMoney(r.dayRate, sym, 2));
+    setText('g1-kpi-day-sub', fmtNumFixed(r.dayHours, 0) + '-hour billable day at the minimum rate');
+
+    setText('g1-kpi-retainer', fmtMoney(r.monthlyRetainer, sym, 2));
+    setText('g1-kpi-retainer-sub', 'Annual gross revenue divided by 12 months');
+
+    setText('g1-kpi-gross', fmtMoney(r.gross, sym, 2));
+    setText('g1-kpi-gross-sub', 'Invoiced before fees, expenses and tax');
+
+    setText('g1-kpi-margin', fmtPct(r.grossMarginPct, 2));
+    setText('g1-kpi-margin-sub', 'Net margin after tax: ' + fmtPct(r.netMarginPct, 2));
+
+    setText('g1-kpi-tax', fmtMoney(r.taxReserve, sym, 2));
+    setText('g1-kpi-tax-sub', 'About ' + fmtMoney(r.taxReserve / 12, sym, 0) + ' per month set aside');
+
+    setText('g1-kpi-fee', fmtMoney(r.platformFees, sym, 2));
+    setText('g1-kpi-fee-sub', fmtPct(r.feeRate, 1) + ' of gross revenue');
+
+    setText('g1-kpi-nethour', fmtMoney(r.netPerHour, sym, 2));
+    setText('g1-kpi-nethour-sub', 'Take-home pay divided by billable hours');
+
+    setText('g1-kpi-hours', fmtNumFixed(r.billableHours, 0));
+    setText('g1-kpi-hours-sub', fmtNumFixed(r.hoursPerWeek, 0) + ' hrs per week x ' + fmtNumFixed(r.weeksPerYear, 0) + ' weeks');
+
+    setText('g1-bar-fee-text', fmtMoney(r.platformFees, sym, 2) + ' · ' + fmtPct(r.feeSharePct, 1) + ' of gross');
+    setText('g1-bar-exp-text', fmtMoney(r.annualExpenses, sym, 2) + ' · ' + fmtPct(r.expSharePct, 1) + ' of gross');
+    setText('g1-bar-tax-text', fmtMoney(r.taxReserve, sym, 2) + ' · ' + fmtPct(r.taxSharePct, 1) + ' of gross');
+    setText('g1-bar-take-text', fmtMoney(r.takeHome, sym, 2) + ' · ' + fmtPct(r.takeSharePct, 1) + ' of gross');
+    var barIds = ['g1-bar-fee', 'g1-bar-exp', 'g1-bar-tax', 'g1-bar-take'];
+    var barVals = [r.feeSharePct, r.expSharePct, r.taxSharePct, r.takeSharePct];
+    for (var i = 0; i < barIds.length; i++) {
+      var el = $(barIds[i]);
+      if (el) el.style.width = barWidth(barVals[i]);
+    }
+
+    var taxRows = '';
+    for (var a = 0; a < TAX_STEPS.length; a++) {
+      var step = TAX_STEPS[a];
+      var s = calcFmt({
+        currency: cfg.currency, targetNet: cfg.targetNet, hoursPerWeek: cfg.hoursPerWeek,
+        weeksPerYear: cfg.weeksPerYear, monthlyExpenses: cfg.monthlyExpenses,
+        taxRate: step, feeRate: cfg.feeRate, dayHours: cfg.dayHours
+      });
+      var cls = Math.abs(step - r.taxRate) < 0.005 ? ' class="is-current"' : '';
+      taxRows += '<tr' + cls + '>'
+        + '<td>' + step + '%</td>'
+        + '<td class="gbl-num">' + fmtMoney(s.gross, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(s.hourly, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(s.dayRate, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(s.monthlyRetainer, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(s.takeHome, sym, 0) + '</td>'
+        + '</tr>';
+    }
+    setHTML('g1-tax-rows', taxRows);
+
+    var hourRows = '';
+    for (var b = 0; b < HOUR_STEPS.length; b++) {
+      var hs = HOUR_STEPS[b];
+      var h = calcFmt({
+        currency: cfg.currency, targetNet: cfg.targetNet, hoursPerWeek: hs,
+        weeksPerYear: cfg.weeksPerYear, monthlyExpenses: cfg.monthlyExpenses,
+        taxRate: cfg.taxRate, feeRate: cfg.feeRate, dayHours: cfg.dayHours
+      });
+      var hcls = Math.abs(hs - r.hoursPerWeek) < 0.005 ? ' class="is-current"' : '';
+      hourRows += '<tr' + hcls + '>'
+        + '<td>' + hs + ' hrs</td>'
+        + '<td class="gbl-num">' + fmtNumFixed(h.billableHours, 0) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(h.hourly, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(h.dayRate, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(h.monthlyRetainer, sym, 2) + '</td>'
+        + '<td class="gbl-num">' + fmtMoney(h.takeHome, sym, 0) + '</td>'
+        + '</tr>';
+    }
+    setHTML('g1-hours-rows', hourRows);
+
+    var sumTxt;
+    if (r.gross <= 0) {
+      sumTxt = 'Enter a take-home target and your costs to see the rate, retainer and tax reserve you need. This calculator is an educational estimator, not tax or financial advice.';
+    } else if (r.billableHours <= 0) {
+      sumTxt = 'Enter billable hours per week and working weeks per year to turn the gross revenue of ' + fmtMoney(r.gross, sym, 2) + ' into an hourly rate.';
+    } else {
+      sumTxt = 'You need to invoice about ' + fmtMoney(r.gross, sym, 2) + ' a year (' + fmtMoney(r.monthlyRetainer, sym, 2)
+        + ' a month) to keep ' + fmtMoney(r.takeHome, sym, 0) + ' after tax. That means a minimum of ' + fmtMoney(r.hourly, sym, 2)
+        + ' per billable hour, ' + fmtMoney(r.dayRate, sym, 2) + ' per ' + fmtNumFixed(r.dayHours, 0)
+        + '-hour day, and a tax reserve of about ' + fmtMoney(r.taxReserve, sym, 2)
+        + '. Fees take ' + fmtMoney(r.platformFees, sym, 2) + ' and business expenses ' + fmtMoney(r.annualExpenses, sym, 2) + '.';
+    }
+    setText('g1-summary', sumTxt);
+  }
+
+  var amountIds = ['g1-target', 'g1-expenses'];
+  var intIds = ['g1-hours', 'g1-weeks', 'g1-dayhours'];
+  var decIds = ['g1-tax', 'g1-fee'];
+
+  amountIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 0); render(); });
+  });
+  intIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 0); render(); });
+  });
+  decIds.forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('input', function(){ formatTypedInput(el, 2); render(); });
+  });
+  var curEl = $('g1-currency');
+  if (curEl) curEl.addEventListener('change', render);
+
+  var resetBtn = $('g1-reset');
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    $('g1-currency').value = DEFAULTS.currency;
+    $('g1-target').value = DEFAULTS.target;
+    $('g1-hours').value = DEFAULTS.hours;
+    $('g1-weeks').value = DEFAULTS.weeks;
+    $('g1-expenses').value = DEFAULTS.expenses;
+    $('g1-tax').value = DEFAULTS.tax;
+    $('g1-fee').value = DEFAULTS.fee;
+    $('g1-dayhours').value = DEFAULTS.dayhours;
+    setText('g1-status', 'Example values restored.');
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

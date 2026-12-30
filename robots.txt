@@ -1,0 +1,5 @@
+# Freelance Rate Calculator — static site on GitHub Pages
+User-agent: *
+Allow: /
+
+Sitemap: https://mogleyam.github.io/freelance-rate-calculator/sitemap.xml
